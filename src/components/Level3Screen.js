@@ -18,7 +18,7 @@ function makeMinion() {
 
 function makeBoss() {
   return {
-    id: ++eid, isBoss: true, w: 92, h: 112, pts: 500,
+    id: ++eid, isBoss: true, w: 130, h: 150, pts: 500,
     hp: BOSS_HP_MAX, x: 80, y: 45,
   };
 }
@@ -154,7 +154,7 @@ export default function Level3Screen({ onBack }) {
             const en   = newEnemies[i];
             const dx   = en.x - px, dy = en.y - py;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist >= (en.isBoss ? 16 : 14)) continue;
+            if (dist >= (en.isBoss ? 28 : 26)) continue;
 
             bloodSources.push(en);
 
@@ -205,25 +205,25 @@ export default function Level3Screen({ onBack }) {
             }
 
             setBloodFlash(true);
-            setTimeout(() => setBloodFlash(false), bossKilled ? 700 : 280);
+            setTimeout(() => setBloodFlash(false), bossKilled ? 1600 : 280);
 
             const newBloods = bloodSources.flatMap(en => {
               const base  = Date.now() + en.id * 100;
-              const count = bossKilled ? 28 : 10;
-              const spread = bossKilled ? 90 : 45;
+              const count = bossKilled ? 65 : 14;
+              const spread = bossKilled ? 150 : 48;
               return Array.from({ length: count }).map((_, i) => ({
                 id:   base + i,
                 x:    en.x + (Math.random() - 0.5) * spread,
-                y:    en.y + (Math.random() - 0.5) * spread * 0.8,
-                size: Math.round((bossKilled ? 55 : 28) * (0.5 + Math.random() * 0.9)),
+                y:    en.y + (Math.random() - 0.5) * spread * 0.85,
+                size: Math.round((bossKilled ? 95 : 32) * (0.4 + Math.random() * 1.1)),
               }));
             });
             setBloods(b => [...b, ...newBloods]);
-            setTimeout(() => setBloods(b => b.filter(bl => !newBloods.find(n => n.id === bl.id))), bossKilled ? 3500 : 2000);
+            setTimeout(() => setBloods(b => b.filter(bl => !newBloods.find(n => n.id === bl.id))), bossKilled ? 5500 : 2000);
 
             if (bossKilled && bossKillPos) {
               setBossSplit(bossKillPos);
-              setTimeout(() => setLevelClear(true), 2400);
+              setTimeout(() => setLevelClear(true), 3500);
             }
           }
         }, 250);
@@ -300,9 +300,12 @@ export default function Level3Screen({ onBack }) {
           <div className="l3-dancer">
             <div className="l3-d-hair" />
             <div className="l3-d-head" />
-            <div className="l3-d-body" />
+            <div className="l3-d-chest" />
+            <div className="l3-d-boob l3-d-boob-l" />
+            <div className="l3-d-boob l3-d-boob-r" />
             <div className="l3-d-arm l3-d-arm-l" />
             <div className="l3-d-arm l3-d-arm-r" />
+            <div className="l3-d-pants" />
             <div className="l3-d-leg l3-d-leg-l" />
             <div className="l3-d-leg l3-d-leg-r" />
           </div>
@@ -316,9 +319,12 @@ export default function Level3Screen({ onBack }) {
           <div className="l3-dancer l3-dancer-alt">
             <div className="l3-d-hair l3-d-hair-2" />
             <div className="l3-d-head" />
-            <div className="l3-d-body l3-d-body-2" />
+            <div className="l3-d-chest l3-d-chest-2" />
+            <div className="l3-d-boob l3-d-boob-l" />
+            <div className="l3-d-boob l3-d-boob-r" />
             <div className="l3-d-arm l3-d-arm-l" />
             <div className="l3-d-arm l3-d-arm-r" />
+            <div className="l3-d-pants l3-d-pants-2" />
             <div className="l3-d-leg l3-d-leg-l" />
             <div className="l3-d-leg l3-d-leg-r" />
           </div>
@@ -354,8 +360,14 @@ export default function Level3Screen({ onBack }) {
               height: e.h,
             }}
           >
+            {/* Minion arms */}
+            {!e.isBoss && <div className="l3-m-arm l3-m-arm-l" />}
+            {!e.isBoss && <div className="l3-m-arm l3-m-arm-r" />}
             {/* Knife (minions) */}
             {!e.isBoss && <div className="l3-knife" />}
+            {/* Angry brows (minions) */}
+            {!e.isBoss && <div className="l3-m-brow l3-m-brow-l" />}
+            {!e.isBoss && <div className="l3-m-brow l3-m-brow-r" />}
             {/* Eyes */}
             <div className="l3-e-eye l3-e-eye-l"><div className="l3-e-pupil" /></div>
             <div className="l3-e-eye l3-e-eye-r"><div className="l3-e-pupil" /></div>
@@ -398,6 +410,14 @@ export default function Level3Screen({ onBack }) {
             <div className="l3-split-bottom" />
             <div className="l3-split-gush" />
             <div className="l3-split-gush l3-split-gush-2" />
+            <div className="l3-split-gush l3-split-gush-3" />
+            <div className="l3-split-gush l3-split-gush-4" />
+            <div className="l3-split-blob l3-sb-1" />
+            <div className="l3-split-blob l3-sb-2" />
+            <div className="l3-split-blob l3-sb-3" />
+            <div className="l3-split-blob l3-sb-4" />
+            <div className="l3-split-blob l3-sb-5" />
+            <div className="l3-split-blob l3-sb-6" />
           </div>
         )}
 

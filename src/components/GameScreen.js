@@ -151,7 +151,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
           const survivors = [];
           for (const en of enemiesRef.current) {
             const dx = en.x - px, dy = en.y - py;
-            Math.sqrt(dx * dx + dy * dy) < 14 ? hits.push(en) : survivors.push(en);
+            Math.sqrt(dx * dx + dy * dy) < 26 ? hits.push(en) : survivors.push(en);
           }
           if (hits.length > 0) {
             const gained = hits.reduce((s, en) => s + en.pts, 0);

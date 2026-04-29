@@ -679,7 +679,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
           const hits = [], survivors = [];
           for (const en of enemiesRef.current) {
             const dx = en.x - px, dy = en.y - py;
-            Math.sqrt(dx * dx + dy * dy) < 14 ? hits.push(en) : survivors.push(en);
+            Math.sqrt(dx * dx + dy * dy) < 26 ? hits.push(en) : survivors.push(en);
           }
           if (hits.length > 0) {
             setScore(s => s + hits.reduce((a, en) => a + en.pts, 0));

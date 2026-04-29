@@ -237,7 +237,7 @@
 /* ─── DANCER ──────────────────────────────────────────────────── */
 .l3-dancer {
   position: relative;
-  width: 40px; height: 90px;
+  width: 70px; height: 130px;
   animation: dancerSway 2.4s ease-in-out infinite;
   transform-origin: 50% 100%;
 }
@@ -256,100 +256,124 @@
 /* Hair */
 .l3-d-hair {
   position: absolute;
-  top: -6px; left: 50%;
+  top: -9px; left: 50%;
   transform: translateX(-50%);
-  width: 22px; height: 14px;
+  width: 38px; height: 22px;
   background: #cc2200;
   border-radius: 50% 50% 0 0;
+  box-shadow: -6px 6px 0 #aa1800, 6px 6px 0 #aa1800;
 }
-.l3-d-hair-2 { background: #220088; }
+.l3-d-hair-2 { background: #220088; box-shadow: -6px 6px 0 #180066, 6px 6px 0 #180066; }
 
 /* Head */
 .l3-d-head {
   position: absolute;
-  top: 6px; left: 50%;
+  top: 10px; left: 50%;
   transform: translateX(-50%);
-  width: 20px; height: 20px;
+  width: 30px; height: 30px;
   background: #d4895a;
   border-radius: 50%;
 }
 .l3-d-head::after {
   content: '';
   position: absolute;
-  bottom: 4px; left: 4px; right: 4px;
-  height: 5px;
+  bottom: 5px; left: 5px; right: 5px;
+  height: 7px;
   background: #cc4466;
-  border-radius: 0 0 6px 6px;
+  border-radius: 0 0 8px 8px;
 }
 
-/* Body / bikini */
-.l3-d-body {
+/* Bare chest — skin-colored torso */
+.l3-d-chest {
   position: absolute;
-  top: 24px; left: 50%;
+  top: 38px; left: 50%;
   transform: translateX(-50%);
-  width: 18px; height: 30px;
-  background: #ff2288;
-  border-radius: 5px 5px 4px 4px;
+  width: 30px; height: 34px;
+  background: #d4895a;
+  border-radius: 4px 4px 3px 3px;
 }
-.l3-d-body::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 45%;
-  background: #ff44aa;
-  border-radius: 5px 5px 0 0;
-}
-.l3-d-body-2 { background: #2244cc; }
-.l3-d-body-2::before { background: #4466ee; }
+.l3-d-chest-2 { background: #c07840; }
 
-/* Chest curves on body */
-.l3-d-body::after {
-  content: '';
+/* Boobs */
+.l3-d-boob {
   position: absolute;
-  top: 2px; left: 1px; right: 1px;
-  height: 38%;
-  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%);
-  border-radius: 5px 5px 50% 50%;
+  top: 38px;
+  width: 22px; height: 26px;
+  background: radial-gradient(circle at 38% 32%, #e8a070 0%, #d4895a 55%, #b87040 100%);
+  border-radius: 50% 50% 55% 55% / 55% 55% 45% 45%;
+  z-index: 2;
+  border-bottom: 2px solid rgba(0,0,0,0.18);
 }
+.l3-d-boob-l { left: 6px;  transform: rotate(-7deg); }
+.l3-d-boob-r { right: 6px; transform: rotate(7deg); }
 
 /* Arms */
 .l3-d-arm {
   position: absolute;
-  top: 26px;
-  width: 8px; height: 24px;
+  top: 40px;
+  width: 12px; height: 38px;
   background: #d4895a;
-  border-radius: 4px;
+  border-radius: 6px;
   transform-origin: top center;
 }
-.l3-d-arm-l { left: 3px;  animation: armSwingL 2.4s ease-in-out infinite; }
-.l3-d-arm-r { right: 3px; animation: armSwingR 2.4s ease-in-out infinite; }
+.l3-d-arm-l { left: -2px; animation: armSwingL 2.4s ease-in-out infinite; }
+.l3-d-arm-r { right: -2px; animation: armSwingR 2.4s ease-in-out infinite; }
 @keyframes armSwingL {
   0%,100% { transform: rotate(25deg); }
-  50%      { transform: rotate(90deg); }
+  50%      { transform: rotate(95deg); }
 }
 @keyframes armSwingR {
   0%,100% { transform: rotate(-25deg); }
-  50%      { transform: rotate(-90deg); }
+  50%      { transform: rotate(-95deg); }
 }
+
+/* Pants — dark leather trousers */
+.l3-d-pants {
+  position: absolute;
+  top: 70px; left: 50%;
+  transform: translateX(-50%);
+  width: 38px; height: 34px;
+  background: linear-gradient(180deg, #1a1a2e 0%, #12122a 100%);
+  border-radius: 3px 3px 6px 6px;
+  border-top: 3px solid #2a2a4a;
+}
+.l3-d-pants::before {
+  content: '';
+  position: absolute;
+  top: 30%; left: 50%;
+  transform: translateX(-50%);
+  width: 3px; height: 70%;
+  background: #2a2a4a;
+}
+.l3-d-pants::after {
+  content: '';
+  position: absolute;
+  top: 4px; left: 3px; right: 3px;
+  height: 8px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  border-radius: 2px;
+}
+.l3-d-pants-2 { background: linear-gradient(180deg, #1e0a0a 0%, #150505 100%); border-top-color: #2e0a0a; }
+.l3-d-pants-2::before { background: #2e0a0a; }
 
 /* Legs */
 .l3-d-leg {
   position: absolute;
-  top: 52px;
-  width: 9px; height: 34px;
+  top: 100px;
+  width: 14px; height: 36px;
   background: #d4895a;
-  border-radius: 4px;
+  border-radius: 6px;
   transform-origin: top center;
 }
-.l3-d-leg-l { left: 5px;  animation: legKickL 2.4s ease-in-out infinite; }
-.l3-d-leg-r { right: 5px; animation: legKickR 2.4s ease-in-out infinite; }
+.l3-d-leg-l { left: 8px;  animation: legKickL 2.4s ease-in-out infinite; }
+.l3-d-leg-r { right: 8px; animation: legKickR 2.4s ease-in-out infinite; }
 @keyframes legKickL {
-  0%,100% { transform: rotate(8deg); }
-  50%      { transform: rotate(-35deg); }
+  0%,100% { transform: rotate(10deg); }
+  50%      { transform: rotate(-42deg); }
 }
 @keyframes legKickR {
-  0%,100% { transform: rotate(-8deg); }
-  50%      { transform: rotate(35deg); }
+  0%,100% { transform: rotate(-10deg); }
+  50%      { transform: rotate(42deg); }
 }
 
 /* ─── POOL TABLE ──────────────────────────────────────────────── */
@@ -444,46 +468,81 @@
 .l3-enemy-minion {
   position: absolute;
   z-index: 22;
-  background: radial-gradient(ellipse at 50% 35%, #2a8844 0%, #1a6633 55%, #0e4020 100%);
+  background: radial-gradient(ellipse at 50% 35%, #1e7038 0%, #115525 55%, #082e14 100%);
   border-radius: 42% 42% 36% 36%;
-  border: 2px solid #0e4020;
-  box-shadow: 0 0 10px rgba(0,180,50,0.35), inset -4px -6px 12px rgba(0,0,0,0.4);
-  animation: minionRun 0.28s ease-in-out infinite alternate;
+  border: 2.5px solid #082e14;
+  box-shadow: 0 0 14px rgba(0,200,50,0.45), 0 0 30px rgba(0,100,20,0.2), inset -4px -8px 16px rgba(0,0,0,0.6);
+  animation: minionRun 0.24s ease-in-out infinite alternate;
+  overflow: visible;
 }
 @keyframes minionRun {
-  from { transform: translateY(0)    skewX(5deg)  scaleY(1); }
-  to   { transform: translateY(-5px) skewX(-5deg) scaleY(1.04); }
+  from { transform: translateY(0)    skewX(6deg)  scaleY(1); }
+  to   { transform: translateY(-6px) skewX(-6deg) scaleY(1.05); }
 }
+
+/* Minion arms */
+.l3-m-arm {
+  position: absolute;
+  top: 48%;
+  width: 11px; height: 22px;
+  background: linear-gradient(180deg, #1e7038 0%, #115525 100%);
+  border-radius: 5px;
+  border: 1.5px solid #082e14;
+  z-index: 1;
+}
+.l3-m-arm-l { left: -12px; transform: rotate(30deg); transform-origin: top center; animation: mArmL 0.24s ease-in-out infinite alternate; }
+.l3-m-arm-r { right: -12px; transform: rotate(-30deg); transform-origin: top center; animation: mArmR 0.24s ease-in-out infinite alternate; }
+@keyframes mArmL {
+  from { transform: rotate(25deg); }
+  to   { transform: rotate(50deg); }
+}
+@keyframes mArmR {
+  from { transform: rotate(-25deg); }
+  to   { transform: rotate(-50deg); }
+}
+
+/* Angry brows */
+.l3-m-brow {
+  position: absolute;
+  top: 12%;
+  width: 26%; height: 6%;
+  background: #050f05;
+  border-radius: 2px;
+  z-index: 5;
+}
+.l3-m-brow-l { left: 9%;  transform: rotate(18deg); }
+.l3-m-brow-r { right: 9%; transform: rotate(-18deg); }
 
 /* Knife */
 .l3-knife {
   position: absolute;
-  top: 20%; right: -16px;
-  width: 22px; height: 7px;
-  background: linear-gradient(90deg, #888 0%, #eee 55%, #ccc 100%);
-  border-radius: 0 3px 3px 0;
-  transform: rotate(-8deg);
-  box-shadow: 0 0 5px rgba(220,220,220,0.55);
+  top: 16%; right: -22px;
+  width: 34px; height: 9px;
+  background: linear-gradient(90deg, #777 0%, #eee 50%, #ddd 80%, #bbb 100%);
+  border-radius: 0 4px 4px 0;
+  transform: rotate(-10deg);
+  box-shadow: 0 0 8px rgba(220,220,220,0.7), 0 2px 4px rgba(0,0,0,0.5);
+  z-index: 24;
 }
 /* Blade tip */
 .l3-knife::before {
   content: '';
   position: absolute;
-  right: -7px; top: -2px;
+  right: -9px; top: -3px;
   width: 0; height: 0;
-  border-top:    5.5px solid transparent;
-  border-bottom: 5.5px solid transparent;
-  border-left:   9px solid #ddd;
+  border-top:    7.5px solid transparent;
+  border-bottom: 7.5px solid transparent;
+  border-left:   11px solid #e8e8e8;
 }
 /* Knife handle */
 .l3-knife::after {
   content: '';
   position: absolute;
-  left: -9px; top: -1px;
-  width: 11px; height: 9px;
-  background: #5a3010;
-  border-radius: 2px;
-  border: 1px solid #3a1e08;
+  left: -12px; top: -2px;
+  width: 14px; height: 13px;
+  background: linear-gradient(180deg, #7a4010 0%, #4a2008 100%);
+  border-radius: 3px;
+  border: 1.5px solid #2a1008;
 }
 
 /* ─── BOSS ENEMY ──────────────────────────────────────────────── */
@@ -535,8 +594,13 @@
   border: 2px solid #220000;
   box-shadow: 0 0 6px #ffcc00, 0 0 14px rgba(255,180,0,0.4);
 }
-.l3-enemy-minion .l3-e-eye { width: 26%; height: 23%; top: 18%; }
-.l3-enemy-boss   .l3-e-eye { width: 20%; height: 18%; top: 22%; }
+.l3-enemy-minion .l3-e-eye {
+  width: 26%; height: 23%; top: 22%;
+  background: #ff2200;
+  box-shadow: 0 0 8px #ff1100, 0 0 18px rgba(255,30,0,0.6);
+  border-color: #330000;
+}
+.l3-enemy-boss .l3-e-eye { width: 20%; height: 18%; top: 22%; }
 .l3-e-eye-l { left: 12%; }
 .l3-e-eye-r { right: 12%; }
 .l3-e-pupil {
@@ -549,14 +613,19 @@
 }
 .l3-e-mouth {
   position: absolute;
-  bottom: 9%; left: 12%; right: 12%;
-  height: 16%;
-  background: #0a0a0a;
+  bottom: 7%; left: 10%; right: 10%;
+  height: 18%;
+  background: #1a0000;
   clip-path: polygon(
-    0% 0%, 10% 100%, 20% 0%, 30% 100%,
-    40% 0%, 50% 100%, 60% 0%, 70% 100%,
-    80% 0%, 90% 100%, 100% 0%
+    0% 0%, 8% 100%, 17% 0%, 25% 100%,
+    33% 0%, 42% 100%, 50% 0%, 58% 100%,
+    67% 0%, 75% 100%, 83% 0%, 91% 100%, 100% 0%
   );
+}
+.l3-enemy-minion .l3-e-mouth {
+  bottom: 5%; left: 8%; right: 8%;
+  height: 22%;
+  background: #200000;
 }
 
 /* ─── BOSS HP (floating above boss) ──────────────────────────── */
@@ -594,7 +663,7 @@
   position: absolute;
   z-index: 35;
   transform: translate(-50%, -50%);
-  width: 92px; height: 112px;
+  width: 130px; height: 150px;
   pointer-events: none;
 }
 .l3-split-top {
@@ -603,7 +672,7 @@
   height: 50%;
   background: radial-gradient(ellipse at 50% 90%, #2a8844 0%, #1a6633 55%, #0e4020 100%);
   border-radius: 50% 50% 0 0;
-  animation: splitTop 2.2s cubic-bezier(0.25, 0, 0.4, 1) forwards;
+  animation: splitTop 2.8s cubic-bezier(0.2, 0, 0.35, 1) forwards;
 }
 .l3-split-bottom {
   position: absolute;
@@ -611,38 +680,85 @@
   height: 50%;
   background: radial-gradient(ellipse at 50% 10%, #1a6633 0%, #0e4020 80%);
   border-radius: 0 0 50% 50%;
-  animation: splitBottom 2.2s cubic-bezier(0.25, 0, 0.4, 1) forwards;
+  animation: splitBottom 2.8s cubic-bezier(0.2, 0, 0.35, 1) forwards;
 }
 @keyframes splitTop {
-  0%   { transform: translateY(0)    translateX(0)    rotate(0deg);   opacity: 1; }
-  40%  { transform: translateY(-40px) translateX(-14px) rotate(-18deg); opacity: 1; }
-  100% { transform: translateY(-130px) translateX(-30px) rotate(-40deg); opacity: 0; }
+  0%   { transform: translateY(0)     translateX(0)     rotate(0deg);   opacity: 1; }
+  35%  { transform: translateY(-55px) translateX(-20px) rotate(-24deg); opacity: 1; }
+  100% { transform: translateY(-180px) translateX(-45px) rotate(-52deg); opacity: 0; }
 }
 @keyframes splitBottom {
-  0%   { transform: translateY(0)   translateX(0)    rotate(0deg);   opacity: 1; }
-  40%  { transform: translateY(40px) translateX(14px) rotate(18deg);  opacity: 1; }
-  100% { transform: translateY(130px) translateX(30px) rotate(40deg); opacity: 0; }
+  0%   { transform: translateY(0)    translateX(0)     rotate(0deg);   opacity: 1; }
+  35%  { transform: translateY(55px) translateX(20px)  rotate(24deg);  opacity: 1; }
+  100% { transform: translateY(180px) translateX(45px) rotate(52deg);  opacity: 0; }
 }
 
 /* Green blood gush from the cut */
 .l3-split-gush {
   position: absolute;
-  top: 46%; left: 5%; right: 5%;
-  height: 8%;
-  background: radial-gradient(ellipse at 50% 50%, #00ff55 0%, #00cc33 40%, transparent 100%);
-  animation: bloodGush 2s ease-out forwards;
+  top: 46%; left: 3%; right: 3%;
+  height: 9%;
+  background: radial-gradient(ellipse at 50% 50%, #00ff66 0%, #00dd44 35%, #009922 65%, transparent 100%);
+  animation: bloodGush 2.6s ease-out forwards;
+  filter: blur(1px);
 }
 .l3-split-gush-2 {
-  animation-delay: 0.1s;
-  top: 49%;
-  background: radial-gradient(ellipse at 50% 50%, #00ff44 0%, #009922 50%, transparent 100%);
+  animation-delay: 0.12s;
+  top: 50%;
+  background: radial-gradient(ellipse at 50% 50%, #00ff44 0%, #00bb33 45%, transparent 100%);
+}
+.l3-split-gush-3 {
+  animation-delay: 0.06s;
+  top: 48%;
+  left: -10%; right: -10%;
+  background: radial-gradient(ellipse at 30% 50%, #00ff55 0%, #009933 40%, transparent 80%);
+  animation-name: bloodGushLeft;
+}
+.l3-split-gush-4 {
+  animation-delay: 0.09s;
+  top: 48%;
+  left: -10%; right: -10%;
+  background: radial-gradient(ellipse at 70% 50%, #00ff55 0%, #009933 40%, transparent 80%);
+  animation-name: bloodGushRight;
 }
 @keyframes bloodGush {
   0%   { transform: scaleX(1)   scaleY(1);    opacity: 1; }
-  30%  { transform: scaleX(2.8) scaleY(4);    opacity: 0.95; }
-  70%  { transform: scaleX(4.5) scaleY(9);    opacity: 0.7; }
-  100% { transform: scaleX(6)   scaleY(14);   opacity: 0; }
+  25%  { transform: scaleX(3.2) scaleY(5);    opacity: 1; }
+  60%  { transform: scaleX(5.5) scaleY(12);   opacity: 0.8; }
+  100% { transform: scaleX(7.5) scaleY(20);   opacity: 0; }
 }
+@keyframes bloodGushLeft {
+  0%   { transform: scaleX(1)   scaleY(1)   rotate(0deg);    opacity: 0.9; }
+  30%  { transform: scaleX(2.5) scaleY(4.5) rotate(-15deg);  opacity: 0.9; }
+  70%  { transform: scaleX(4.5) scaleY(9)   rotate(-28deg);  opacity: 0.6; }
+  100% { transform: scaleX(6)   scaleY(16)  rotate(-35deg);  opacity: 0; }
+}
+@keyframes bloodGushRight {
+  0%   { transform: scaleX(1)   scaleY(1)   rotate(0deg);    opacity: 0.9; }
+  30%  { transform: scaleX(2.5) scaleY(4.5) rotate(15deg);   opacity: 0.9; }
+  70%  { transform: scaleX(4.5) scaleY(9)   rotate(28deg);   opacity: 0.6; }
+  100% { transform: scaleX(6)   scaleY(16)  rotate(35deg);   opacity: 0; }
+}
+
+/* Flying blood blobs */
+.l3-split-blob {
+  position: absolute;
+  background: radial-gradient(circle, #00ff55 0%, #00aa33 60%, transparent 100%);
+  border-radius: 50%;
+  top: 48%; left: 50%;
+}
+.l3-sb-1 { width:22px; height:22px; animation: blobFly1 2.2s ease-out forwards; }
+.l3-sb-2 { width:16px; height:16px; animation: blobFly2 1.9s ease-out forwards; animation-delay:0.08s; }
+.l3-sb-3 { width:28px; height:28px; animation: blobFly3 2.5s ease-out forwards; animation-delay:0.15s; }
+.l3-sb-4 { width:14px; height:14px; animation: blobFly4 1.8s ease-out forwards; animation-delay:0.05s; }
+.l3-sb-5 { width:20px; height:20px; animation: blobFly5 2.1s ease-out forwards; animation-delay:0.22s; }
+.l3-sb-6 { width:18px; height:18px; animation: blobFly6 2.3s ease-out forwards; animation-delay:0.11s; }
+@keyframes blobFly1 { 0%{transform:translate(-50%,-50%) scale(1);opacity:1} 100%{transform:translate(-180%,-280%) scale(0.4);opacity:0} }
+@keyframes blobFly2 { 0%{transform:translate(-50%,-50%) scale(1);opacity:1} 100%{transform:translate(120%,-220%) scale(0.3);opacity:0} }
+@keyframes blobFly3 { 0%{transform:translate(-50%,-50%) scale(1);opacity:1} 100%{transform:translate(-60%,-320%) scale(0.2);opacity:0} }
+@keyframes blobFly4 { 0%{transform:translate(-50%,-50%) scale(1);opacity:1} 100%{transform:translate(200%,-160%) scale(0.3);opacity:0} }
+@keyframes blobFly5 { 0%{transform:translate(-50%,-50%) scale(1);opacity:1} 100%{transform:translate(-240%,-180%) scale(0.25);opacity:0} }
+@keyframes blobFly6 { 0%{transform:translate(-50%,-50%) scale(1);opacity:1} 100%{transform:translate(80%,180%) scale(0.35);opacity:0} }
 
 /* ─── CHAINSAW (replaces hammer on player) ────────────────────── */
 .m-chainsaw {
