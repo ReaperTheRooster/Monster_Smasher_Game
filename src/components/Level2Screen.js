@@ -565,7 +565,7 @@ function MotorcycleSVG({ shooting }) {
   );
 }
 
-export default function Level2Screen({ onBack }) {
+export default function Level2Screen({ onBack, onLevelComplete }) {
   const [cinPhase, setCinPhase] = useState('riding');
   const [cinDone,  setCinDone]  = useState(false);
 
@@ -879,7 +879,10 @@ export default function Level2Screen({ onBack }) {
             <p className="ov-eyebrow">LEVEL COMPLETE!</p>
             <h2 className="ov-title clear-score">{String(score).padStart(6, '0')}</h2>
             <h3 className="ov-sub">All blades smashed! 🩸</h3>
-            <button className="ov-btn" onClick={handleBack}>Back to Menu</button>
+            {onLevelComplete && (
+              <button className="ov-btn" onClick={() => { stopMusic(); onLevelComplete(); }}>Next Level →</button>
+            )}
+            <button className="ov-btn" style={{background:'linear-gradient(180deg,#334,#112)',border:'1px solid #556',boxShadow:'none',fontSize:'clamp(1rem,1.8vw,1.4rem)',marginTop:4}} onClick={handleBack}>Back to Menu</button>
           </div>
         </div>
       )}

@@ -2,14 +2,15 @@ import React, { useState } from 'react';
 import IntroScreen from './components/IntroScreen';
 import GameScreen from './components/GameScreen';
 import Level2Screen from './components/Level2Screen';
+import Level3Screen from './components/Level3Screen';
 import './App.css';
 
 function App() {
-  const [screen, setScreen] = useState('intro'); // 'intro' | 'level1' | 'level2'
+  const [screen, setScreen] = useState('intro');
 
   return (
     <div className="App">
-      {screen === 'intro' && <IntroScreen onStart={() => setScreen('level1')} />}
+      {screen === 'intro'  && <IntroScreen onStart={() => setScreen('level1')} />}
       {screen === 'level1' && (
         <GameScreen
           onBack={() => setScreen('intro')}
@@ -17,7 +18,13 @@ function App() {
         />
       )}
       {screen === 'level2' && (
-        <Level2Screen onBack={() => setScreen('intro')} />
+        <Level2Screen
+          onBack={() => setScreen('intro')}
+          onLevelComplete={() => setScreen('level3')}
+        />
+      )}
+      {screen === 'level3' && (
+        <Level3Screen onBack={() => setScreen('intro')} />
       )}
     </div>
   );
