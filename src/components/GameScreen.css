@@ -1,0 +1,744 @@
+/* ─── Game Screen ────────────────────────────────────────────── */
+
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Bangers', cursive;
+}
+
+/* ─── HUD ────────────────────────────────────────────────────── */
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: linear-gradient(180deg, rgba(0,0,10,0.88) 0%, rgba(0,0,10,0) 100%);
+}
+
+.hud-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hud-right {
+  align-items: flex-end;
+}
+
+.hud-label {
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(0.45rem, 1vw, 0.65rem);
+  color: rgba(200, 200, 255, 0.7);
+  letter-spacing: 2px;
+  margin-bottom: 2px;
+}
+
+.hud-value {
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  color: #ffe566;
+  text-shadow: 0 0 8px rgba(255, 220, 50, 0.6);
+  letter-spacing: 3px;
+}
+
+.hud-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.level-name {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  color: #ff8844;
+  text-shadow: 0 0 12px #ff4400;
+  letter-spacing: 4px;
+}
+
+.level-sub {
+  font-size: clamp(0.7rem, 1.5vw, 1rem);
+  color: rgba(220, 180, 255, 0.75);
+  letter-spacing: 2px;
+}
+
+.lives-row {
+  display: flex;
+  gap: 4px;
+}
+
+.life-icon {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+}
+
+/* ─── Game World ─────────────────────────────────────────────── */
+.game-world {
+  position: absolute;
+  inset: 0;
+}
+
+/* Sky */
+.game-sky {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 58%;
+  background: linear-gradient(
+    180deg,
+    #01000a 0%, #080020 22%, #10003a 55%, #1a0050 80%, #220060 100%
+  );
+  overflow: hidden;
+}
+
+.sky-moon {
+  position: absolute;
+  top: 8%; right: 8%;
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffde7, #ffd54f 45%, #ff9800 100%);
+  box-shadow: 0 0 22px rgba(255,200,50,0.6), 0 0 50px rgba(255,150,0,0.25);
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 50px;
+  background: rgba(60, 30, 100, 0.5);
+  animation: cloudDrift linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50px;
+}
+.cloud-a { width: 180px; height: 40px; top: 15%; left: -200px; animation-duration: 28s; }
+.cloud-a::before { width: 90px; height: 50px; top: -22px; left: 30px; }
+.cloud-a::after  { width: 70px; height: 40px; top: -14px; left: 80px; }
+.cloud-b { width: 140px; height: 32px; top: 28%; left: -160px; animation-duration: 38s; animation-delay: -14s; }
+.cloud-b::before { width: 70px; height: 42px; top: -18px; left: 22px; }
+.cloud-c { width: 220px; height: 46px; top: 8%;  left: -250px; animation-duration: 50s; animation-delay: -22s; }
+.cloud-c::before { width: 110px; height: 56px; top: -24px; left: 40px; }
+.cloud-c::after  { width: 90px;  height: 42px; top: -16px; left: 95px; }
+
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 300px)); }
+}
+
+/* City backdrop */
+.city-row {
+  position: absolute;
+  bottom: 36%; left: 0; right: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0 4%;
+  pointer-events: none;
+}
+.bldg {
+  background: #0a0022;
+  border: 1px solid #1a004a;
+  border-bottom: none;
+  position: relative;
+  flex-shrink: 0;
+}
+.bldg-1 { width: 70px;  height: 140px; }
+.bldg-2 { width: 55px;  height: 110px; }
+.bldg-3 { width: 85px;  height: 170px; }
+.bldg-4 { width: 65px;  height: 130px; }
+.bldg-5 { width: 50px;  height: 95px;  }
+.bldg-6 { width: 80px;  height: 155px; }
+.bldg-windows { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 8px; justify-content: center; }
+.bldg-windows span { width: 12px; height: 16px; background: #08001a; border: 1px solid #220060; display: block; }
+.bldg-windows span.on { background: #ffe566; box-shadow: 0 0 6px #ffcc00, 0 0 14px rgba(255,200,0,0.3); border-color: #ffcc00; }
+
+/* Dock */
+.dock {
+  position: absolute;
+  bottom: 30%; left: 5%;
+  width: 55%; height: 28px;
+  background: #3a2010;
+  border-top: 4px solid #5a3820;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.dock-plank {
+  position: absolute;
+  inset: 6px 0 0;
+  background: repeating-linear-gradient(90deg, #4a2c18 0px, #4a2c18 24px, #5a3820 24px, #5a3820 26px);
+}
+.dock-post { position: absolute; bottom: -22px; width: 10px; height: 28px; background: #3a2010; border-radius: 0 0 3px 3px; }
+.dp1 { left: 10%; }
+.dp2 { left: 45%; }
+.dp3 { left: 82%; }
+
+/* Water */
+.water-zone {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 32%;
+  background: linear-gradient(180deg, #0a1840 0%, #06102e 50%, #030818 100%);
+  overflow: hidden;
+  pointer-events: none;
+}
+.wave {
+  position: absolute;
+  left: -50%;
+  width: 200%; height: 18px;
+  border-radius: 50%;
+  background: rgba(30, 80, 180, 0.25);
+  animation: waveSweep ease-in-out infinite;
+}
+.wave-1 { top: 10%; animation-duration: 5s;  }
+.wave-2 { top: 35%; animation-duration: 7s;  animation-delay: -2s;  background: rgba(40,100,200,0.2); }
+.wave-3 { top: 60%; animation-duration: 9s;  animation-delay: -4s;  background: rgba(20,60,160,0.3); }
+@keyframes waveSweep {
+  0%, 100% { transform: translateX(0);   }
+  50%       { transform: translateX(5%); }
+}
+
+/* ─── Enemy Monsters ─────────────────────────────────────────── */
+.enemy {
+  position: absolute;
+  background: var(--mc);
+  z-index: 22;
+  overflow: visible;
+}
+
+/* ── blob — pulsing screaming goop monster ── */
+.enemy-blob {
+  border-radius: 62% 38% 55% 45% / 48% 52% 48% 52%;
+  box-shadow:
+    inset -5px -8px 14px rgba(0,0,0,0.45),
+    0 0 18px var(--mc),
+    0 0 40px var(--mc);
+  animation: enemyPulse 0.75s ease-in-out infinite;
+}
+@keyframes enemyPulse {
+  0%, 100% { transform: scale(1)    skew(0deg);   filter: brightness(1);   }
+  40%       { transform: scale(1.1) skew(-3deg);  filter: brightness(1.5); }
+  70%       { transform: scale(0.95) skew(2deg);  filter: brightness(0.9); }
+}
+
+/* ── spiky — razor-edged spinning death star ── */
+.enemy-spiky {
+  clip-path: polygon(
+    50% 0%,  56% 28%, 80%  5%,  68% 32%,
+    100% 30%, 74% 50%, 95% 72%,  66% 62%,
+    70% 95%,  50% 72%, 30% 95%,  34% 62%,
+     5% 72%,  26% 50%,  0% 30%,  32% 32%,
+    20%  5%,  44% 28%
+  );
+  filter: drop-shadow(0 0 6px var(--mc)) drop-shadow(0 0 18px var(--mc));
+  animation: enemySpin 1.8s linear infinite;
+}
+
+/* ── horned — demon with massive curved horns ── */
+.enemy-horned {
+  border-radius: 48% 48% 44% 44%;
+  box-shadow:
+    inset 0 0 24px rgba(0,0,0,0.5),
+    0 0 16px var(--mc),
+    0 0 36px rgba(0,0,0,0.4);
+  animation: enemyFloat 1.4s ease-in-out infinite;
+}
+.enemy-horned::before,
+.enemy-horned::after {
+  content: '';
+  position: absolute;
+  width: 0; height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 52px solid var(--mc);
+  top: -46px;
+  filter: drop-shadow(0 -6px 10px var(--mc));
+}
+.enemy-horned::before { left: 8%;  transform: rotate(-20deg); }
+.enemy-horned::after  { right: 8%; transform: rotate(20deg);  }
+
+/* ── wiggly — berserk tentacle freak ── */
+.enemy-wiggly {
+  border-radius: 35% 65% 50% 50% / 45% 45% 55% 55%;
+  box-shadow: inset -6px -6px 18px rgba(0,0,0,0.4), 0 0 22px var(--mc);
+  animation: enemyJerk 0.45s ease-in-out infinite;
+}
+.enemy-wiggly::before,
+.enemy-wiggly::after {
+  content: '';
+  position: absolute;
+  width: 22%;
+  height: 55%;
+  background: var(--mc);
+  border-radius: 50% 50% 40% 40%;
+  bottom: -40%;
+  box-shadow: 0 0 10px var(--mc);
+}
+.enemy-wiggly::before { left: 15%;  transform: rotate(-15deg); }
+.enemy-wiggly::after  { right: 15%; transform: rotate(15deg);  }
+@keyframes enemyJerk {
+  0%   { transform: skewX(0deg)    scaleY(1);    border-radius: 35% 65% 50% 50% / 45% 45% 55% 55%; }
+  20%  { transform: skewX(-10deg)  scaleY(1.12); }
+  50%  { transform: skewX(10deg)   scaleY(0.88); border-radius: 65% 35% 50% 50% / 55% 55% 45% 45%; }
+  80%  { transform: skewX(-6deg)   scaleY(1.06); }
+  100% { transform: skewX(0deg)    scaleY(1);    }
+}
+
+/* ── cyclops — colossal screaming nightmare eye ── */
+.enemy-cyclops {
+  border-radius: 46% 46% 38% 38%;
+  box-shadow:
+    inset -6px -10px 24px rgba(0,0,0,0.6),
+    0 0 30px var(--mc),
+    0 0 60px var(--mc),
+    0 0 90px rgba(255,0,0,0.2);
+  animation: enemyThump 0.9s ease-in-out infinite;
+}
+.enemy-cyclops::before {
+  content: '';
+  position: absolute;
+  bottom: -14%;
+  left: 10%; right: 10%;
+  height: 22%;
+  background: #0a0005;
+  clip-path: polygon(
+    0% 0%, 11% 100%, 22% 0%, 33% 100%,
+    44% 0%, 55% 100%, 66% 0%, 77% 100%,
+    88% 0%, 100% 100%, 100% 0%
+  );
+}
+@keyframes enemyThump {
+  0%, 100% { transform: scale(1)    translateY(0);    filter: brightness(1);   }
+  15%       { transform: scale(1.14) translateY(-6px); filter: brightness(1.6); }
+  30%       { transform: scale(0.94) translateY(2px);  }
+  45%       { transform: scale(1)    translateY(0);    }
+}
+
+@keyframes enemyFloat {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes enemySpin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Enemy eyes ── */
+.e-eye {
+  position: absolute;
+  background: #ffee00;
+  border-radius: 50%;
+  border: 2px solid #220000;
+  box-shadow: 0 0 8px #ffcc00, 0 0 16px #ff8800;
+}
+.e-eye-l { width: 30%; height: 28%; top: 20%; left: 10%; }
+.e-eye-r { width: 30%; height: 28%; top: 20%; right: 10%; }
+.e-eye-single {
+  width: 50%; height: 44%;
+  top: 16%; left: 50%;
+  transform: translateX(-50%);
+  background: #ff2200;
+  box-shadow: 0 0 16px #ff2200, 0 0 32px #ff0000;
+}
+
+/* Slit pupil inside cyclops eye */
+.e-slit {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28%; height: 80%;
+  background: #000;
+  border-radius: 50%;
+}
+
+/* Crazy pupils on non-cyclops */
+.e-pupil-s {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 45%; height: 45%;
+  background: #000;
+  border-radius: 50%;
+}
+
+/* Teeth on all enemies */
+.e-teeth {
+  position: absolute;
+  bottom: 6%;
+  left: 8%; right: 8%;
+  height: 18%;
+  background: #111;
+  clip-path: polygon(
+    0% 0%, 10% 100%, 20% 0%, 30% 100%,
+    40% 0%, 50% 100%, 60% 0%, 70% 100%,
+    80% 0%, 90% 100%, 100% 0%
+  );
+  z-index: 3;
+}
+.enemy-spiky .e-eye, .enemy-spiky .e-teeth { display: none; }
+
+/* ─── Splash Pop ─────────────────────────────────────────────── */
+.splash-pop {
+  position: absolute;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: splashRise 0.9s forwards ease-out;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+@keyframes splashRise {
+  0%   { transform: translate(-50%,-50%) translateY(0);     opacity: 1; }
+  60%  { transform: translate(-50%,-50%) translateY(-50px); opacity: 1; }
+  100% { transform: translate(-50%,-50%) translateY(-80px); opacity: 0; }
+}
+.splash-wave  { font-size: 2.2rem; }
+.splash-score {
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(0.7rem, 1.3vw, 1rem);
+  color: #00ffcc;
+  text-shadow: 0 0 8px #00ffcc;
+  font-weight: bold;
+}
+
+/* ─── Green Blood Splatter ───────────────────────────────────── */
+/* ─── Hit Flash (player takes damage) ───────────────────────── */
+.hit-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 46;
+  background: radial-gradient(ellipse at center, rgba(255,0,0,0.5) 0%, rgba(180,0,0,0.25) 50%, transparent 75%);
+  pointer-events: none;
+  animation: hitBurst 0.35s forwards ease-out;
+}
+@keyframes hitBurst {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ─── Game Over overlay ──────────────────────────────────────── */
+.overlay-gameover {
+  background: rgba(40,0,0,0.88);
+}
+
+.blood-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  background: radial-gradient(ellipse at center, rgba(0,255,60,0.55) 0%, rgba(0,180,40,0.3) 50%, transparent 80%);
+  pointer-events: none;
+  animation: flashBurst 0.28s forwards ease-out;
+}
+@keyframes flashBurst {
+  0%   { opacity: 1; transform: scale(1);   }
+  60%  { opacity: 0.7; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+.blood-splatter {
+  position: absolute;
+  z-index: 34;
+  border-radius: 55% 45% 60% 40% / 48% 52% 48% 52%;
+  background: radial-gradient(circle at 35% 35%, #88ff66 0%, #33ee33 35%, #119911 70%, #0a5508 100%);
+  pointer-events: none;
+  animation: splatFade 2.0s forwards ease-out;
+  transform: translate(-50%, -50%) scale(0);
+  box-shadow: 0 0 12px rgba(0,220,40,0.6);
+}
+@keyframes splatFade {
+  0%   { transform: translate(-50%,-50%) scale(0)    rotate(0deg);   opacity: 1;   }
+  18%  { transform: translate(-50%,-50%) scale(1.1)  rotate(-8deg);  opacity: 1;   }
+  40%  { transform: translate(-50%,-50%) scale(1.05) rotate(4deg);   opacity: 0.92; }
+  70%  { transform: translate(-50%,-50%) scale(1.08) rotate(-2deg);  opacity: 0.6; }
+  100% { transform: translate(-50%,-50%) scale(1.15) rotate(6deg);   opacity: 0;   }
+}
+
+/* ─── Captain Monster ────────────────────────────────────────── */
+.monster-wrap {
+  position: absolute;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.monster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: monsterBob 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 20px rgba(0,200,100,0.35));
+  position: relative;
+}
+
+@keyframes monsterBob {
+  0%, 100% { transform: translateY(0)    rotate(-1deg); }
+  50%       { transform: translateY(-12px) rotate(1deg); }
+}
+
+/* Spin + smash attack — two full rotations, violent scale */
+.monster-wrap.attacking .monster {
+  animation: monsterSpin 0.5s cubic-bezier(0.2,0.8,0.4,1.0) forwards !important;
+}
+@keyframes monsterSpin {
+  0%   { transform: rotate(0deg)   scale(1);    filter: drop-shadow(0 8px 20px rgba(0,200,100,0.35)); }
+  20%  { transform: rotate(160deg) scale(1.4);  filter: drop-shadow(0 0 30px rgba(0,255,120,0.9));   }
+  55%  { transform: rotate(560deg) scale(1.3);  filter: drop-shadow(0 0 24px rgba(0,255,100,0.7));   }
+  80%  { transform: rotate(700deg) scale(1.05); }
+  100% { transform: rotate(720deg) scale(1);    filter: drop-shadow(0 8px 20px rgba(0,200,100,0.35)); }
+}
+
+/* Hammer */
+.m-hammer {
+  position: absolute;
+  right: -52px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: hammerRest 3s ease-in-out infinite;
+}
+@keyframes hammerRest {
+  0%, 100% { transform: rotate(12deg); }
+  50%       { transform: rotate(-6deg); }
+}
+.monster-wrap.attacking .m-hammer {
+  animation: hammerSlam 0.5s cubic-bezier(0.1,0.9,0.3,1.0) forwards !important;
+}
+@keyframes hammerSlam {
+  0%   { transform: rotate(-90deg) scale(1);    }
+  25%  { transform: rotate(-110deg) scale(1.3); }
+  50%  { transform: rotate(140deg) scale(1.5);  filter: drop-shadow(0 0 14px #ffffaa); }
+  70%  { transform: rotate(160deg) scale(1.2);  }
+  100% { transform: rotate(12deg) scale(1);     }
+}
+.hammer-head {
+  width: 28px;
+  height: 20px;
+  background: linear-gradient(180deg, #aaaaaa 0%, #666666 100%);
+  border-radius: 4px;
+  border: 2px solid #444;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.hammer-handle {
+  width: 8px;
+  height: 46px;
+  background: linear-gradient(180deg, #8B5E3C 0%, #5a3820 100%);
+  border-radius: 4px;
+  border: 1px solid #3a2010;
+  margin-top: -1px;
+}
+
+/* Monster head */
+.monster-head {
+  width: 100px; height: 88px;
+  background: linear-gradient(180deg, #1a8844 0%, #136633 60%, #0e4d26 100%);
+  border-radius: 50% 50% 40% 40%;
+  position: relative;
+  border: 2px solid #0e4d26;
+  margin-top: 0;
+  z-index: 1;
+}
+.m-eye {
+  position: absolute;
+  width: 26px; height: 26px;
+  background: #ffffcc;
+  border-radius: 50%;
+  border: 2px solid #0a3318;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: eyeShift 4s ease-in-out infinite;
+}
+.m-eye-l { top: 20px; left: 14px; }
+.m-eye-r { top: 20px; right: 14px; }
+@keyframes eyeShift {
+  0%, 80%, 100% { transform: none; }
+  85%            { transform: translateX(3px) translateY(1px); }
+}
+.m-pupil { width: 14px; height: 14px; background: #110033; border-radius: 50%; }
+.m-brow { position: absolute; width: 28px; height: 6px; background: #0a3318; border-radius: 4px; top: 11px; }
+.m-brow-l { left: 12px;  transform: rotate(-12deg); }
+.m-brow-r { right: 12px; transform: rotate(12deg);  }
+
+.m-mouth {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px; height: 22px;
+  background: #0a1a0a;
+  border-radius: 0 0 24px 24px;
+  border: 2px solid #0a3318;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding-top: 2px;
+  transition: height 0.1s ease, background 0.1s ease, border-radius 0.1s ease;
+}
+.m-mouth.mouth-open {
+  height: 42px;
+  background: #cc1100;
+  border-radius: 0 0 30px 30px;
+}
+.fang {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 14px solid #ffffee;
+  margin-top: -2px;
+}
+.m-nostril { position: absolute; width: 6px; height: 5px; background: #0a3318; border-radius: 50%; bottom: 28px; }
+.m-nostril-l { left: 35px; }
+.m-nostril-r { right: 35px; }
+
+/* Monster body */
+.monster-body-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: -4px;
+}
+.monster-torso {
+  width: 88px; height: 70px;
+  background: linear-gradient(180deg, #1a8844 0%, #136633 60%, #0e5028 100%);
+  border-radius: 20px 20px 30px 30px;
+  border: 2px solid #0a3820;
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 8px;
+}
+.m-scale { width: 18px; height: 18px; background: #0d5025; border-radius: 50% 50% 0 0; border: 1px solid #0a3018; }
+.m-arm {
+  width: 24px; height: 50px;
+  background: linear-gradient(180deg, #1a8844 0%, #0e5028 100%);
+  border-radius: 12px;
+  border: 2px solid #0a3820;
+}
+.m-arm-l { border-radius: 12px 4px 4px 12px; transform: rotate(15deg);  margin-right: -4px; }
+.m-arm-r { border-radius: 4px 12px 12px 4px; transform: rotate(-15deg); margin-left: -4px; animation: armWave 2s ease-in-out infinite; }
+@keyframes armWave {
+  0%, 100% { transform: rotate(-15deg); }
+  50%       { transform: rotate(-35deg) translateY(-5px); }
+}
+.monster-wrap.attacking .m-arm-r { animation: none !important; transform: rotate(-80deg) translateY(-10px); }
+
+/* Monster tail */
+.monster-tail {
+  width: 0; height: 0;
+  border-left: 22px solid transparent;
+  border-right: 22px solid transparent;
+  border-top: 38px solid #136633;
+  margin-top: -2px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* Splash at monster base */
+.monster-splash { display: flex; gap: 4px; margin-top: 2px; }
+.ms-drop {
+  background: rgba(80,160,255,0.7);
+  border-radius: 50%;
+  animation: dropBounce ease-in-out infinite;
+}
+.ms-d1 { animation-duration: 1.1s; animation-delay: 0s;    width: 6px;  height: 6px;  }
+.ms-d2 { animation-duration: 1.4s; animation-delay: 0.2s;  width: 10px; height: 10px; }
+.ms-d3 { animation-duration: 1.0s; animation-delay: 0.4s;  width: 7px;  height: 7px;  }
+.ms-d4 { animation-duration: 1.6s; animation-delay: 0.1s;  width: 9px;  height: 9px;  }
+.ms-d5 { animation-duration: 1.2s; animation-delay: 0.3s;  width: 6px;  height: 6px;  }
+@keyframes dropBounce {
+  0%, 100% { transform: translateY(0);     opacity: 0.6; }
+  50%       { transform: translateY(-14px); opacity: 1;   }
+}
+
+/* ─── Controls Hint ──────────────────────────────────────────── */
+.controls-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(0.4rem, 0.8vw, 0.6rem);
+  color: rgba(180, 160, 255, 0.55);
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+/* ─── Overlays ───────────────────────────────────────────────── */
+.overlay-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,15,0.72);
+  backdrop-filter: blur(4px);
+  animation: overlayFadeIn 0.5s ease;
+}
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.overlay-clear { background: rgba(0,30,0,0.8); }
+.overlay-box {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: overlayBoxPop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes overlayBoxPop {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.ov-eyebrow { font-family: 'Press Start 2P', cursive; font-size: clamp(0.7rem,1.5vw,1rem); color: rgba(200,180,255,0.8); letter-spacing: 4px; }
+.ov-title   { font-size: clamp(3.5rem,8vw,7rem); color: #ff8844; text-shadow: 0 0 20px #ff4400, 0 0 50px #cc2200; letter-spacing: 6px; line-height: 1; }
+.clear-score { color: #ffe566; text-shadow: 0 0 20px #ffaa00, 0 0 50px #ff8800; }
+.ov-sub     { font-size: clamp(1.2rem,2.5vw,2rem); color: rgba(220,200,255,0.9); letter-spacing: 2px; }
+.ov-tip     { font-family: 'Press Start 2P', cursive; font-size: clamp(0.5rem,1.1vw,0.75rem); color: rgba(160,220,255,0.8); letter-spacing: 1px; line-height: 1.7; }
+.ov-btn {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.4rem,2.5vw,2rem);
+  letter-spacing: 3px;
+  color: #fff;
+  background: linear-gradient(180deg, #44bb44 0%, #22aa22 50%, #116611 100%);
+  border: 2px solid #88ff88;
+  border-radius: 10px;
+  padding: 12px 36px;
+  cursor: pointer;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  box-shadow: 0 0 18px #33cc33;
+  margin-top: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ov-btn:hover { transform: scale(1.07); box-shadow: 0 0 30px #55ee55; }
+
+/* ─── Back Button ────────────────────────────────────────────── */
+.back-btn {
+  position: absolute;
+  top: 68px; left: 16px;
+  z-index: 50;
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(0.45rem,0.9vw,0.65rem);
+  color: rgba(200,180,255,0.7);
+  background: rgba(20,0,40,0.65);
+  border: 1px solid rgba(150,100,255,0.35);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.15s, background 0.15s;
+}
+.back-btn:hover { color: #fff; background: rgba(40,0,80,0.85); }
