@@ -11,6 +11,7 @@ const MONSTER_TYPES = [
 ];
 
 const COLORS = ['#ff3344', '#3399ff', '#ffdd00', '#cc44ff', '#ff8800'];
+const SCREAMS = ['KILL YOU!', 'AAARGH!', 'RAWWWR!', "I'LL EAT YOU!", 'HELP ME!', 'RUN!', 'NOOOO!', '...MAMA?'];
 
 const GOAL = 20;
 let eid = 0;
@@ -26,7 +27,8 @@ function makeEnemy() {
   else                 { x = 8;  y = 15 + Math.random() * 60; }
   const angle = Math.random() * Math.PI * 2;
   const spd   = 0.025 + Math.random() * 0.035;
-  return { id: ++eid, ...mt, color, x, y, vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd };
+  return { id: ++eid, ...mt, color, x, y, vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd,
+    scream: SCREAMS[Math.floor(Math.random() * SCREAMS.length)] };
 }
 
 export default function GameScreen({ onBack, onLevelComplete }) {
@@ -42,6 +44,9 @@ export default function GameScreen({ onBack, onLevelComplete }) {
   const [isAttacking,setIsAttacking]= useState(false);
   const [levelClear, setLevelClear] = useState(false);
   const [playerPos,  setPlayerPos]  = useState({ x: 50, y: 55 });
+  const [comboText,  setComboText]  = useState(null);
+  const [screenShake,setScreenShake]= useState(false);
+  const [bloodPools, setBloodPools] = useState([]);
 
   const handleBack = () => { stopMusic(); onBack(); };
 
@@ -154,15 +159,30 @@ export default function GameScreen({ onBack, onLevelComplete }) {
             Math.sqrt(dx * dx + dy * dy) < 26 ? hits.push(en) : survivors.push(en);
           }
           if (hits.length > 0) {
-            const gained = hits.reduce((s, en) => s + en.pts, 0);
+            const combo = hits.length >= 4 ? 4 : hits.length >= 2 ? hits.length : 1;
+            const gained = hits.reduce((s, en) => s + en.pts, 0) * combo;
             setScore(s => s + gained);
+            if (hits.length >= 2) {
+              setComboText(`COMBO x${hits.length}!`);
+              setTimeout(() => setComboText(null), 1500);
+            }
+            setScreenShake(true);
+            setTimeout(() => setScreenShake(false), 420);
+
+            const newPools = hits.map(en => ({
+              id: Date.now() + en.id + 99999,
+              x: en.x, y: Math.min(en.y + 5, 80),
+              size: Math.round(en.w * 1.9 + Math.random() * en.w),
+            }));
+            setBloodPools(p => [...p, ...newPools]);
+            setTimeout(() => setBloodPools(p => p.filter(pool => !newPools.find(n => n.id === pool.id))), 9000);
 
             const newK = killRef.current + hits.length;
             killRef.current = newK;
             setKillCount(newK);
             if (newK >= GOAL) setTimeout(() => setLevelClear(true), 400);
 
-            const pops = hits.map(en => ({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts }));
+            const pops = hits.map(en => ({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts * combo }));
             setSplashes(sp => [...sp, ...pops]);
             setTimeout(() => setSplashes(sp => sp.filter(s => !pops.find(p => p.id === s.id))), 900);
 
@@ -214,7 +234,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
   }, [showIntro]);
 
   return (
-    <div className="game-container">
+    <div className={`game-container${screenShake ? ' shaking' : ''}`}>
 
       {/* ── HUD ── */}
       <div className="hud">
@@ -268,6 +288,13 @@ export default function GameScreen({ onBack, onLevelComplete }) {
           <div className="wave wave-3" />
         </div>
 
+        {/* ── Persistent blood pools on the floor ── */}
+        {bloodPools.map(p => (
+          <div key={p.id} className="blood-pool"
+            style={{ left:`${p.x}%`, top:`${p.y}%`, width:p.size, height:Math.round(p.size * 0.42) }}
+          />
+        ))}
+
         {/* ── Enemy monsters ── */}
         {enemies.map(e => (
           <div
@@ -281,6 +308,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
               '--mc':  e.color,
             }}
           >
+            <div className="scream-bubble">{e.scream}</div>
             {e.type === 'cyclops' ? (
               <div className="e-eye e-eye-single"><div className="e-slit" /></div>
             ) : (
@@ -307,6 +335,9 @@ export default function GameScreen({ onBack, onLevelComplete }) {
             style={{ left: `${b.x}%`, top: `${b.y}%`, width: b.size, height: b.size }}
           />
         ))}
+
+        {/* ── Combo flash ── */}
+        {comboText && <div className="combo-flash">{comboText}</div>}
 
         {/* ── Splash pop-ups ── */}
         {splashes.map(s => (

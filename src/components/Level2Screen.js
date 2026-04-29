@@ -11,8 +11,18 @@ const SAW_TYPES = [
 ];
 
 const SAW_COLORS = ['#888888', '#aaaaaa', '#999999', '#bbbbbb', '#777777'];
-const GOAL = 20;
+const GOAL_REGULAR = 9;
+const BOSS_HP_MAX  = 3;
 let eid = 0;
+
+function makeBoss2() {
+  const angle = Math.random() * Math.PI * 2;
+  return {
+    id: ++eid, isBoss: true, w: 120, h: 120, pts: 600,
+    hp: BOSS_HP_MAX, x: 50, y: 38,
+    vx: Math.cos(angle) * 0.018, vy: Math.sin(angle) * 0.018,
+  };
+}
 
 function makeSaw() {
   const mt = SAW_TYPES[Math.floor(Math.random() * SAW_TYPES.length)];
@@ -581,6 +591,11 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
   const [isAttacking, setIsAttacking] = useState(false);
   const [levelClear,  setLevelClear]  = useState(false);
   const [playerPos,   setPlayerPos]   = useState({ x: 50, y: 55 });
+  const [bossSpawned, setBossSpawned] = useState(false);
+  const [bossHp,      setBossHp]      = useState(BOSS_HP_MAX);
+  const [bossSplit,   setBossSplit]   = useState(null);
+  const [geysers,     setGeysers]     = useState([]);
+  const [trailParts,  setTrailParts]  = useState([]);
 
   const handleBack = () => { stopMusic(); onBack(); };
 
@@ -593,6 +608,8 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
   const livesRef       = useRef(3);
   const attackerIdxRef = useRef(0);
   const enemyAttackRef = useRef(null);
+  const bossSpawnedRef = useRef(false);
+  const bossHpRef      = useRef(BOSS_HP_MAX);
 
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
 
@@ -611,8 +628,63 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
   useEffect(() => {
     if (!gameActive) return;
     const t = setInterval(() => {
-      setEnemies(prev => prev.length >= 10 ? prev : [...prev, makeSaw()]);
+      if (bossSpawnedRef.current) return;
+      setEnemies(prev => prev.filter(e => !e.isBoss).length >= 10 ? prev : [...prev, makeSaw()]);
     }, 1800);
+    return () => clearInterval(t);
+  }, [gameActive]);
+
+  // Lava geysers — random floor hazards every 3-7s
+  useEffect(() => {
+    if (!gameActive) return;
+    let timeout;
+    const scheduleGeyser = () => {
+      timeout = setTimeout(() => {
+        if (livesRef.current <= 0) { scheduleGeyser(); return; }
+        const gid = Date.now();
+        const gx = 8 + Math.random() * 84;
+        setGeysers(g => [...g, { id: gid, x: gx }]);
+        // damage checks at 400ms, 900ms, 1400ms into geyser lifetime
+        [400, 900, 1400].forEach(delay => {
+          setTimeout(() => {
+            if (livesRef.current <= 0) return;
+            const { x: px, y: py } = playerRef.current;
+            if (Math.abs(px - gx) < 9 && py > 58) {
+              const nl = Math.max(0, livesRef.current - 1);
+              livesRef.current = nl;
+              setLives(nl);
+              setHitFlash(true);
+              setTimeout(() => setHitFlash(false), 350);
+            }
+          }, delay);
+        });
+        setTimeout(() => setGeysers(g => g.filter(g2 => g2.id !== gid)), 2000);
+        scheduleGeyser();
+      }, 3000 + Math.random() * 4000);
+    };
+    scheduleGeyser();
+    return () => clearTimeout(timeout);
+  }, [gameActive]);
+
+  // Blood trails — snapshot saw positions every 110ms
+  useEffect(() => {
+    if (!gameActive) return;
+    const t = setInterval(() => {
+      const now = Date.now();
+      setTrailParts(prev => {
+        const alive = prev.filter(p => now - p.born < 550);
+        const newTrails = enemiesRef.current
+          .filter(e => !e.isBoss && Math.random() < 0.65)
+          .map(e => ({
+            id: now + e.id + Math.random(),
+            x: e.x + (Math.random() - 0.5) * e.w * 0.5,
+            y: e.y + (Math.random() - 0.5) * e.h * 0.5,
+            size: Math.round(5 + Math.random() * 10),
+            born: now,
+          }));
+        return [...alive, ...newTrails].slice(-90);
+      });
+    }, 110);
     return () => clearInterval(t);
   }, [gameActive]);
 
@@ -676,41 +748,97 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
         setIsAttacking(true);
         setTimeout(() => {
           const { x: px, y: py } = playerRef.current;
-          const hits = [], survivors = [];
+          const regularHits = [], bossHits = [];
+          let newEnemies = [];
+          const splitSaws = [];
+
           for (const en of enemiesRef.current) {
             const dx = en.x - px, dy = en.y - py;
-            Math.sqrt(dx * dx + dy * dy) < 26 ? hits.push(en) : survivors.push(en);
+            if (Math.sqrt(dx * dx + dy * dy) < (en.isBoss ? 28 : 26)) {
+              if (en.isBoss) {
+                bossHits.push(en);
+              } else {
+                regularHits.push(en);
+                if (en.w >= 100) {
+                  const a1 = Math.random() * Math.PI * 2;
+                  const a2 = a1 + Math.PI * (0.7 + Math.random() * 0.6);
+                  const sp = 0.1 + Math.random() * 0.06;
+                  splitSaws.push(
+                    { id: ++eid, type:'saw', w:58, h:58, pts:75, color:en.color, x:en.x+2, y:en.y-2, vx:Math.cos(a1)*sp, vy:Math.sin(a1)*sp },
+                    { id: ++eid, type:'saw', w:58, h:58, pts:75, color:en.color, x:en.x-2, y:en.y+2, vx:Math.cos(a2)*sp, vy:Math.sin(a2)*sp }
+                  );
+                }
+              }
+            } else {
+              newEnemies.push(en);
+            }
           }
-          if (hits.length > 0) {
-            setScore(s => s + hits.reduce((a, en) => a + en.pts, 0));
-            const newK = killRef.current + hits.length;
-            killRef.current = newK;
-            setKillCount(newK);
-            if (newK >= GOAL) setTimeout(() => setLevelClear(true), 400);
-            const pops = hits.map(en => ({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts }));
-            setSplashes(sp => [...sp, ...pops]);
-            setTimeout(() => setSplashes(sp => sp.filter(s => !pops.find(p => p.id === s.id))), 900);
+
+          newEnemies = [...newEnemies, ...splitSaws];
+
+          let scoreGained = regularHits.reduce((s, en) => s + en.pts, 0);
+          let bossKillPos = null;
+
+          for (const en of bossHits) {
+            const newHp = en.hp - 1;
+            bossHpRef.current = newHp;
+            setBossHp(newHp);
+            if (newHp <= 0) {
+              scoreGained += en.pts;
+              bossKillPos = { x: en.x, y: en.y };
+            } else {
+              newEnemies.push({ ...en, hp: newHp });
+            }
+          }
+
+          if (regularHits.length > 0 || bossHits.length > 0) {
+            if (scoreGained > 0) setScore(s => s + scoreGained);
+
+            if (regularHits.length > 0) {
+              const newK = killRef.current + regularHits.length;
+              killRef.current = newK;
+              setKillCount(newK);
+              if (newK >= GOAL_REGULAR && !bossSpawnedRef.current) {
+                bossSpawnedRef.current = true;
+                setBossSpawned(true);
+                bossHpRef.current = BOSS_HP_MAX;
+                setBossHp(BOSS_HP_MAX);
+                newEnemies.push(makeBoss2());
+              }
+            }
+
+            if (bossKillPos) {
+              setBossSplit(bossKillPos);
+              setTimeout(() => setLevelClear(true), 2800);
+            }
+
+            const allHits = [...regularHits, ...bossHits.filter(en => en.hp - 1 <= 0)];
+            const pops = allHits.map(en => ({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts }));
+            if (pops.length > 0) {
+              setSplashes(sp => [...sp, ...pops]);
+              setTimeout(() => setSplashes(sp => sp.filter(s => !pops.find(p => p.id === s.id))), 900);
+            }
+
             setBloodFlash(true);
-            setTimeout(() => setBloodFlash(false), 280);
-            const newBloods = hits.flatMap(en => {
+            setTimeout(() => setBloodFlash(false), bossKillPos ? 800 : 280);
+
+            const bloodSources = [...regularHits, ...(bossKillPos ? bossHits.filter(en => en.hp - 1 <= 0) : [])];
+            const newBloods = bloodSources.flatMap(en => {
               const base = Date.now() + en.id * 100;
-              const spreads = [
-                [0,0,0,4.5],[1,-28,-22,3.2],[2,26,-18,3.0],[3,-18,28,2.8],[4,20,24,2.6],
-                [5,-32,6,2.4],[6,30,8,2.2],[7,4,-34,2.0],[8,-8,32,1.8],
-                [9,-22,-30,1.6],[10,24,-28,1.5],[11,-36,18,1.4],
-                [12,34,20,1.3],[13,-6,38,1.2],[14,12,-38,1.1],
-              ];
-              return spreads.map(([i, ox=0, oy=0, mult=1]) => ({
+              const count = bossKillPos ? 40 : 15;
+              const spread = bossKillPos ? 110 : 50;
+              return Array.from({ length: count }).map((_, i) => ({
                 id: base + i,
-                x: en.x + ox * (0.6 + Math.random() * 0.8),
-                y: en.y + oy * (0.6 + Math.random() * 0.8),
-                size: Math.round(en.w * mult * (0.8 + Math.random() * 0.5)),
+                x: en.x + (Math.random() - 0.5) * spread,
+                y: en.y + (Math.random() - 0.5) * spread * 0.8,
+                size: Math.round((bossKillPos ? 70 : 28) * (0.5 + Math.random() * 0.9)),
               }));
             });
             setBloods(b => [...b, ...newBloods]);
-            setTimeout(() => setBloods(b => b.filter(bl => !newBloods.find(n => n.id === bl.id))), 2000);
-            setEnemies(survivors);
-            enemiesRef.current = survivors;
+            setTimeout(() => setBloods(b => b.filter(bl => !newBloods.find(n => n.id === bl.id))), bossKillPos ? 4000 : 2000);
+
+            setEnemies(newEnemies);
+            enemiesRef.current = newEnemies;
           }
         }, 300);
         setTimeout(() => { setIsAttacking(false); cooldownRef.current = false; }, 500);
@@ -735,12 +863,24 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
           <span className="level-sub" style={{color:'rgba(255,160,100,0.8)'}}>Hell's Bladeyard</span>
         </div>
         <div className="hud-section hud-right">
+          {bossSpawned && (
+            <div className="l3-boss-hpbar">
+              <span className="hud-label" style={{color:'#ff4400',marginBottom:3}}>DEMON HP</span>
+              <div className="l3-boss-pips">
+                {Array.from({length:BOSS_HP_MAX}).map((_,i) => (
+                  <div key={i} className={`l3-boss-pip ${i < bossHp ? 'pip-full' : 'pip-empty'}`} />
+                ))}
+              </div>
+            </div>
+          )}
           <span className="hud-label">LIVES</span>
           <span className="hud-value lives-row">
             {Array.from({ length: lives }).map((_, i) => <span key={i} className="life-icon">❤️</span>)}
             {Array.from({ length: Math.max(0, 3 - lives) }).map((_, i) => <span key={'e'+i} className="life-icon" style={{opacity:0.2}}>🖤</span>)}
           </span>
-          <span className="hud-label" style={{marginTop:4}}>{killCount}/{GOAL} SMASHED</span>
+          <span className="hud-label" style={{marginTop:4}}>
+            {bossSpawned ? 'BOSS FIGHT!' : `${killCount}/${GOAL_REGULAR} SMASHED`}
+          </span>
         </div>
       </div>
 
@@ -781,11 +921,53 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
           <div className="l2-flame l2-fl5"/>
         </div>
 
-        {enemies.map(e => (
-          <div key={e.id} className="enemy l2-enemy-saw"
-            style={{ left:`calc(${e.x}% - ${e.w/2}px)`, top:`calc(${e.y}% - ${e.h/2}px)`, width:e.w, height:e.h, '--mc':e.color }}
+        {/* Blood trails behind saws */}
+        {trailParts.map(t => (
+          <div key={t.id} className="l2-trail-dot"
+            style={{ left:`${t.x}%`, top:`${t.y}%`, width:t.size, height:t.size }}
           />
         ))}
+
+        {enemies.map(e => (
+          e.isBoss ? (
+            <div key={e.id} className="enemy l2-enemy-boss"
+              style={{ left:`calc(${e.x}% - ${e.w/2}px)`, top:`calc(${e.y}% - ${e.h/2}px)`, width:e.w, height:e.h }}
+            >
+              <div className="l2-bh-l" /><div className="l2-bh-r" />
+              <div className="l2-be-l"><div className="l2-be-pupil" /></div>
+              <div className="l2-be-r"><div className="l2-be-pupil" /></div>
+              <div className="l2-bm" />
+              <div className="l2-boss-floating-hp">
+                {Array.from({length:BOSS_HP_MAX}).map((_,i) => (
+                  <div key={i} className={`l3-boss-pip-sm ${i < e.hp ? 'pip-full' : 'pip-empty'}`} />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div key={e.id} className="enemy l2-enemy-saw"
+              style={{ left:`calc(${e.x}% - ${e.w/2}px)`, top:`calc(${e.y}% - ${e.h/2}px)`, width:e.w, height:e.h, '--mc':e.color }}
+            />
+          )
+        ))}
+
+        {/* Lava geysers */}
+        {geysers.map(g => (
+          <div key={g.id} className="l2-geyser" style={{ left:`${g.x}%` }} />
+        ))}
+
+        {/* Boss split */}
+        {bossSplit && (
+          <div className="l2-split-wrap" style={{ left:`${bossSplit.x}%`, top:`${bossSplit.y}%` }}>
+            <div className="l2-split-top" />
+            <div className="l2-split-bottom" />
+            <div className="l2-split-gush" />
+            <div className="l2-split-gush l2-split-gush-2" />
+            <div className="l2-split-blob l2-sb-1" />
+            <div className="l2-split-blob l2-sb-2" />
+            <div className="l2-split-blob l2-sb-3" />
+            <div className="l2-split-blob l2-sb-4" />
+          </div>
+        )}
 
         {hitFlash   && <div className="hit-flash" />}
         {bloodFlash && <div className="blood-flash" />}
@@ -878,7 +1060,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
           <div className="overlay-box">
             <p className="ov-eyebrow">LEVEL COMPLETE!</p>
             <h2 className="ov-title clear-score">{String(score).padStart(6, '0')}</h2>
-            <h3 className="ov-sub">All blades smashed! 🩸</h3>
+            <h3 className="ov-sub">Demon slain — Hell is yours! 🩸</h3>
             {onLevelComplete && (
               <button className="ov-btn" onClick={() => { stopMusic(); onLevelComplete(); }}>Next Level →</button>
             )}

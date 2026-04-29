@@ -13,7 +13,15 @@ function makeMinion() {
   else if (side === 1) { x = 88; y = 15 + Math.random() * 60; }
   else if (side === 2) { x = 10 + Math.random() * 80; y = 80; }
   else                 { x = 8;  y = 15 + Math.random() * 60; }
-  return { id: ++eid, isBoss: false, w: 46, h: 56, pts: 100, hp: 1, x, y };
+  return { id: ++eid, isBoss: false, isNPC: false, w: 46, h: 56, pts: 100, hp: 1, x, y };
+}
+
+function makeDrunk() {
+  const x = 18 + Math.random() * 64;
+  const y = 48 + Math.random() * 26;
+  const angle = Math.random() * Math.PI * 2;
+  return { id: ++eid, isBoss: false, isNPC: true, w: 38, h: 52, pts: 50, hp: 1, x, y,
+    vx: Math.cos(angle) * 0.022, vy: Math.sin(angle) * 0.012 };
 }
 
 function makeBoss() {
@@ -28,7 +36,7 @@ export default function Level3Screen({ onBack }) {
   const [killCount,   setKillCount]   = useState(0);
   const [lives,       setLives]       = useState(3);
   const [hitFlash,    setHitFlash]    = useState(false);
-  const [enemies,     setEnemies]     = useState(() => [makeMinion(), makeMinion(), makeMinion()]);
+  const [enemies,     setEnemies]     = useState(() => [makeMinion(), makeMinion(), makeMinion(), makeDrunk(), makeDrunk()]);
   const [splashes,    setSplashes]    = useState([]);
   const [bloods,      setBloods]      = useState([]);
   const [bloodFlash,  setBloodFlash]  = useState(false);
@@ -37,8 +45,11 @@ export default function Level3Screen({ onBack }) {
   const [levelClear,  setLevelClear]  = useState(false);
   const [bossSpawned, setBossSpawned] = useState(false);
   const [bossHp,      setBossHp]      = useState(BOSS_HP_MAX);
-  const [bossSplit,   setBossSplit]   = useState(null); // {x,y} when boss dies
+  const [bossSplit,   setBossSplit]   = useState(null);
   const [playerPos,   setPlayerPos]   = useState({ x: 50, y: 55 });
+  const [bottles,     setBottles]     = useState([]);
+  const [floorBloods, setFloorBloods] = useState([]);
+  const [bossEntering,setBossEntering]= useState(false);
 
   const handleBack = () => { stopMusic(); onBack(); };
 
@@ -52,6 +63,7 @@ export default function Level3Screen({ onBack }) {
   const bossSpawnedRef = useRef(false);
   const bossHpRef      = useRef(BOSS_HP_MAX);
   const enemyAttackRef = useRef(null);
+  const bottlesRef     = useRef([]);
 
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
 
@@ -67,10 +79,30 @@ export default function Level3Screen({ onBack }) {
     const t = setInterval(() => {
       if (bossSpawnedRef.current) return;
       setEnemies(prev => {
-        if (prev.filter(e => !e.isBoss).length >= 5) return prev;
+        if (prev.filter(e => !e.isBoss && !e.isNPC).length >= 5) return prev;
         return [...prev, makeMinion()];
       });
     }, 2200);
+    return () => clearInterval(t);
+  }, [showIntro]);
+
+  // Beer bottle throwing — a random minion throws every 3.5s
+  useEffect(() => {
+    if (showIntro) return;
+    const t = setInterval(() => {
+      if (livesRef.current <= 0) return;
+      const minions = enemiesRef.current.filter(e => !e.isBoss && !e.isNPC);
+      if (minions.length === 0) return;
+      const thrower = minions[Math.floor(Math.random() * minions.length)];
+      const { x: px, y: py } = playerRef.current;
+      const dx = px - thrower.x, dy = py - thrower.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 2) return;
+      const spd = 0.38;
+      const nb = { id: Date.now(), x: thrower.x, y: thrower.y, vx: (dx/dist)*spd, vy: (dy/dist)*spd };
+      bottlesRef.current = [...bottlesRef.current, nb];
+      setBottles([...bottlesRef.current]);
+    }, 3500);
     return () => clearInterval(t);
   }, [showIntro]);
 
@@ -113,6 +145,13 @@ export default function Level3Screen({ onBack }) {
       setPlayerPos({ x, y });
 
       setEnemies(prev => prev.map(e => {
+        if (e.isNPC) {
+          let nx = e.x + e.vx, ny = e.y + e.vy;
+          let nvx = e.vx, nvy = e.vy;
+          if (nx < 10 || nx > 86) { nvx = -nvx; nx = Math.max(10, Math.min(86, nx)); }
+          if (ny < 42 || ny > 78) { nvy = -nvy; ny = Math.max(42, Math.min(78, ny)); }
+          return { ...e, x: nx, y: ny, vx: nvx, vy: nvy };
+        }
         const dx = x - e.x, dy = y - e.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 0.5) return e;
@@ -121,6 +160,28 @@ export default function Level3Screen({ onBack }) {
         const ny = Math.max(8, Math.min(82, e.y + (dy / dist) * spd));
         return { ...e, x: nx, y: ny };
       }));
+
+      // Move bottles
+      const { x: bpx, y: bpy } = playerRef.current;
+      const movedBottles = bottlesRef.current
+        .map(b => ({ ...b, x: b.x + b.vx, y: b.y + b.vy }))
+        .filter(b => {
+          if (b.x < 1 || b.x > 99 || b.y < 5 || b.y > 92) return false;
+          const dx = b.x - bpx, dy = b.y - bpy;
+          if (Math.sqrt(dx * dx + dy * dy) < 5) {
+            if (livesRef.current > 0) {
+              const nl = Math.max(0, livesRef.current - 1);
+              livesRef.current = nl;
+              setLives(nl);
+              setHitFlash(true);
+              setTimeout(() => setHitFlash(false), 350);
+            }
+            return false;
+          }
+          return true;
+        });
+      bottlesRef.current = movedBottles;
+      setBottles([...movedBottles]);
 
       rafRef.current = requestAnimationFrame(tick);
     };
@@ -171,6 +232,10 @@ export default function Level3Screen({ onBack }) {
               } else {
                 newEnemies[i] = { ...en, hp: newHp };
               }
+            } else if (en.isNPC) {
+              scoreGained += en.pts;
+              pops.push({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts });
+              newEnemies.splice(i, 1);
             } else {
               scoreGained += en.pts;
               regularKills++;
@@ -191,8 +256,13 @@ export default function Level3Screen({ onBack }) {
                 setBossSpawned(true);
                 bossHpRef.current = BOSS_HP_MAX;
                 setBossHp(BOSS_HP_MAX);
-                const boss = makeBoss();
-                newEnemies.push(boss);
+                setBossEntering(true);
+                setTimeout(() => {
+                  setBossEntering(false);
+                  const boss = makeBoss();
+                  setEnemies(prev => [...prev, boss]);
+                  enemiesRef.current = [...enemiesRef.current, boss];
+                }, 2400);
               }
             }
 
@@ -202,6 +272,17 @@ export default function Level3Screen({ onBack }) {
             if (pops.length > 0) {
               setSplashes(sp => [...sp, ...pops]);
               setTimeout(() => setSplashes(sp => sp.filter(s => !pops.find(p => p.id === s.id))), 900);
+            }
+
+            // Floor blood stains (permanent-ish 30s)
+            const killedEnemies = bloodSources.filter(en => !en.isBoss || bossKilled);
+            if (killedEnemies.length > 0) {
+              const newFloor = killedEnemies.flatMap(en => [
+                { id: Date.now() + en.id + 80000, x: en.x + (Math.random()-0.5)*10, y: 70 + Math.random()*12, size: 24 + Math.random()*34 },
+                { id: Date.now() + en.id + 80001, x: en.x + (Math.random()-0.5)*14, y: 72 + Math.random()*10, size: 18 + Math.random()*28 },
+              ]);
+              setFloorBloods(f => [...f, ...newFloor]);
+              setTimeout(() => setFloorBloods(f => f.filter(fb => !newFloor.find(n => n.id === fb.id))), 30000);
             }
 
             setBloodFlash(true);
@@ -348,11 +429,25 @@ export default function Level3Screen({ onBack }) {
         {/* Floor planks */}
         <div className="l3-floor" />
 
+        {/* ── Floor blood stains ── */}
+        {floorBloods.map(f => (
+          <div key={f.id} className="l3-floor-blood"
+            style={{ left:`${f.x}%`, top:`${f.y}%`, width:f.size, height:Math.round(f.size * 0.45) }}
+          />
+        ))}
+
+        {/* ── Thrown beer bottles ── */}
+        {bottles.map(b => (
+          <div key={b.id} className="l3-thrown-bottle"
+            style={{ left:`${b.x}%`, top:`${b.y}%` }}
+          />
+        ))}
+
         {/* ── Enemies ── */}
         {enemies.map(e => (
           <div
             key={e.id}
-            className={`enemy ${e.isBoss ? 'l3-enemy-boss' : 'l3-enemy-minion'}`}
+            className={`enemy ${e.isBoss ? 'l3-enemy-boss' : e.isNPC ? 'l3-drunk' : 'l3-enemy-minion'}`}
             style={{
               left:   `calc(${e.x}% - ${e.w / 2}px)`,
               top:    `calc(${e.y}% - ${e.h / 2}px)`,
@@ -360,14 +455,12 @@ export default function Level3Screen({ onBack }) {
               height: e.h,
             }}
           >
-            {/* Minion arms */}
-            {!e.isBoss && <div className="l3-m-arm l3-m-arm-l" />}
-            {!e.isBoss && <div className="l3-m-arm l3-m-arm-r" />}
-            {/* Knife (minions) */}
-            {!e.isBoss && <div className="l3-knife" />}
-            {/* Angry brows (minions) */}
-            {!e.isBoss && <div className="l3-m-brow l3-m-brow-l" />}
-            {!e.isBoss && <div className="l3-m-brow l3-m-brow-r" />}
+            {/* Minion arms + knife + brows */}
+            {!e.isBoss && !e.isNPC && <div className="l3-m-arm l3-m-arm-l" />}
+            {!e.isBoss && !e.isNPC && <div className="l3-m-arm l3-m-arm-r" />}
+            {!e.isBoss && !e.isNPC && <div className="l3-knife" />}
+            {!e.isBoss && !e.isNPC && <div className="l3-m-brow l3-m-brow-l" />}
+            {!e.isBoss && !e.isNPC && <div className="l3-m-brow l3-m-brow-r" />}
             {/* Eyes */}
             <div className="l3-e-eye l3-e-eye-l"><div className="l3-e-pupil" /></div>
             <div className="l3-e-eye l3-e-eye-r"><div className="l3-e-pupil" /></div>
@@ -418,6 +511,17 @@ export default function Level3Screen({ onBack }) {
             <div className="l3-split-blob l3-sb-4" />
             <div className="l3-split-blob l3-sb-5" />
             <div className="l3-split-blob l3-sb-6" />
+          </div>
+        )}
+
+        {/* ── Boss entrance cinematic ── */}
+        {bossEntering && (
+          <div className="l3-boss-entry-overlay">
+            <div className="l3-entry-flash" />
+            <div className="l3-entry-crack l3-ec-1" />
+            <div className="l3-entry-crack l3-ec-2" />
+            <div className="l3-entry-crack l3-ec-3" />
+            <div className="l3-entry-quote">YOU MESS WITH MY BAR?!</div>
           </div>
         )}
 

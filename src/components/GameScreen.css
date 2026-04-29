@@ -742,3 +742,107 @@
   transition: color 0.15s, background 0.15s;
 }
 .back-btn:hover { color: #fff; background: rgba(40,0,80,0.85); }
+
+/* ─── Screen Shake ───────────────────────────────────────────── */
+.game-container.shaking {
+  animation: screenShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes screenShake {
+  0%,100% { transform: translate(0, 0)       rotate(0deg);    }
+  15%      { transform: translate(-6px,-3px)  rotate(-0.5deg); }
+  30%      { transform: translate(7px, 4px)   rotate(0.5deg);  }
+  50%      { transform: translate(-5px, 3px)  rotate(-0.3deg); }
+  70%      { transform: translate(5px, -3px)  rotate(0.4deg);  }
+  85%      { transform: translate(-4px, 2px)  rotate(-0.2deg); }
+}
+
+/* ─── Blood Pool (persistent floor splatters) ───────────────── */
+.blood-pool {
+  position: absolute;
+  z-index: 20;
+  background: radial-gradient(ellipse at 42% 38%, #1a5a1a 0%, #0e3a0e 45%, #071e07 80%, transparent 100%);
+  border-radius: 56% 44% 62% 38% / 38% 62% 38% 62%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: poolAppear 9s ease-out forwards;
+  box-shadow: 0 0 18px rgba(0,160,30,0.25);
+}
+@keyframes poolAppear {
+  0%   { transform: translate(-50%,-50%) scale(0);    opacity: 1;   }
+  10%  { transform: translate(-50%,-50%) scale(1.12); opacity: 0.9; }
+  80%  { transform: translate(-50%,-50%) scale(1.08); opacity: 0.8; }
+  100% { transform: translate(-50%,-50%) scale(1.1);  opacity: 0;   }
+}
+
+/* ─── Combo Flash ────────────────────────────────────────────── */
+.combo-flash {
+  position: absolute;
+  z-index: 48;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  color: #ffdd00;
+  text-shadow: 0 0 18px #ff8800, 0 0 40px #ff4400, 4px 4px 0 #880000;
+  letter-spacing: 6px;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: comboAppear 1.5s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+}
+@keyframes comboAppear {
+  0%   { transform: translate(-50%,-50%) scale(0.2)  rotate(-10deg); opacity: 0; }
+  18%  { transform: translate(-50%,-50%) scale(1.35) rotate(4deg);   opacity: 1; }
+  32%  { transform: translate(-50%,-50%) scale(1.1)  rotate(-2deg);  opacity: 1; }
+  70%  { transform: translate(-50%,-50%) scale(1)    rotate(0deg);   opacity: 1; }
+  100% { transform: translate(-50%,-50%) scale(1)    rotate(0deg);   opacity: 0; }
+}
+
+/* ─── Enemy Scream Bubble ────────────────────────────────────── */
+.scream-bubble {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fffde7;
+  color: #330000;
+  font-family: 'Bangers', cursive;
+  font-size: clamp(0.6rem, 1.1vw, 0.88rem);
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 2px solid #cc2200;
+  white-space: nowrap;
+  z-index: 26;
+  pointer-events: none;
+  animation: screamWobble 2.8s ease-in-out infinite;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.scream-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 9px solid #fffde7;
+}
+.scream-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -12px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 11px solid #cc2200;
+  z-index: -1;
+}
+@keyframes screamWobble {
+  0%,100% { transform: translateX(-50%) rotate(0deg)   scale(1);    }
+  25%      { transform: translateX(-50%) rotate(-4deg)  scale(1.06); }
+  50%      { transform: translateX(-50%) rotate(3deg)   scale(0.96); }
+  75%      { transform: translateX(-50%) rotate(-2deg)  scale(1.03); }
+}
+.enemy-spiky .scream-bubble { display: none; }
