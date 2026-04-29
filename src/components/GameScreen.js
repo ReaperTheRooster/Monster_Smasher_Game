@@ -29,7 +29,7 @@ function makeEnemy() {
   return { id: ++eid, ...mt, color, x, y, vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd };
 }
 
-export default function GameScreen({ onBack }) {
+export default function GameScreen({ onBack, onLevelComplete }) {
   const [score,      setScore]      = useState(0);
   const [killCount,  setKillCount]  = useState(0);
   const [lives,      setLives]      = useState(3);
@@ -391,7 +391,10 @@ export default function GameScreen({ onBack }) {
             <p className="ov-eyebrow">LEVEL COMPLETE!</p>
             <h2 className="ov-title clear-score">{String(score).padStart(6, '0')}</h2>
             <h3 className="ov-sub">All monsters smashed! 💦</h3>
-            <button className="ov-btn" onClick={handleBack}>Back to Menu</button>
+            {onLevelComplete && (
+              <button className="ov-btn" onClick={() => { stopMusic(); onLevelComplete(); }}>Next Level →</button>
+            )}
+            <button className="ov-btn" style={{background:'linear-gradient(180deg,#334,#112)',border:'1px solid #556',boxShadow:'none',fontSize:'clamp(1rem,1.8vw,1.4rem)'}} onClick={handleBack}>Back to Menu</button>
           </div>
         </div>
       )}
