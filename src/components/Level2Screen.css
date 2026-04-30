@@ -527,6 +527,57 @@
   display: flex; gap: 6px;
 }
 
+/* ── L2 Boss tail ── */
+.l2-boss-tail {
+  position: absolute;
+  top: 92%; left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  width: 24%; height: 200%;
+  background: linear-gradient(180deg, #cc0000 0%, #880000 50%, transparent 100%);
+  border-radius: 4px 4px 55% 55%;
+  filter: drop-shadow(0 0 6px #ff0000);
+  z-index: -1;
+  animation: l2BossTailWag 0.6s ease-in-out infinite alternate;
+}
+@keyframes l2BossTailWag {
+  from { transform: translateX(-50%) rotate(-20deg); }
+  to   { transform: translateX(-50%) rotate(20deg); }
+}
+/* ── L2 Boss mohawk ── */
+.l2-boss-mohawk {
+  position: absolute;
+  bottom: 92%; left: 10%; right: 10%; height: 65%;
+  clip-path: polygon(
+    0% 100%, 10% 15%, 20% 100%, 30% 0%,
+    40% 100%, 50% 18%, 60% 100%, 70% 5%,
+    80% 100%, 90% 20%, 100% 100%
+  );
+  background: linear-gradient(180deg, #ffcc00 0%, #ff4400 45%, #cc0000 100%);
+  filter: drop-shadow(0 -4px 8px #ff2200) brightness(1.5);
+  z-index: 10;
+}
+/* ── L2 Boss big tattooed arms ── */
+.l2-boss-arm {
+  position: absolute;
+  top: 15%; width: 55%; height: 190%;
+  border-radius: 28% 28% 46% 46%;
+  background: linear-gradient(180deg, #aa0000 0%, #660000 100%);
+  border: 3px solid #ff2200;
+  box-shadow: 0 0 10px rgba(255,0,0,0.5);
+  overflow: hidden;
+}
+.l2-boss-arm-l { right: 97%; transform: rotate(14deg); transform-origin: top right; }
+.l2-boss-arm-r { left: 97%;  transform: rotate(-14deg); transform-origin: top left; }
+.l2-b-tattoo {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(50deg,  transparent 0px, transparent 5px, rgba(0,0,0,0.50) 5px, rgba(0,0,0,0.50) 7px),
+    repeating-linear-gradient(-50deg, transparent 0px, transparent 5px, rgba(255,50,0,0.22) 5px, rgba(255,50,0,0.22) 6px),
+    radial-gradient(circle 8px at 35% 25%, rgba(0,0,0,0.6) 0%, transparent 100%),
+    radial-gradient(circle 6px at 65% 58%, rgba(255,80,0,0.35) 0%, transparent 100%);
+}
+
 /* ─── Boss Split ─────────────────────────────────────────────── */
 .l2-split-wrap {
   position: absolute;

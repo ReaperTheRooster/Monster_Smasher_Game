@@ -7,8 +7,6 @@
 
 .l4-world {
   background: linear-gradient(180deg, #0c0820 0%, #180b30 45%, #0e0916 75%, #110c0e 100%);
-  overflow: hidden;
-  position: relative;
 }
 
 /* ── Sky glow ────────────────────────────────────────── */
@@ -593,127 +591,188 @@
 .l4-victory {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.9);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
   z-index: 70;
   overflow: hidden;
 }
 
-/* Scene — head close-up */
+/* Full-screen scene container */
 .l4-vc-scene {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
   z-index: 2;
 }
+
+/* "20 DOWN!" — absolute over the top of the giant head */
 .l4-vc-banner {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
   font-family: 'Impact', 'Arial Black', sans-serif;
-  font-size: 3rem;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
   color: #44ff44;
   text-shadow: 0 0 20px #00cc00, 0 0 50px #006600;
   letter-spacing: 5px;
-  margin-bottom: 18px;
+  z-index: 10;
+  white-space: nowrap;
   animation: l4BannerPop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
 }
 @keyframes l4BannerPop {
-  from { transform: scale(0); opacity: 0; }
-  to   { transform: scale(1); opacity: 1; }
+  from { transform: translateX(-50%) scale(0); opacity: 0; }
+  to   { transform: translateX(-50%) scale(1); opacity: 1; }
 }
 
-/* Head wrapper — falls away on phase 2 */
+/* Head wrapper — fills screen top to ~85%, falls away on phase 2 */
 .l4-vc-head-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 15%;
   transform-origin: center bottom;
 }
 .l4-vc-head-wrap.head-falling {
-  animation: l4HeadFall 1.5s cubic-bezier(0.55,0,0.8,0.2) forwards;
+  animation: l4HeadFall 1.8s cubic-bezier(0.55, 0, 0.8, 0.2) forwards;
 }
 @keyframes l4HeadFall {
-  0%   { transform: translateY(0)    rotate(0deg);  opacity: 1; }
-  25%  { transform: translateY(-22px) rotate(-10deg); opacity: 1; }
-  100% { transform: translateY(200px) rotate(50deg); opacity: 0; }
+  0%   { transform: translateY(0)     rotate(0deg);   opacity: 1; }
+  12%  { transform: translateY(-2%)   rotate(-8deg);  opacity: 1; }
+  100% { transform: translateY(120vh) rotate(42deg);  opacity: 0; }
 }
 
-/* The big monster head */
+/* Giant monster head — fills the head-wrap */
 .l4-vc-head {
-  width: 190px; height: 178px;
+  position: absolute;
+  inset: 8% 3% 0 3%;
   background: radial-gradient(ellipse at 38% 28%, #80d0ff 0%, #2060cc 52%, #0a2e80 100%);
-  border-radius: 44% 44% 34% 34%;
-  border: 4px solid #0a2060;
-  box-shadow: 0 10px 40px rgba(0,0,80,0.8);
-  position: relative;
+  border-radius: 44% 44% 30% 30%;
+  border: 6px solid #0a2060;
+  box-shadow:
+    0 10px 60px rgba(0,0,80,0.9),
+    inset 0 -20px 60px rgba(0,0,40,0.5);
+  overflow: visible;
 }
 
-/* Horns */
+/* Horns — % of head */
 .l4-vc-horn {
   position: absolute;
-  top: -32px;
-  width: 24px; height: 40px;
+  top: -14%;
+  width: 12%; height: 20%;
   background: linear-gradient(180deg, #0e38a0 0%, #1e60cc 100%);
   border-radius: 40% 40% 0 0;
   border: 3px solid #082060;
 }
-.l4-vc-horn-l { left: 32px;  transform: rotate(-14deg); transform-origin: bottom center; }
-.l4-vc-horn-r { right: 32px; transform: rotate(14deg);  transform-origin: bottom center; }
+.l4-vc-horn-l { left: 14%;  transform: rotate(-14deg); transform-origin: bottom center; }
+.l4-vc-horn-r { right: 14%; transform: rotate(14deg);  transform-origin: bottom center; }
 
-/* Brows */
+/* Brows — % of head */
 .l4-vc-brow {
   position: absolute;
-  top: 38px;
-  width: 38px; height: 8px;
+  top: 22%;
+  width: 20%; height: 4%;
+  min-height: 8px;
   background: #082060;
   border-radius: 4px;
 }
-.l4-vc-brow-l { left: 20px;  transform: rotate(20deg); }
-.l4-vc-brow-r { right: 20px; transform: rotate(-20deg); }
+.l4-vc-brow-l { left: 10%;  transform: rotate(20deg); }
+.l4-vc-brow-r { right: 10%; transform: rotate(-20deg); }
 
-/* Dead X eyes */
+/* Dead X eyes — % of head */
 .l4-vc-eye {
   position: absolute;
-  top: 52px;
-  width: 42px; height: 42px;
+  top: 32%;
+  width: 22%; height: 24%;
   background: #f0f8ff;
   border-radius: 50%;
-  border: 3px solid #082060;
+  border: 4px solid #082060;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
+  font-size: clamp(1.4rem, 5vw, 4rem);
   font-weight: 900;
   color: #cc0000;
   font-family: 'Impact', sans-serif;
 }
-.l4-vc-eye-l { left: 20px; }
-.l4-vc-eye-r { right: 20px; }
+.l4-vc-eye-l { left: 10%; }
+.l4-vc-eye-r { right: 10%; }
 .l4-vc-eye::before { content: '✕'; }
 
+/* Mouth — % of head */
 .l4-vc-mouth {
   position: absolute;
-  bottom: 18px; left: 50%;
+  bottom: 8%; left: 50%;
   transform: translateX(-50%);
-  width: 72px; height: 24px;
+  width: 36%; height: 14%;
   background: #04102e;
-  border-radius: 0 0 36px 36px;
-  border: 3px solid #04082a;
+  border-radius: 0 0 50% 50%;
+  border: 4px solid #04082a;
+  overflow: visible;
+}
+.l4-vc-mouth::before, .l4-vc-mouth::after {
+  content: '';
+  position: absolute;
+  bottom: -38%;
+  width: 16%; height: 55%;
+  background: #eef2f2;
+  border-radius: 0 0 40% 40%;
+  border: 3px solid #ccd0d0;
+}
+.l4-vc-mouth::before { left: 12%; }
+.l4-vc-mouth::after  { right: 12%; }
+
+/* ── Bullet wounds on the face ── */
+.l4-head-wound {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000000 0%, #220000 40%, #550022 70%, transparent 100%);
+  border: 3px solid #440000;
+  box-shadow: 0 0 12px rgba(0,0,0,0.9) inset, 0 0 8px #880000;
+  opacity: 0;
+  animation: l4WoundIn 0.3s ease-out forwards;
+}
+.l4-hw-1 { width: 7%; height: 7%; top: 38%; left: 24%; animation-delay: 0.2s; }
+.l4-hw-2 { width: 5%; height: 5%; top: 20%; right: 20%; animation-delay: 0.5s; }
+.l4-hw-3 { width: 6%; height: 6%; top: 55%; left: 52%; animation-delay: 0.8s; }
+@keyframes l4WoundIn {
+  0%   { opacity: 0; transform: scale(0); }
+  70%  { opacity: 1; transform: scale(1.3); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
-/* Neck stump with bullet holes */
+/* ── Blood drips from bottom of head ── */
+.l4-head-drip {
+  position: absolute;
+  bottom: -1%;
+  width: 3%;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, #cc0000 0%, #880000 65%, rgba(120,0,0,0.3) 100%);
+  animation: l4DripGrow 1.1s ease-in infinite;
+}
+.l4-hd-1 { left: 18%; animation-delay: 0.1s;  }
+.l4-hd-2 { left: 34%; animation-delay: 0.55s; width: 3.5%; }
+.l4-hd-3 { left: 54%; animation-delay: 0.3s;  }
+.l4-hd-4 { right: 16%; animation-delay: 0.8s; width: 2.5%; }
+@keyframes l4DripGrow {
+  0%   { height: 0;   opacity: 1; }
+  55%  { height: 22%; opacity: 0.95; }
+  85%  { height: 30%; opacity: 0.7; }
+  100% { height: 32%; opacity: 0; }
+}
+
+/* ── Neck stump — stays fixed at bottom after head falls ── */
 .l4-vc-neck {
-  width: 110px; height: 56px;
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 24%; height: 15%;
   background: linear-gradient(180deg, #1a3a6a 0%, #0a1e3a 100%);
   border-radius: 0 0 18px 18px;
   border: 4px solid #082060;
   border-top: none;
-  position: relative;
   overflow: visible;
+  z-index: 5;
 }
 
-/* Bullet holes — appear one by one */
+/* Bullet holes in neck */
 .l4-vc-hole {
   position: absolute;
   border-radius: 50%;
@@ -723,16 +782,53 @@
   opacity: 0;
   animation: l4HoleIn 0.25s ease-out forwards;
 }
-.l4-vh-1 { width: 18px; height: 15px; top:  7px; left:  6px; animation-delay: 0.15s; }
-.l4-vh-2 { width: 13px; height: 11px; top: 24px; left: 18px; animation-delay: 0.45s; }
-.l4-vh-3 { width: 20px; height: 17px; top:  8px; left: 40px; animation-delay: 0.75s; }
-.l4-vh-4 { width: 15px; height: 13px; top: 30px; left: 58px; animation-delay: 1.05s; }
-.l4-vh-5 { width: 11px; height: 10px; top:  7px; right:10px; animation-delay: 0.30s; }
-.l4-vh-6 { width: 17px; height: 14px; top: 22px; right:20px; animation-delay: 0.60s; }
+.l4-vh-1 { width: 18px; height: 15px; top:  7px; left:  8%; animation-delay: 0.15s; }
+.l4-vh-2 { width: 13px; height: 11px; top: 40%; left: 22%; animation-delay: 0.45s; }
+.l4-vh-3 { width: 20px; height: 17px; top:  7px; left: 42%; animation-delay: 0.75s; }
+.l4-vh-4 { width: 15px; height: 13px; top: 50%; right: 22%; animation-delay: 1.05s; }
+.l4-vh-5 { width: 11px; height: 10px; top:  7px; right: 10%; animation-delay: 0.30s; }
+.l4-vh-6 { width: 17px; height: 14px; top: 40%; right: 28%; animation-delay: 0.60s; }
 @keyframes l4HoleIn {
   0%   { opacity: 0; transform: scale(0); }
   65%  { opacity: 1; transform: scale(1.25); }
   100% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Blood jets spray upward from neck stump ── */
+.l4-neck-spray {
+  position: absolute;
+  bottom: 98%;
+  width: 9%; height: 0;
+  background: linear-gradient(0deg, #770000 0%, #cc0000 35%, #ff1100 62%, rgba(220,0,0,0.12) 100%);
+  border-radius: 45% 45% 0 0;
+  transform-origin: bottom center;
+}
+.l4-ns-1 { left: 6%;  transform: rotate(-22deg); animation: l4Spurt 0.50s ease-in-out infinite; }
+.l4-ns-2 { left: 22%; transform: rotate(-10deg); animation: l4Spurt 0.50s ease-in-out infinite 0.07s; }
+.l4-ns-3 { left: 40%; transform: rotate(-2deg);  animation: l4Spurt 0.50s ease-in-out infinite 0.02s; width: 10%; }
+.l4-ns-4 { left: 58%; transform: rotate(10deg);  animation: l4Spurt 0.50s ease-in-out infinite 0.11s; }
+.l4-ns-5 { left: 74%; transform: rotate(22deg);  animation: l4Spurt 0.50s ease-in-out infinite 0.05s; }
+@keyframes l4Spurt {
+  0%   { height: 0;    opacity: 1; }
+  38%  { height: 42vh; opacity: 0.95; }
+  68%  { height: 36vh; opacity: 0.65; }
+  100% { height: 0;    opacity: 0.1; }
+}
+
+/* Central wide gush */
+.l4-neck-gush {
+  position: absolute;
+  bottom: 98%; left: 28%; right: 28%;
+  height: 0;
+  background: radial-gradient(ellipse at 50% 100%, #cc0000 0%, #880000 55%, rgba(80,0,0,0.12) 100%);
+  border-radius: 50% 50% 0 0;
+  animation: l4Gush 0.38s ease-in-out infinite;
+}
+@keyframes l4Gush {
+  0%   { height: 0;    opacity: 1; }
+  42%  { height: 58vh; opacity: 0.92; }
+  72%  { height: 48vh; opacity: 0.7; }
+  100% { height: 0;    opacity: 0.05; }
 }
 
 /* Green blood flood — rises from bottom */
@@ -750,7 +846,7 @@
   );
   pointer-events: none;
   overflow: hidden;
-  z-index: 1;
+  z-index: 6;
 }
 @keyframes l4FloodRise {
   from { transform: translateY(100%); }
@@ -782,7 +878,6 @@
 .l4-vcv-2 { width: 3px;  height: 95px;  bottom: 18%; left: 32%;  transform: rotate(14deg); }
 .l4-vcv-3 { width: 5px;  height: 150px; bottom: 22%; right: 18%; transform: rotate(-8deg); }
 .l4-vcv-4 { width: 3px;  height: 85px;  bottom: 38%; right: 34%; transform: rotate(22deg); }
-/* Branch off vcv-1 */
 .l4-vcv-1::before {
   content: '';
   position: absolute;
@@ -793,7 +888,6 @@
   transform: rotate(38deg);
   transform-origin: top left;
 }
-/* Branch off vcv-3 */
 .l4-vcv-3::before {
   content: '';
   position: absolute;
@@ -806,117 +900,148 @@
 }
 
 /* Bones */
-.l4-vc-bone {
-  position: absolute;
-  background: #f0eedd;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.55);
-}
-/* Bone ends via pseudo-elements */
-.l4-vcb-1 {
-  width: 13px; height: 64px;
-  bottom: 33%; left: 20%;
-  border-radius: 6px;
-  transform: rotate(28deg);
-}
+.l4-vc-bone { position: absolute; background: #f0eedd; box-shadow: 0 2px 6px rgba(0,0,0,0.55); }
+.l4-vcb-1 { width: 13px; height: 64px; bottom: 33%; left: 20%; border-radius: 6px; transform: rotate(28deg); }
 .l4-vcb-1::before, .l4-vcb-1::after {
-  content: '';
-  position: absolute;
+  content: ''; position: absolute;
   width: 20px; height: 15px;
-  background: #f0eedd;
-  border-radius: 50%;
+  background: #f0eedd; border-radius: 50%;
   left: 50%; transform: translateX(-50%);
 }
 .l4-vcb-1::before { top: -6px; }
 .l4-vcb-1::after  { bottom: -6px; }
 
-.l4-vcb-2 {
-  width: 11px; height: 52px;
-  bottom: 28%; right: 24%;
-  border-radius: 5px;
-  transform: rotate(-22deg);
-}
+.l4-vcb-2 { width: 11px; height: 52px; bottom: 28%; right: 24%; border-radius: 5px; transform: rotate(-22deg); }
 .l4-vcb-2::before, .l4-vcb-2::after {
-  content: '';
-  position: absolute;
+  content: ''; position: absolute;
   width: 17px; height: 13px;
-  background: #f0eedd;
-  border-radius: 50%;
+  background: #f0eedd; border-radius: 50%;
   left: 50%; transform: translateX(-50%);
 }
 .l4-vcb-2::before { top: -5px; }
 .l4-vcb-2::after  { bottom: -5px; }
 
-.l4-vcb-3 {
-  width: 9px; height: 38px;
-  bottom: 46%; left: 54%;
-  border-radius: 4px;
-  transform: rotate(52deg);
-}
+.l4-vcb-3 { width: 9px; height: 38px; bottom: 46%; left: 54%; border-radius: 4px; transform: rotate(52deg); }
 .l4-vcb-3::before, .l4-vcb-3::after {
-  content: '';
-  position: absolute;
+  content: ''; position: absolute;
   width: 14px; height: 11px;
-  background: #f0eedd;
-  border-radius: 50%;
+  background: #f0eedd; border-radius: 50%;
   left: 50%; transform: translateX(-50%);
 }
 .l4-vcb-3::before { top: -4px; }
 .l4-vcb-3::after  { bottom: -4px; }
 
-/* ── Speech Bubble ───────────────────────────────────── */
-.l4-speech-bubble {
+/* ── BYE BYE SHIT BAG — full-screen slam ── */
+.l4-vc-endscreen {
   position: absolute;
-  top: 14%;
-  right: 10%;
-  background: #ffffff;
-  border: 4px solid #111111;
-  border-radius: 20px;
-  padding: 16px 26px;
-  z-index: 10;
-  box-shadow: 5px 5px 0 #000000;
-  animation: l4BubblePop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 20;
+  gap: 40px;
 }
-.l4-sb-text {
+.l4-bye-text {
   font-family: 'Impact', 'Arial Black', sans-serif;
-  font-size: 1.8rem;
-  color: #111111;
+  font-size: clamp(3.5rem, 14vw, 9rem);
+  color: #ff0000;
+  text-shadow:
+    0 0 30px #ff0000,
+    0 0 70px #880000,
+    6px 6px 0 #000000,
+    -3px -3px 0 #330000;
   text-align: center;
-  line-height: 1.15;
-  letter-spacing: 1px;
+  line-height: 0.88;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  display: block;
+  animation: l4ByeSlam 0.55s cubic-bezier(0.34,1.56,0.64,1) forwards;
 }
-/* Speech bubble tail pointing down-left */
-.l4-sb-tail {
-  position: absolute;
-  bottom: -26px; left: 28px;
-  width: 0; height: 0;
-  border-left: 14px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 26px solid #111111;
-}
-.l4-sb-tail::after {
-  content: '';
-  position: absolute;
-  top: -27px; left: -11px;
-  width: 0; height: 0;
-  border-left: 11px solid transparent;
-  border-right: 8px solid transparent;
-  border-top: 21px solid #ffffff;
-}
-@keyframes l4BubblePop {
-  from { transform: scale(0) rotate(-10deg); opacity: 0; }
-  to   { transform: scale(1) rotate(0deg);  opacity: 1; }
+@keyframes l4ByeSlam {
+  from { transform: scale(3); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
 }
 
 /* Done button */
 .l4-vc-done {
-  position: absolute;
-  bottom: 8%;
   z-index: 10;
   animation: l4FadeUp 0.5s ease-out forwards;
 }
 @keyframes l4FadeUp {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Random monster traits ──────────────────────────────────── */
+
+/* ── Monster tail — 2× body height ── */
+.l4-m-tail {
+  position: absolute;
+  top: 92%; left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  width: 28%; height: 200%;
+  background: linear-gradient(180deg, #1e5ab8 0%, #0c2e70 55%, transparent 100%);
+  border-radius: 4px 4px 55% 55%;
+  border: 2px solid #082060;
+  filter: brightness(0.85);
+  z-index: -1;
+  animation: l4TailWag 0.6s ease-in-out infinite alternate;
+}
+@keyframes l4TailWag {
+  from { transform: translateX(-50%) rotate(-22deg); }
+  to   { transform: translateX(-50%) rotate(22deg); }
+}
+
+/* ── Monster mohawk ── */
+.l4-m-mohawk {
+  position: absolute;
+  bottom: 90%; left: 10%; right: 10%; height: 65%;
+  clip-path: polygon(
+    0% 100%, 9% 18%, 18% 100%, 27% 4%,
+    36% 100%, 45% 15%, 54% 100%, 63% 2%,
+    72% 100%, 82% 20%, 91% 100%, 100% 100%
+  );
+  background: linear-gradient(180deg, #00ccff 0%, #0066cc 40%, #1e5ab8 100%);
+  filter: drop-shadow(0 -3px 8px #00aaff) brightness(1.6);
+  z-index: 10;
+}
+
+/* ── Big tattooed arms — 2× body height ── */
+.l4-big-arm {
+  position: absolute;
+  top: 22%; width: 62%; height: 200%;
+  border-radius: 28% 28% 46% 46%;
+  background: linear-gradient(180deg, #1e5ab8 0%, #0e38a0 100%);
+  border: 2px solid #082060;
+  box-shadow: 0 0 8px rgba(30,90,184,0.6);
+  overflow: hidden;
+  z-index: 0;
+}
+.l4-big-arm-l {
+  right: 97%;
+  transform-origin: top right;
+  animation: l4BigArmL 0.65s ease-in-out infinite alternate;
+}
+.l4-big-arm-r {
+  left: 97%;
+  transform-origin: top left;
+  animation: l4BigArmR 0.65s ease-in-out infinite alternate;
+}
+@keyframes l4BigArmL {
+  from { transform: rotate(6deg); }
+  to   { transform: rotate(32deg); }
+}
+@keyframes l4BigArmR {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(-32deg); }
+}
+.l4-tattoo {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(52deg,  transparent 0px, transparent 5px, rgba(0,0,0,0.50) 5px, rgba(0,0,0,0.50) 7px),
+    repeating-linear-gradient(-52deg, transparent 0px, transparent 5px, rgba(100,200,255,0.14) 5px, rgba(100,200,255,0.14) 6px),
+    radial-gradient(circle 8px at 38% 25%, rgba(0,0,0,0.6) 0%, transparent 100%),
+    radial-gradient(circle 6px at 62% 60%, rgba(0,80,160,0.38) 0%, transparent 100%);
 }

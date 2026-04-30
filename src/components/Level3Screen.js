@@ -13,15 +13,22 @@ function makeMinion() {
   else if (side === 1) { x = 88; y = 15 + Math.random() * 60; }
   else if (side === 2) { x = 10 + Math.random() * 80; y = 80; }
   else                 { x = 8;  y = 15 + Math.random() * 60; }
-  return { id: ++eid, isBoss: false, isNPC: false, w: 46, h: 56, pts: 100, hp: 1, x, y };
+  return { id: ++eid, isBoss: false, isNPC: false, w: 60, h: 74, pts: 100, hp: 1, x, y,
+    hasTail:    Math.random() < 0.35,
+    hasMohawk:  Math.random() < 0.35,
+    hasBigArms: Math.random() < 0.28,
+  };
 }
 
 function makeDrunk() {
   const x = 18 + Math.random() * 64;
   const y = 48 + Math.random() * 26;
   const angle = Math.random() * Math.PI * 2;
-  return { id: ++eid, isBoss: false, isNPC: true, w: 38, h: 52, pts: 50, hp: 1, x, y,
-    vx: Math.cos(angle) * 0.022, vy: Math.sin(angle) * 0.012 };
+  return { id: ++eid, isBoss: false, isNPC: true, w: 50, h: 68, pts: 50, hp: 1, x, y,
+    vx: Math.cos(angle) * 0.022, vy: Math.sin(angle) * 0.012,
+    hasTail:   Math.random() < 0.35,
+    hasMohawk: Math.random() < 0.35,
+  };
 }
 
 function makeBoss() {
@@ -455,6 +462,15 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
               height: e.h,
             }}
           >
+            {/* Random features: tail, mohawk, big arms */}
+            {!e.isBoss && e.hasTail   && <div className="l3-m-tail" />}
+            {!e.isBoss && e.hasMohawk && <div className="l3-m-mohawk" />}
+            {!e.isBoss && !e.isNPC && e.hasBigArms && (
+              <>
+                <div className="l3-big-arm l3-big-arm-l"><div className="l3-tattoo" /></div>
+                <div className="l3-big-arm l3-big-arm-r"><div className="l3-tattoo" /></div>
+              </>
+            )}
             {/* Minion arms + knife + brows */}
             {!e.isBoss && !e.isNPC && <div className="l3-m-arm l3-m-arm-l" />}
             {!e.isBoss && !e.isNPC && <div className="l3-m-arm l3-m-arm-r" />}

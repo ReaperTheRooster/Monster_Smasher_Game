@@ -4,10 +4,10 @@ import { startMusic, stopMusic } from '../music';
 
 // ── Saw blade enemy types — bigger & greyer ────────────────────
 const SAW_TYPES = [
-  { type: 'saw', w: 58,  h: 58,  pts:  75 },
-  { type: 'saw', w: 78,  h: 78,  pts: 125 },
-  { type: 'saw', w: 100, h: 100, pts: 200 },
-  { type: 'saw', w: 122, h: 122, pts: 300 },
+  { type: 'saw', w: 75,  h: 75,  pts:  75 },
+  { type: 'saw', w: 100, h: 100, pts: 125 },
+  { type: 'saw', w: 130, h: 130, pts: 200 },
+  { type: 'saw', w: 160, h: 160, pts: 300 },
 ];
 
 const SAW_COLORS = ['#888888', '#aaaaaa', '#999999', '#bbbbbb', '#777777'];
@@ -18,9 +18,12 @@ let eid = 0;
 function makeBoss2() {
   const angle = Math.random() * Math.PI * 2;
   return {
-    id: ++eid, isBoss: true, w: 120, h: 120, pts: 600,
+    id: ++eid, isBoss: true, w: 150, h: 150, pts: 600,
     hp: BOSS_HP_MAX, x: 50, y: 38,
     vx: Math.cos(angle) * 0.018, vy: Math.sin(angle) * 0.018,
+    hasTail:    Math.random() < 0.55,
+    hasMohawk:  Math.random() < 0.55,
+    hasBigArms: Math.random() < 0.55,
   };
 }
 
@@ -759,13 +762,13 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
                 bossHits.push(en);
               } else {
                 regularHits.push(en);
-                if (en.w >= 100) {
+                if (en.w >= 130) {
                   const a1 = Math.random() * Math.PI * 2;
                   const a2 = a1 + Math.PI * (0.7 + Math.random() * 0.6);
                   const sp = 0.1 + Math.random() * 0.06;
                   splitSaws.push(
-                    { id: ++eid, type:'saw', w:58, h:58, pts:75, color:en.color, x:en.x+2, y:en.y-2, vx:Math.cos(a1)*sp, vy:Math.sin(a1)*sp },
-                    { id: ++eid, type:'saw', w:58, h:58, pts:75, color:en.color, x:en.x-2, y:en.y+2, vx:Math.cos(a2)*sp, vy:Math.sin(a2)*sp }
+                    { id: ++eid, type:'saw', w:75, h:75, pts:75, color:en.color, x:en.x+2, y:en.y-2, vx:Math.cos(a1)*sp, vy:Math.sin(a1)*sp },
+                    { id: ++eid, type:'saw', w:75, h:75, pts:75, color:en.color, x:en.x-2, y:en.y+2, vx:Math.cos(a2)*sp, vy:Math.sin(a2)*sp }
                   );
                 }
               }
@@ -937,6 +940,14 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
               <div className="l2-be-l"><div className="l2-be-pupil" /></div>
               <div className="l2-be-r"><div className="l2-be-pupil" /></div>
               <div className="l2-bm" />
+              {e.hasTail    && <div className="l2-boss-tail" />}
+              {e.hasMohawk  && <div className="l2-boss-mohawk" />}
+              {e.hasBigArms && (
+                <>
+                  <div className="l2-boss-arm l2-boss-arm-l"><div className="l2-b-tattoo" /></div>
+                  <div className="l2-boss-arm l2-boss-arm-r"><div className="l2-b-tattoo" /></div>
+                </>
+              )}
               <div className="l2-boss-floating-hp">
                 {Array.from({length:BOSS_HP_MAX}).map((_,i) => (
                   <div key={i} className={`l3-boss-pip-sm ${i < e.hp ? 'pip-full' : 'pip-empty'}`} />

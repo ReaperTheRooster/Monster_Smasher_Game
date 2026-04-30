@@ -11,7 +11,11 @@ function makeMonster() {
   else if (side === 1) { x = 91; y = 12 + Math.random() * 68; }
   else if (side === 2) { x = 10 + Math.random() * 80; y = 86; }
   else                 { x = 6;  y = 12 + Math.random() * 68; }
-  return { id: ++eid, w: 56, h: 68, pts: 150, hp: 1, x, y };
+  return { id: ++eid, w: 72, h: 88, pts: 150, hp: 1, x, y,
+    hasTail:    Math.random() < 0.35,
+    hasMohawk:  Math.random() < 0.35,
+    hasBigArms: Math.random() < 0.28,
+  };
 }
 
 export default function Level4Screen({ onBack }) {
@@ -316,9 +320,18 @@ export default function Level4Screen({ onBack }) {
         {enemies.map(e => (
           <div key={e.id} className="l4-monster"
             style={{ left: `calc(${e.x}% - ${e.w / 2}px)`, top: `calc(${e.y}% - ${e.h / 2}px)`, width: e.w, height: e.h }}>
-            {/* Big swinging arms */}
-            <div className="l4-m-arm l4-m-arm-l" />
-            <div className="l4-m-arm l4-m-arm-r" />
+            {/* Random traits */}
+            {e.hasTail    && <div className="l4-m-tail" />}
+            {e.hasMohawk  && <div className="l4-m-mohawk" />}
+            {/* Arms — regular or oversized tattooed */}
+            {!e.hasBigArms && <div className="l4-m-arm l4-m-arm-l" />}
+            {!e.hasBigArms && <div className="l4-m-arm l4-m-arm-r" />}
+            {e.hasBigArms && (
+              <>
+                <div className="l4-big-arm l4-big-arm-l"><div className="l4-tattoo" /></div>
+                <div className="l4-big-arm l4-big-arm-r"><div className="l4-tattoo" /></div>
+              </>
+            )}
             {/* Head */}
             <div className="l4-m-head">
               <div className="l4-m-brow l4-m-brow-l" />
@@ -436,11 +449,12 @@ export default function Level4Screen({ onBack }) {
       {levelClear && (
         <div className={`l4-victory vp-${victoryPhase}`}>
 
-          {/* Phase 1+: monster head close-up with bullet holes in neck */}
+          {/* Phase 1+: giant head fills screen, neck stays after head falls */}
           {victoryPhase >= 1 && (
             <div className="l4-vc-scene">
-              <div className="l4-vc-banner">20 DOWN!</div>
+              {/* Head falls away on phase 2 */}
               <div className={`l4-vc-head-wrap${victoryPhase >= 2 ? ' head-falling' : ''}`}>
+                <div className="l4-vc-banner">20 DOWN!</div>
                 <div className="l4-vc-head">
                   <div className="l4-vc-horn l4-vc-horn-l" />
                   <div className="l4-vc-horn l4-vc-horn-r" />
@@ -449,15 +463,33 @@ export default function Level4Screen({ onBack }) {
                   <div className="l4-vc-eye l4-vc-eye-l" />
                   <div className="l4-vc-eye l4-vc-eye-r" />
                   <div className="l4-vc-mouth" />
+                  <div className="l4-head-wound l4-hw-1" />
+                  <div className="l4-head-wound l4-hw-2" />
+                  <div className="l4-head-wound l4-hw-3" />
+                  <div className="l4-head-drip l4-hd-1" />
+                  <div className="l4-head-drip l4-hd-2" />
+                  <div className="l4-head-drip l4-hd-3" />
+                  <div className="l4-head-drip l4-hd-4" />
                 </div>
-                <div className="l4-vc-neck">
-                  <div className="l4-vc-hole l4-vh-1" />
-                  <div className="l4-vc-hole l4-vh-2" />
-                  <div className="l4-vc-hole l4-vh-3" />
-                  <div className="l4-vc-hole l4-vh-4" />
-                  <div className="l4-vc-hole l4-vh-5" />
-                  <div className="l4-vc-hole l4-vh-6" />
-                </div>
+              </div>
+              {/* Neck stays fixed — blood jets spring upward after decapitation */}
+              <div className="l4-vc-neck">
+                <div className="l4-vc-hole l4-vh-1" />
+                <div className="l4-vc-hole l4-vh-2" />
+                <div className="l4-vc-hole l4-vh-3" />
+                <div className="l4-vc-hole l4-vh-4" />
+                <div className="l4-vc-hole l4-vh-5" />
+                <div className="l4-vc-hole l4-vh-6" />
+                {victoryPhase >= 2 && (
+                  <>
+                    <div className="l4-neck-spray l4-ns-1" />
+                    <div className="l4-neck-spray l4-ns-2" />
+                    <div className="l4-neck-spray l4-ns-3" />
+                    <div className="l4-neck-spray l4-ns-4" />
+                    <div className="l4-neck-spray l4-ns-5" />
+                    <div className="l4-neck-gush" />
+                  </>
+                )}
               </div>
             </div>
           )}
@@ -480,17 +512,14 @@ export default function Level4Screen({ onBack }) {
             </div>
           )}
 
-          {/* Phase 4: speech bubble */}
+          {/* Phase 4: BYE BYE SHIT BAG — full screen slam */}
           {victoryPhase >= 4 && (
-            <>
-              <div className="l4-speech-bubble">
-                <span className="l4-sb-text">Bye Bye<br />Shit bag</span>
-                <div className="l4-sb-tail" />
-              </div>
+            <div className="l4-vc-endscreen">
+              <div className="l4-bye-text">BYE BYE<br />SHIT BAG</div>
               <div className="l4-vc-done">
                 <button className="ov-btn" onClick={onBack}>Back to Menu</button>
               </div>
-            </>
+            </div>
           )}
         </div>
       )}

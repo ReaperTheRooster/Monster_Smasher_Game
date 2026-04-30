@@ -1016,3 +1016,64 @@
   75%  { transform: translateX(-50%) scale(1)    rotate(0deg);  opacity:1; }
   100% { transform: translateX(-50%) scale(0.9)  rotate(0deg);  opacity:0; }
 }
+
+/* ─── Random monster traits ──────────────────────────────────── */
+
+/* ── Tail — 2× body height, wagging ── */
+.l3-m-tail {
+  position: absolute;
+  top: 92%; left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  width: 26%; height: 200%;
+  background: linear-gradient(180deg, #1e7038 0%, #0e4020 50%, transparent 100%);
+  border-radius: 3px 3px 55% 55%;
+  filter: brightness(0.8);
+  z-index: -1;
+  animation: l3TailWag 0.55s ease-in-out infinite alternate;
+}
+.l3-drunk .l3-m-tail {
+  background: linear-gradient(180deg, #6b4226 0%, #3d2414 50%, transparent 100%);
+}
+@keyframes l3TailWag {
+  from { transform: translateX(-50%) rotate(-20deg); }
+  to   { transform: translateX(-50%) rotate(20deg); }
+}
+
+/* ── Mohawk — jagged punk spikes ── */
+.l3-m-mohawk {
+  position: absolute;
+  bottom: 90%; left: 10%; right: 10%; height: 65%;
+  clip-path: polygon(
+    0% 100%, 9% 18%, 18% 100%, 27% 4%,
+    36% 100%, 45% 12%, 54% 100%, 63% 2%,
+    72% 100%, 81% 20%, 90% 100%, 100% 100%
+  );
+  background: linear-gradient(180deg, #ff1100 0%, #cc0000 40%, #115525 100%);
+  filter: drop-shadow(0 -3px 7px #ff0000) brightness(1.5);
+  z-index: 10;
+}
+.l3-drunk .l3-m-mohawk {
+  background: linear-gradient(180deg, #ff9900 0%, #cc5500 40%, #553388 100%);
+}
+
+/* ── Big tattooed arms — 2× body height ── */
+.l3-big-arm {
+  position: absolute;
+  top: 22%; width: 60%; height: 195%;
+  border-radius: 26% 26% 44% 44%;
+  background: linear-gradient(180deg, #1e7038 0%, #115525 100%);
+  border: 2px solid #082e14;
+  overflow: hidden;
+  z-index: 0;
+}
+.l3-big-arm-l { right: 97%; transform: rotate(16deg);  transform-origin: top right; }
+.l3-big-arm-r { left: 97%;  transform: rotate(-16deg); transform-origin: top left; }
+.l3-tattoo {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(52deg,  transparent 0px, transparent 5px, rgba(0,0,0,0.50) 5px, rgba(0,0,0,0.50) 7px),
+    repeating-linear-gradient(-52deg, transparent 0px, transparent 5px, rgba(0,200,50,0.14) 5px, rgba(0,200,50,0.14) 6px),
+    radial-gradient(circle 8px at 40% 28%, rgba(0,0,0,0.6) 0%, transparent 100%),
+    radial-gradient(circle 6px at 60% 62%, rgba(0,80,20,0.45) 0%, transparent 100%);
+}

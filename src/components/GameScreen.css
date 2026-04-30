@@ -379,6 +379,80 @@
   z-index: 3;
 }
 .enemy-spiky .e-eye, .enemy-spiky .e-teeth { display: none; }
+/* spiky uses clip-path — hide overflow features that would be clipped anyway */
+.enemy-spiky .enemy-tail,
+.enemy-spiky .enemy-mohawk,
+.enemy-spiky .enemy-big-arm { display: none; }
+
+/* ── Enemy tail — 2× body height, wagging ── */
+.enemy-tail {
+  position: absolute;
+  top: 92%;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  width: 28%;
+  height: 200%;
+  background: linear-gradient(180deg, var(--mc) 0%, var(--mc) 40%, transparent 100%);
+  border-radius: 3px 3px 60% 60%;
+  filter: brightness(0.62) saturate(1.5);
+  z-index: 1;
+  animation: enemyTailWag 0.55s ease-in-out infinite alternate;
+}
+@keyframes enemyTailWag {
+  from { transform: translateX(-50%) rotate(-22deg); }
+  to   { transform: translateX(-50%) rotate(22deg); }
+}
+
+/* ── Enemy mohawk — punk spike crest ── */
+.enemy-mohawk {
+  position: absolute;
+  bottom: 92%;
+  left: 8%;
+  right: 8%;
+  height: 65%;
+  clip-path: polygon(
+    0% 100%, 9% 20%, 18% 100%, 27% 5%,
+    36% 100%, 45% 15%, 54% 100%, 63% 0%,
+    72% 100%, 82% 22%, 91% 100%, 100% 100%
+  );
+  background: linear-gradient(180deg, #ff1100 0%, #cc0000 40%, var(--mc) 100%);
+  filter: drop-shadow(0 -3px 8px #ff0000) brightness(1.5);
+  z-index: 10;
+}
+
+/* ── Enemy big tattooed arms — 2× body height ── */
+.enemy-big-arm {
+  position: absolute;
+  top: 10%;
+  width: 58%;
+  height: 200%;
+  border-radius: 28% 28% 46% 46%;
+  background: var(--mc);
+  filter: brightness(0.68) saturate(1.4);
+  overflow: hidden;
+  z-index: 1;
+}
+.enemy-big-arm-l {
+  right: 97%;
+  transform: rotate(14deg);
+  transform-origin: top right;
+}
+.enemy-big-arm-r {
+  left: 97%;
+  transform: rotate(-14deg);
+  transform-origin: top left;
+}
+.e-tattoo {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(55deg,  transparent 0px, transparent 5px, rgba(0,0,0,0.55) 5px, rgba(0,0,0,0.55) 7px),
+    repeating-linear-gradient(-55deg, transparent 0px, transparent 5px, rgba(0,0,0,0.30) 5px, rgba(0,0,0,0.30) 6px),
+    radial-gradient(circle 9px at 35% 22%, rgba(0,0,0,0.65) 0%, transparent 100%),
+    radial-gradient(circle 7px at 65% 55%, rgba(0,0,0,0.55) 0%, transparent 100%),
+    radial-gradient(circle 6px at 45% 78%, rgba(0,0,0,0.45) 0%, transparent 100%);
+}
 
 /* ─── Splash Pop ─────────────────────────────────────────────── */
 .splash-pop {

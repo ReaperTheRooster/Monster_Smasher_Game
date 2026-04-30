@@ -3,11 +3,11 @@ import './GameScreen.css';
 import { startMusic, stopMusic } from '../music';
 
 const MONSTER_TYPES = [
-  { type: 'blob',    w: 42,  h: 42,  pts:  50 },
-  { type: 'spiky',   w: 58,  h: 58,  pts: 100 },
-  { type: 'horned',  w: 68,  h: 74,  pts: 150 },
-  { type: 'wiggly',  w: 92,  h: 56,  pts: 200 },
-  { type: 'cyclops', w: 100, h: 112, pts: 300 },
+  { type: 'blob',    w: 55,  h: 55,  pts:  50 },
+  { type: 'spiky',   w: 75,  h: 75,  pts: 100 },
+  { type: 'horned',  w: 88,  h: 96,  pts: 150 },
+  { type: 'wiggly',  w: 120, h: 73,  pts: 200 },
+  { type: 'cyclops', w: 130, h: 146, pts: 300 },
 ];
 
 const COLORS = ['#ff3344', '#3399ff', '#ffdd00', '#cc44ff', '#ff8800'];
@@ -28,7 +28,11 @@ function makeEnemy() {
   const angle = Math.random() * Math.PI * 2;
   const spd   = 0.025 + Math.random() * 0.035;
   return { id: ++eid, ...mt, color, x, y, vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd,
-    scream: SCREAMS[Math.floor(Math.random() * SCREAMS.length)] };
+    scream:    SCREAMS[Math.floor(Math.random() * SCREAMS.length)],
+    hasTail:    Math.random() < 0.35,
+    hasMohawk:  Math.random() < 0.35,
+    hasBigArms: Math.random() < 0.28,
+  };
 }
 
 export default function GameScreen({ onBack, onLevelComplete }) {
@@ -309,6 +313,14 @@ export default function GameScreen({ onBack, onLevelComplete }) {
             }}
           >
             <div className="scream-bubble">{e.scream}</div>
+            {e.hasTail    && <div className="enemy-tail" />}
+            {e.hasMohawk  && <div className="enemy-mohawk" />}
+            {e.hasBigArms && (
+              <>
+                <div className="enemy-big-arm enemy-big-arm-l"><div className="e-tattoo" /></div>
+                <div className="enemy-big-arm enemy-big-arm-r"><div className="e-tattoo" /></div>
+              </>
+            )}
             {e.type === 'cyclops' ? (
               <div className="e-eye e-eye-single"><div className="e-slit" /></div>
             ) : (
