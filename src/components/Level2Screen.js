@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Level2Screen.css';
 import { startMusic, stopMusic } from '../music';
+import { sfxSmash, sfxKill, sfxBossHit, sfxBossDie, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 // ── Saw blade enemy types — bigger & greyer ────────────────────
 const SAW_TYPES = [
@@ -586,6 +587,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
   const [killCount,   setKillCount]   = useState(0);
   const [lives,       setLives]       = useState(3);
   const [hitFlash,    setHitFlash]    = useState(false);
+  const [isInvul,     setIsInvul]     = useState(false);
   const [enemies,     setEnemies]     = useState(() => [makeSaw(), makeSaw(), makeSaw()]);
   const [splashes,    setSplashes]    = useState([]);
   const [bloods,      setBloods]      = useState([]);
@@ -613,6 +615,8 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
   const enemyAttackRef = useRef(null);
   const bossSpawnedRef = useRef(false);
   const bossHpRef      = useRef(BOSS_HP_MAX);
+  const invulRef       = useRef(false);
+  const levelClearRef  = useRef(false);
 
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
 
@@ -652,12 +656,16 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
           setTimeout(() => {
             if (livesRef.current <= 0) return;
             const { x: px, y: py } = playerRef.current;
-            if (Math.abs(px - gx) < 9 && py > 58) {
+            if (Math.abs(px - gx) < 9 && py > 58 && !invulRef.current) {
               const nl = Math.max(0, livesRef.current - 1);
               livesRef.current = nl;
               setLives(nl);
+              sfxPlayerHurt();
+              invulRef.current = true;
+              setIsInvul(true);
               setHitFlash(true);
-              setTimeout(() => setHitFlash(false), 350);
+              setTimeout(() => setHitFlash(false), 380);
+              setTimeout(() => { invulRef.current = false; setIsInvul(false); }, 1200);
             }
           }, delay);
         });
@@ -702,12 +710,16 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
         const attacker = alive[idx];
         const { x: px, y: py } = playerRef.current;
         const dx = attacker.x - px, dy = attacker.y - py;
-        if (Math.sqrt(dx * dx + dy * dy) < 16) {
+        if (Math.sqrt(dx * dx + dy * dy) < 16 && !invulRef.current) {
           const newLives = Math.max(0, livesRef.current - 1);
           livesRef.current = newLives;
           setLives(newLives);
+          sfxPlayerHurt();
+          invulRef.current = true;
+          setIsInvul(true);
           setHitFlash(true);
-          setTimeout(() => setHitFlash(false), 350);
+          setTimeout(() => setHitFlash(false), 380);
+          setTimeout(() => { invulRef.current = false; setIsInvul(false); }, 1200);
         }
         scheduleAttack();
       }, 2000);
@@ -749,6 +761,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
         if (cooldownRef.current || !gameActive) return;
         cooldownRef.current = true;
         setIsAttacking(true);
+        sfxSmash();
         setTimeout(() => {
           const { x: px, y: py } = playerRef.current;
           const regularHits = [], bossHits = [];
@@ -787,12 +800,16 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
             bossHpRef.current = newHp;
             setBossHp(newHp);
             if (newHp <= 0) {
+              sfxBossDie();
               scoreGained += en.pts;
               bossKillPos = { x: en.x, y: en.y };
             } else {
+              sfxBossHit();
               newEnemies.push({ ...en, hp: newHp });
             }
           }
+
+          if (regularHits.length > 0) regularHits.forEach(() => sfxKill());
 
           if (regularHits.length > 0 || bossHits.length > 0) {
             if (scoreGained > 0) setScore(s => s + scoreGained);
@@ -811,6 +828,8 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
             }
 
             if (bossKillPos) {
+              sfxLevelClear();
+              levelClearRef.current = true;
               setBossSplit(bossKillPos);
               setTimeout(() => setLevelClear(true), 2800);
             }
@@ -996,7 +1015,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
           </div>
         ))}
 
-        <div className={`monster-wrap${isAttacking ? ' attacking' : ''}`}
+        <div className={`monster-wrap${isAttacking ? ' attacking' : ''}${isInvul ? ' invulnerable' : ''}`}
              style={{ left:`${playerPos.x}%`, top:`${playerPos.y}%` }}>
           <div className="monster">
             <div className="m-hammer"><div className="hammer-head"/><div className="hammer-handle"/></div>

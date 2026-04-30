@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './GameScreen.css';
 import { startMusic, stopMusic } from '../music';
+import { sfxSmash, sfxKill, sfxCombo, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 const MONSTER_TYPES = [
   { type: 'blob',    w: 55,  h: 55,  pts:  50 },
@@ -40,6 +41,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
   const [killCount,  setKillCount]  = useState(0);
   const [lives,      setLives]      = useState(3);
   const [hitFlash,   setHitFlash]   = useState(false);
+  const [isInvul,    setIsInvul]    = useState(false);
   const [enemies,    setEnemies]    = useState(() => [makeEnemy(), makeEnemy(), makeEnemy()]);
   const [splashes,   setSplashes]   = useState([]);
   const [bloods,     setBloods]     = useState([]);
@@ -63,6 +65,8 @@ export default function GameScreen({ onBack, onLevelComplete }) {
   const livesRef       = useRef(3);
   const attackerIdxRef = useRef(0);
   const enemyAttackRef = useRef(null);
+  const invulRef       = useRef(false);
+  const levelClearRef  = useRef(false);
 
   // keep refs in sync with state
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
@@ -91,7 +95,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
     const scheduleAttack = () => {
       enemyAttackRef.current = setTimeout(() => {
         const alive = enemiesRef.current;
-        if (alive.length === 0 || livesRef.current <= 0) { scheduleAttack(); return; }
+        if (alive.length === 0 || livesRef.current <= 0 || levelClearRef.current) { scheduleAttack(); return; }
         // pick the attacker in round-robin order
         const idx = attackerIdxRef.current % alive.length;
         attackerIdxRef.current += 1;
@@ -99,13 +103,16 @@ export default function GameScreen({ onBack, onLevelComplete }) {
         const { x: px, y: py } = playerRef.current;
         const dx = attacker.x - px, dy = attacker.y - py;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 16) {
-          // close enough — deal damage
+        if (dist < 16 && !invulRef.current) {
           const newLives = Math.max(0, livesRef.current - 1);
           livesRef.current = newLives;
           setLives(newLives);
+          sfxPlayerHurt();
+          invulRef.current = true;
+          setIsInvul(true);
           setHitFlash(true);
-          setTimeout(() => setHitFlash(false), 350);
+          setTimeout(() => setHitFlash(false), 380);
+          setTimeout(() => { invulRef.current = false; setIsInvul(false); }, 1200);
         }
         scheduleAttack();
       }, 2500);
@@ -152,6 +159,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
         if (cooldownRef.current || showIntro) return;
         cooldownRef.current = true;
         setIsAttacking(true);
+        sfxSmash();
 
         // collision check at mid-spin (~300ms in)
         setTimeout(() => {
@@ -163,10 +171,12 @@ export default function GameScreen({ onBack, onLevelComplete }) {
             Math.sqrt(dx * dx + dy * dy) < 26 ? hits.push(en) : survivors.push(en);
           }
           if (hits.length > 0) {
+            hits.forEach(() => sfxKill());
             const combo = hits.length >= 4 ? 4 : hits.length >= 2 ? hits.length : 1;
             const gained = hits.reduce((s, en) => s + en.pts, 0) * combo;
             setScore(s => s + gained);
             if (hits.length >= 2) {
+              sfxCombo();
               setComboText(`COMBO x${hits.length}!`);
               setTimeout(() => setComboText(null), 1500);
             }
@@ -184,7 +194,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
             const newK = killRef.current + hits.length;
             killRef.current = newK;
             setKillCount(newK);
-            if (newK >= GOAL) setTimeout(() => setLevelClear(true), 400);
+            if (newK >= GOAL) { sfxLevelClear(); levelClearRef.current = true; setTimeout(() => setLevelClear(true), 400); }
 
             const pops = hits.map(en => ({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts * combo }));
             setSplashes(sp => [...sp, ...pops]);
@@ -361,7 +371,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
 
         {/* ── Captain Monster (player) ── */}
         <div
-          className={`monster-wrap${isAttacking ? ' attacking' : ''}`}
+          className={`monster-wrap${isAttacking ? ' attacking' : ''}${isInvul ? ' invulnerable' : ''}`}
           style={{ left: `${playerPos.x}%`, top: `${playerPos.y}%` }}
         >
           <div className="monster">

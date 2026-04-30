@@ -395,7 +395,7 @@
   height: 200%;
   background: linear-gradient(180deg, var(--mc) 0%, var(--mc) 40%, transparent 100%);
   border-radius: 3px 3px 60% 60%;
-  filter: brightness(0.62) saturate(1.5);
+  filter: brightness(0.82) saturate(1.4);
   z-index: 1;
   animation: enemyTailWag 0.55s ease-in-out infinite alternate;
 }
@@ -486,13 +486,19 @@
   position: absolute;
   inset: 0;
   z-index: 46;
-  background: radial-gradient(ellipse at center, rgba(255,0,0,0.5) 0%, rgba(180,0,0,0.25) 50%, transparent 75%);
+  background:
+    radial-gradient(ellipse at center, rgba(255,0,0,0.18) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(200,0,0,0.55) 0%, transparent 18%),
+    linear-gradient(0deg,   rgba(200,0,0,0.55) 0%, transparent 18%),
+    linear-gradient(90deg,  rgba(200,0,0,0.45) 0%, transparent 14%),
+    linear-gradient(270deg, rgba(200,0,0,0.45) 0%, transparent 14%);
   pointer-events: none;
-  animation: hitBurst 0.35s forwards ease-out;
+  animation: hitBurst 0.38s forwards ease-out;
 }
 @keyframes hitBurst {
-  0%   { opacity: 1; }
-  100% { opacity: 0; }
+  0%   { opacity: 1;   transform: scale(1); }
+  20%  { opacity: 0.9; transform: scale(1.01); }
+  100% { opacity: 0;   transform: scale(1); }
 }
 
 /* ─── Game Over overlay ──────────────────────────────────────── */
@@ -526,10 +532,10 @@
 }
 @keyframes splatFade {
   0%   { transform: translate(-50%,-50%) scale(0)    rotate(0deg);   opacity: 1;   }
-  18%  { transform: translate(-50%,-50%) scale(1.1)  rotate(-8deg);  opacity: 1;   }
-  40%  { transform: translate(-50%,-50%) scale(1.05) rotate(4deg);   opacity: 0.92; }
-  70%  { transform: translate(-50%,-50%) scale(1.08) rotate(-2deg);  opacity: 0.6; }
-  100% { transform: translate(-50%,-50%) scale(1.15) rotate(6deg);   opacity: 0;   }
+  18%  { transform: translate(-50%,-50%) scale(1.18) rotate(-8deg);  opacity: 1;   }
+  40%  { transform: translate(-50%,-50%) scale(1.05) rotate(4deg);   opacity: 0.9; }
+  70%  { transform: translate(-50%,-50%) scale(0.88) rotate(-2deg);  opacity: 0.5; }
+  100% { transform: translate(-50%,-50%) scale(0.55) rotate(6deg);   opacity: 0;   }
 }
 
 /* ─── Captain Monster ────────────────────────────────────────── */
@@ -596,10 +602,10 @@
 .hammer-head {
   width: 28px;
   height: 20px;
-  background: linear-gradient(180deg, #aaaaaa 0%, #666666 100%);
+  background: linear-gradient(145deg, #f2f2f2 0%, #d4d4d4 28%, #a8a8a8 68%, #606060 100%);
   border-radius: 4px;
-  border: 2px solid #444;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  border: 2px solid #505050;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.7);
 }
 .hammer-handle {
   width: 8px;
@@ -828,6 +834,15 @@
   50%      { transform: translate(-5px, 3px)  rotate(-0.3deg); }
   70%      { transform: translate(5px, -3px)  rotate(0.4deg);  }
   85%      { transform: translate(-4px, 2px)  rotate(-0.2deg); }
+}
+
+/* ─── Invulnerability blink (after taking damage) ────────────── */
+.monster-wrap.invulnerable {
+  animation: playerBlink 0.12s step-end infinite;
+}
+@keyframes playerBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.18; }
 }
 
 /* ─── Blood Pool (persistent floor splatters) ───────────────── */

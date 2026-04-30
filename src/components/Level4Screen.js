@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Level4Screen.css';
+import { sfxShoot, sfxBulletHit, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 const KILL_GOAL = 20;
 let eid = 0;
@@ -23,6 +24,7 @@ export default function Level4Screen({ onBack }) {
   const [killCount,    setKillCount]    = useState(0);
   const [lives,        setLives]        = useState(3);
   const [hitFlash,     setHitFlash]     = useState(false);
+  const [isInvul,      setIsInvul]      = useState(false);
   const [enemies,      setEnemies]      = useState(() => [makeMonster(), makeMonster(), makeMonster()]);
   const [bullets,      setBullets]      = useState([]);
   const [greenBloods,  setGreenBloods]  = useState([]);
@@ -44,6 +46,7 @@ export default function Level4Screen({ onBack }) {
   const shootIntRef   = useRef(null);
   const playerDirRef  = useRef(1);
   const clearRef      = useRef(false);
+  const invulRef      = useRef(false);
 
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
 
@@ -69,12 +72,16 @@ export default function Level4Screen({ onBack }) {
         const { x: px, y: py } = playerRef.current;
         for (const e of enemiesRef.current) {
           const dx = e.x - px, dy = e.y - py;
-          if (Math.sqrt(dx * dx + dy * dy) < 9) {
+          if (Math.sqrt(dx * dx + dy * dy) < 9 && !invulRef.current) {
             const nl = Math.max(0, livesRef.current - 1);
             livesRef.current = nl;
             setLives(nl);
+            sfxPlayerHurt();
+            invulRef.current = true;
+            setIsInvul(true);
             setHitFlash(true);
-            setTimeout(() => setHitFlash(false), 350);
+            setTimeout(() => setHitFlash(false), 380);
+            setTimeout(() => { invulRef.current = false; setIsInvul(false); }, 1200);
             break;
           }
         }
@@ -126,6 +133,7 @@ export default function Level4Screen({ onBack }) {
 
       if (hitIds.size > 0 && !clearRef.current) {
         const killed   = enemiesRef.current.filter(e => hitIds.has(e.id));
+        killed.forEach(() => sfxBulletHit());
         const surviving = enemiesRef.current.filter(e => !hitIds.has(e.id));
         enemiesRef.current = surviving;
         setEnemies(surviving);
@@ -152,6 +160,7 @@ export default function Level4Screen({ onBack }) {
         setTimeout(() => setSplashes(sp => sp.filter(s => !pops.find(p => p.id === s.id))), 900);
 
         if (newK >= KILL_GOAL) {
+          sfxLevelClear();
           clearRef.current = true;
           setLevelClear(true);
           setVictoryPhase(1);
@@ -175,6 +184,7 @@ export default function Level4Screen({ onBack }) {
 
     const fireBullet = () => {
       if (!spaceHeldRef.current || clearRef.current) return;
+      sfxShoot();
       const { x: px, y: py } = playerRef.current;
       const vx = playerDirRef.current * 1.4;
       const nb = { id: Date.now() + Math.random() * 999, x: px + playerDirRef.current * 5, y: py - 1, vx, vy: 0 };
@@ -347,7 +357,7 @@ export default function Level4Screen({ onBack }) {
 
         {/* ── Player — Blue Monster with Gun ── */}
         <div
-          className={`l4-player-wrap${isShooting ? ' shooting' : ''}`}
+          className={`l4-player-wrap${isShooting ? ' shooting' : ''}${isInvul ? ' invulnerable' : ''}`}
           style={{
             left: `${playerPos.x}%`,
             top:  `${playerPos.y}%`,

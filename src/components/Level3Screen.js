@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Level3Screen.css';
 import { startMusic, stopMusic } from '../music';
+import { sfxSmash, sfxKill, sfxBossHit, sfxBossDie, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 const GOAL_REGULAR = 9;
 const BOSS_HP_MAX  = 3;
@@ -43,6 +44,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
   const [killCount,   setKillCount]   = useState(0);
   const [lives,       setLives]       = useState(3);
   const [hitFlash,    setHitFlash]    = useState(false);
+  const [isInvul,     setIsInvul]     = useState(false);
   const [enemies,     setEnemies]     = useState(() => [makeMinion(), makeMinion(), makeMinion(), makeDrunk(), makeDrunk()]);
   const [splashes,    setSplashes]    = useState([]);
   const [bloods,      setBloods]      = useState([]);
@@ -71,6 +73,8 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
   const bossHpRef      = useRef(BOSS_HP_MAX);
   const enemyAttackRef = useRef(null);
   const bottlesRef     = useRef([]);
+  const invulRef       = useRef(false);
+  const levelClearRef  = useRef(false);
 
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
 
@@ -122,12 +126,16 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         const { x: px, y: py } = playerRef.current;
         for (const e of enemiesRef.current) {
           const dx = e.x - px, dy = e.y - py;
-          if (Math.sqrt(dx * dx + dy * dy) < (e.isBoss ? 14 : 10)) {
+          if (Math.sqrt(dx * dx + dy * dy) < (e.isBoss ? 14 : 10) && !invulRef.current) {
             const nl = Math.max(0, livesRef.current - 1);
             livesRef.current = nl;
             setLives(nl);
+            sfxPlayerHurt();
+            invulRef.current = true;
+            setIsInvul(true);
             setHitFlash(true);
-            setTimeout(() => setHitFlash(false), 350);
+            setTimeout(() => setHitFlash(false), 380);
+            setTimeout(() => { invulRef.current = false; setIsInvul(false); }, 1200);
             break;
           }
         }
@@ -176,12 +184,16 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
           if (b.x < 1 || b.x > 99 || b.y < 5 || b.y > 92) return false;
           const dx = b.x - bpx, dy = b.y - bpy;
           if (Math.sqrt(dx * dx + dy * dy) < 5) {
-            if (livesRef.current > 0) {
+            if (livesRef.current > 0 && !invulRef.current) {
               const nl = Math.max(0, livesRef.current - 1);
               livesRef.current = nl;
               setLives(nl);
+              sfxPlayerHurt();
+              invulRef.current = true;
+              setIsInvul(true);
               setHitFlash(true);
-              setTimeout(() => setHitFlash(false), 350);
+              setTimeout(() => setHitFlash(false), 380);
+              setTimeout(() => { invulRef.current = false; setIsInvul(false); }, 1200);
             }
             return false;
           }
@@ -207,6 +219,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         if (cooldownRef.current || showIntro) return;
         cooldownRef.current = true;
         setIsAttacking(true);
+        sfxSmash();
 
         setTimeout(() => {
           const { x: px, y: py } = playerRef.current;
@@ -231,19 +244,23 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
               bossHpRef.current = newHp;
               setBossHp(newHp);
               if (newHp <= 0) {
+                sfxBossDie();
                 bossKilled  = true;
                 bossKillPos = { x: en.x, y: en.y };
                 scoreGained += en.pts;
                 pops.push({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts });
                 newEnemies.splice(i, 1);
               } else {
+                sfxBossHit();
                 newEnemies[i] = { ...en, hp: newHp };
               }
             } else if (en.isNPC) {
+              sfxKill();
               scoreGained += en.pts;
               pops.push({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts });
               newEnemies.splice(i, 1);
             } else {
+              sfxKill();
               scoreGained += en.pts;
               regularKills++;
               pops.push({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts });
@@ -310,6 +327,8 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
             setTimeout(() => setBloods(b => b.filter(bl => !newBloods.find(n => n.id === bl.id))), bossKilled ? 5500 : 2000);
 
             if (bossKilled && bossKillPos) {
+              sfxLevelClear();
+              levelClearRef.current = true;
               setBossSplit(bossKillPos);
               setTimeout(() => setLevelClear(true), 3500);
             }
@@ -543,7 +562,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
 
         {/* ── Captain Monster — chainsaw ── */}
         <div
-          className={`monster-wrap${isAttacking ? ' attacking' : ''}`}
+          className={`monster-wrap${isAttacking ? ' attacking' : ''}${isInvul ? ' invulnerable' : ''}`}
           style={{ left:`${playerPos.x}%`, top:`${playerPos.y}%` }}
         >
           <div className="monster">
