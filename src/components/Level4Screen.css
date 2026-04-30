@@ -1,0 +1,922 @@
+/* ═══════════════════════════════════════════════════════
+   LEVEL 4  —  Lock & Load
+═══════════════════════════════════════════════════════ */
+
+/* ── Container ──────────────────────────────────────── */
+.l4-container { background: #080510; }
+
+.l4-world {
+  background: linear-gradient(180deg, #0c0820 0%, #180b30 45%, #0e0916 75%, #110c0e 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Sky glow ────────────────────────────────────────── */
+.l4-sky {
+  position: absolute;
+  inset: 0 0 28% 0;
+  background:
+    radial-gradient(ellipse at 50% -10%, #3a0860 0%, #1a0535 35%, transparent 68%),
+    radial-gradient(ellipse at 15% 60%, rgba(180,0,60,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 40%, rgba(60,0,180,0.12) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* ── Buildings ───────────────────────────────────────── */
+.l4-building {
+  position: absolute;
+  bottom: 27%;
+  background: #0b091a;
+  border-top: 2px solid #1c1630;
+}
+.l4-bld-1 { left: 0;    width: 17%; height: 40%; }
+.l4-bld-2 { left: 15%;  width: 12%; height: 24%; }
+.l4-bld-3 { right: 0;   width: 20%; height: 35%; }
+
+/* Dim lit windows */
+.l4-bld-1::after, .l4-bld-2::after, .l4-bld-3::after {
+  content: '';
+  position: absolute;
+  inset: 8px 6px;
+  background-image:
+    radial-gradient(circle 3px at 22% 18%, rgba(255,200,60,0.7) 0%, transparent 100%),
+    radial-gradient(circle 3px at 58% 18%, rgba(255,200,60,0.4) 0%, transparent 100%),
+    radial-gradient(circle 3px at 22% 45%, rgba(255,200,60,0.6) 0%, transparent 100%),
+    radial-gradient(circle 3px at 58% 45%, rgba(255,200,60,0.3) 0%, transparent 100%),
+    radial-gradient(circle 3px at 22% 72%, rgba(255,200,60,0.2) 0%, transparent 100%),
+    radial-gradient(circle 3px at 58% 72%, rgba(255,200,60,0.5) 0%, transparent 100%);
+  background-repeat: no-repeat;
+}
+
+/* ── Demon Doors (remains on left wall) ─────────────── */
+.l4-demon-door {
+  position: absolute;
+  top: 18%; height: 48%;
+  width: 7%;
+  background: linear-gradient(180deg, #18062a 0%, #0c0318 100%);
+  border: 2px solid #6600bb;
+  box-shadow: 0 0 22px rgba(140,0,255,0.55), inset 0 0 14px rgba(120,0,200,0.35);
+}
+.l4-dd-l { left: 5%;  transform: perspective(200px) rotateY(35deg); }
+.l4-dd-r { left: 13%; transform: perspective(200px) rotateY(-35deg); }
+
+.l4-dd-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(160,0,255,0.22) 0%, transparent 65%);
+  animation: l4DoorPulse 2.2s ease-in-out infinite;
+}
+@keyframes l4DoorPulse {
+  0%,100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+.l4-dd-eye {
+  position: absolute;
+  top: 20%; left: 50%;
+  transform: translateX(-50%);
+  width: 22px; height: 16px;
+  background: radial-gradient(ellipse at 50% 40%, #ff1100 0%, #770000 55%, #2a0000 100%);
+  border-radius: 50%;
+  border: 2px solid #550000;
+  box-shadow: 0 0 14px #ff0000;
+  animation: l4EyePulse 1.4s ease-in-out infinite;
+}
+@keyframes l4EyePulse {
+  0%,100% { box-shadow: 0 0 10px #ff0000; }
+  50%      { box-shadow: 0 0 26px #ff4400, 0 0 50px rgba(255,0,0,0.3); }
+}
+
+.l4-dd-rune {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  width: 18px; height: 18px;
+  border: 2px solid #9933ff;
+  border-radius: 3px;
+  box-shadow: 0 0 7px #7700ff;
+}
+.l4-dr-1 { top: 40%; }
+.l4-dr-2 { top: 56%; }
+.l4-dr-3 { top: 72%; }
+.l4-dd-rune::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #cc88ff;
+  border-radius: 1px;
+}
+
+/* ── Ground ──────────────────────────────────────────── */
+.l4-ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 28%;
+  background: linear-gradient(180deg, #1a1116 0%, #110c0e 100%);
+  border-top: 3px solid #261620;
+}
+.l4-gc { position: absolute; background: #080508; border-radius: 1px; }
+.l4-gc-1 { left: 14%; top: 22%; width: 20%; height: 2px; transform: rotate(-7deg); }
+.l4-gc-2 { left: 42%; top: 44%; width: 28%; height: 2px; transform: rotate(11deg); }
+.l4-gc-3 { right: 18%; top: 16%; width: 14%; height: 2px; transform: rotate(-5deg); }
+
+/* ── Green blood splatters ───────────────────────────── */
+.l4-green-blood {
+  position: absolute;
+  background: radial-gradient(ellipse at 38% 28%, #99ff44 0%, #22aa00 50%, #084800 100%);
+  border-radius: 55% 45% 60% 40% / 50% 58% 42% 50%;
+  pointer-events: none;
+  animation: l4GBFade 2.5s ease-out forwards;
+}
+@keyframes l4GBFade {
+  0%   { opacity: 0.95; transform: scale(1); }
+  70%  { opacity: 0.6; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+/* ── Bullets ─────────────────────────────────────────── */
+.l4-bullet {
+  position: absolute;
+  width: 16px; height: 5px;
+  background: linear-gradient(90deg, #fff7a0, #ffcc00, #ff9900);
+  border-radius: 3px;
+  box-shadow: 0 0 7px #ffcc00, 0 0 14px rgba(255,200,0,0.45);
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════════════════
+   BLUE MONSTER
+════════════════════════════════════════════════════════ */
+.l4-monster {
+  position: absolute;
+  pointer-events: none;
+}
+
+.l4-m-head {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 54px; height: 52px;
+  background: radial-gradient(ellipse at 38% 28%, #7ad4ff 0%, #2060cc 55%, #0a2e80 100%);
+  border-radius: 44% 44% 34% 34%;
+  border: 2px solid #082060;
+  box-shadow: 0 3px 10px rgba(0,0,60,0.6);
+  z-index: 2;
+}
+
+.l4-m-brow {
+  position: absolute;
+  top: 10px;
+  width: 16px; height: 5px;
+  background: #082060;
+  border-radius: 3px;
+}
+.l4-m-brow-l { left: 6px;  transform: rotate(22deg); }
+.l4-m-brow-r { right: 6px; transform: rotate(-22deg); }
+
+.l4-m-eye {
+  position: absolute;
+  top: 18px;
+  width: 14px; height: 14px;
+  background: #f0f8ff;
+  border-radius: 50%;
+  border: 2px solid #082060;
+}
+.l4-m-eye-l { left: 8px; }
+.l4-m-eye-r { right: 8px; }
+
+.l4-m-pupil {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 8px; height: 8px;
+  background: #1a0000;
+  border-radius: 50%;
+}
+
+.l4-m-mouth {
+  position: absolute;
+  bottom: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 28px; height: 12px;
+  background: #04102e;
+  border-radius: 0 0 12px 12px;
+  border: 2px solid #04082a;
+  overflow: visible;
+}
+
+.l4-m-tusk {
+  position: absolute;
+  bottom: -9px;
+  width: 6px; height: 11px;
+  background: #eef2f2;
+  border-radius: 0 0 4px 4px;
+  border: 1px solid #ccd0d0;
+}
+.l4-m-tusk-l { left: 4px; }
+.l4-m-tusk-r { right: 4px; }
+
+/* Body */
+.l4-m-body {
+  position: absolute;
+  top: 44px; left: 50%;
+  transform: translateX(-50%);
+  width: 48px; height: 24px;
+  background: linear-gradient(180deg, #1a54b0 0%, #0c2e70 100%);
+  border-radius: 28% 28% 36% 36%;
+  border: 2px solid #082060;
+  box-shadow: 0 3px 8px rgba(0,0,60,0.5);
+  z-index: 1;
+}
+
+/* BIG SWINGING ARMS */
+.l4-m-arm {
+  position: absolute;
+  top: 26px;
+  width: 30px; height: 56px;
+  background: linear-gradient(180deg, #1e5ab8 0%, #0e38a0 55%, #1a60dd 100%);
+  border-radius: 12px;
+  border: 2px solid #082060;
+  transform-origin: top center;
+  z-index: 0;
+}
+.l4-m-arm-l {
+  left: -20px;
+  animation: l4SwingL 0.65s ease-in-out infinite alternate;
+}
+.l4-m-arm-r {
+  right: -20px;
+  animation: l4SwingR 0.65s ease-in-out infinite alternate;
+}
+/* Fist knobs */
+.l4-m-arm::after {
+  content: '';
+  position: absolute;
+  bottom: -10px; left: 50%;
+  transform: translateX(-50%);
+  width: 26px; height: 22px;
+  background: radial-gradient(ellipse at 38% 28%, #4a90ff 0%, #0e38a0 100%);
+  border-radius: 40%;
+  border: 2px solid #082060;
+}
+@keyframes l4SwingL {
+  0%   { transform: rotate(-42deg); }
+  100% { transform: rotate(22deg); }
+}
+@keyframes l4SwingR {
+  0%   { transform: rotate(42deg); }
+  100% { transform: rotate(-22deg); }
+}
+
+/* Stubby legs */
+.l4-m-leg {
+  position: absolute;
+  bottom: 0;
+  width: 15px; height: 18px;
+  background: linear-gradient(180deg, #0e38a0 0%, #082060 100%);
+  border-radius: 0 0 5px 5px;
+  border: 2px solid #082060;
+}
+.l4-m-leg-l { left: 9px; }
+.l4-m-leg-r { right: 9px; }
+
+/* ════════════════════════════════════════════════════════
+   PLAYER — DANCER IN ARMY COLORS
+════════════════════════════════════════════════════════ */
+.l4-player-wrap {
+  position: absolute;
+  pointer-events: none;
+  /* children positioned relative to this 0×0 anchor via translate */
+}
+
+/* Machine gun — extends right from player center */
+.l4-gun {
+  position: absolute;
+  top: 18px;
+  left: 8px;
+  width: 80px;
+  height: 20px;
+}
+.l4-gun-stock {
+  position: absolute;
+  top: 4px; left: 0;
+  width: 12px; height: 11px;
+  background: linear-gradient(180deg, #3a2810 0%, #221808 100%);
+  border-radius: 3px;
+  border: 1px solid #180e04;
+}
+.l4-gun-body {
+  position: absolute;
+  top: 2px; left: 8px;
+  width: 30px; height: 14px;
+  background: linear-gradient(180deg, #444428 0%, #28281a 100%);
+  border-radius: 3px;
+  border: 1px solid #1a1a0a;
+  position: relative;
+}
+.l4-gun-mag {
+  position: absolute;
+  top: 13px; left: 8px;
+  width: 14px; height: 14px;
+  background: linear-gradient(180deg, #333320 0%, #1a1a10 100%);
+  border-radius: 0 0 4px 4px;
+  border: 1px solid #111108;
+}
+.l4-gun-barrel {
+  position: absolute;
+  top: 6px; left: 34px;
+  width: 46px; height: 7px;
+  background: linear-gradient(180deg, #555 0%, #222 50%, #444 100%);
+  border-radius: 0 4px 4px 0;
+  border: 1px solid #1a1a1a;
+}
+/* Muzzle end */
+.l4-gun-barrel::after {
+  content: '';
+  position: absolute;
+  right: -5px; top: -3px;
+  width: 8px; height: 13px;
+  background: #2a2a2a;
+  border-radius: 2px;
+  border: 1px solid #444;
+}
+/* Muzzle flash */
+.l4-muzzle-flash {
+  position: absolute;
+  right: -26px; top: 0px;
+  width: 28px; height: 20px;
+  background: radial-gradient(ellipse at 25% 50%, #ffffff 0%, #ffee55 28%, #ff9900 60%, transparent 100%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: l4MFlash 0.11s linear infinite;
+}
+@keyframes l4MFlash {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(0.65) rotate(25deg); }
+}
+/* Gun recoil when shooting */
+.l4-player-wrap.shooting .l4-gun {
+  animation: l4Recoil 0.11s linear infinite;
+}
+@keyframes l4Recoil {
+  0%,100% { transform: translateX(0); }
+  50%      { transform: translateX(-2px); }
+}
+
+/* Hair */
+.l4-p-hair {
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 30px; height: 20px;
+  background: linear-gradient(180deg, #bb7700 0%, #ffaa00 55%, #995500 100%);
+  border-radius: 50% 50% 22% 22%;
+}
+.l4-p-hair::before, .l4-p-hair::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  width: 9px; height: 12px;
+  background: #bb7700;
+  border-radius: 0 0 38% 38%;
+}
+.l4-p-hair::before { left: 1px; }
+.l4-p-hair::after  { right: 1px; }
+
+/* Head */
+.l4-p-head {
+  position: absolute;
+  top: 2px; left: 50%;
+  transform: translateX(-50%);
+  width: 26px; height: 28px;
+  background: radial-gradient(ellipse at 38% 28%, #f8cca0 0%, #e0a060 65%, #c87848 100%);
+  border-radius: 44% 44% 40% 40%;
+  border: 1px solid #b06030;
+}
+.l4-p-eye {
+  position: absolute;
+  top: 9px;
+  width: 6px; height: 6px;
+  background: #442200;
+  border-radius: 50%;
+}
+.l4-p-eye-l { left: 4px; }
+.l4-p-eye-r { right: 4px; }
+.l4-p-mouth {
+  position: absolute;
+  bottom: 5px; left: 50%;
+  transform: translateX(-50%);
+  width: 10px; height: 3px;
+  background: #bb4422;
+  border-radius: 0 0 4px 4px;
+}
+
+/* Army torso */
+.l4-p-body {
+  position: absolute;
+  top: 28px; left: 50%;
+  transform: translateX(-50%);
+  width: 24px; height: 26px;
+  background: linear-gradient(180deg, #4a5e22 0%, #3a4a1a 60%, #2a3812 100%);
+  border-radius: 14% 14% 20% 20%;
+  border: 1px solid #1a2208;
+}
+/* Camo spots */
+.l4-p-body::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background-image:
+    radial-gradient(circle 3px at 25% 28%, #222e0c 0%, transparent 100%),
+    radial-gradient(circle 4px at 68% 52%, #222e0c 0%, transparent 100%),
+    radial-gradient(circle 2px at 44% 76%, #222e0c 0%, transparent 100%);
+}
+
+/* Arms */
+.l4-p-arm {
+  position: absolute;
+  top: 28px;
+  width: 9px; height: 22px;
+  background: linear-gradient(180deg, #4a5e22 0%, #3a4a1a 100%);
+  border-radius: 4px;
+  border: 1px solid #1a2208;
+}
+.l4-p-arm-l { left: 4px; }
+.l4-p-arm-r { right: 4px; }
+
+/* Camo pants */
+.l4-p-leg {
+  position: absolute;
+  top: 52px;
+  width: 10px; height: 22px;
+  background: linear-gradient(180deg, #3a4a1a 0%, #2a3812 100%);
+  border-radius: 3px 3px 0 0;
+  border: 1px solid #1a2208;
+}
+.l4-p-leg-l { left: 5px; }
+.l4-p-leg-r { right: 5px; }
+
+/* Combat boots */
+.l4-p-boot {
+  position: absolute;
+  top: 72px;
+  width: 12px; height: 8px;
+  background: linear-gradient(180deg, #281808 0%, #160c04 100%);
+  border-radius: 2px 5px 3px 2px;
+  border: 1px solid #0a0602;
+}
+.l4-p-boot-l { left: 4px; }
+.l4-p-boot-r { right: 4px; }
+
+/* ════════════════════════════════════════════════════════
+   INTRO OVERLAY
+════════════════════════════════════════════════════════ */
+.l4-intro-panel {
+  background: rgba(4, 2, 14, 0.93);
+}
+
+.l4-intro-doors {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  display: flex;
+  gap: 8px;
+  z-index: 1;
+}
+.l4-intro-door {
+  width: 72px; height: 150px;
+  background: linear-gradient(180deg, #180622 0%, #0c0318 100%);
+  border: 3px solid #8800ff;
+  box-shadow: 0 0 30px #aa00ff, inset 0 0 18px rgba(140,0,255,0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 10px 0;
+  transition: transform 0.85s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.l4-idoor-l.open { transform: translateX(-110px) rotateY(65deg); }
+.l4-idoor-r.open { transform: translateX(110px)  rotateY(-65deg); }
+
+.l4-door-eye {
+  width: 26px; height: 18px;
+  background: radial-gradient(ellipse at 50% 38%, #ff1100 0%, #770000 55%, #220000 100%);
+  border-radius: 50%;
+  border: 2px solid #550000;
+  box-shadow: 0 0 16px #ff0000;
+  animation: l4EyePulse 1.4s ease-in-out infinite;
+}
+.l4-door-rune {
+  width: 20px; height: 20px;
+  border: 2px solid #9944ff;
+  border-radius: 3px;
+  box-shadow: 0 0 7px #7700ff;
+  position: relative;
+}
+.l4-door-rune::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #cc88ff;
+}
+
+/* Dancer walk-in during intro */
+.l4-intro-dancer {
+  position: absolute;
+  bottom: 26%; left: 50%;
+  transform: translateX(-50%);
+  width: 100px; height: 110px;
+  animation: l4DancerIn 0.9s cubic-bezier(0.2,0.8,0.4,1) forwards;
+  z-index: 3;
+}
+@keyframes l4DancerIn {
+  from { transform: translateX(calc(-50% - 80px)); opacity: 0; }
+  to   { transform: translateX(-50%); opacity: 1; }
+}
+.l4-id-hair {
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 36px; height: 22px;
+  background: #ffaa00; border-radius: 50% 50% 20% 20%;
+}
+.l4-id-head {
+  position: absolute;
+  top: 14px; left: 50%; transform: translateX(-50%);
+  width: 30px; height: 32px;
+  background: #e8a060;
+  border-radius: 44% 44% 40% 40%;
+  border: 1px solid #b06030;
+}
+.l4-id-body {
+  position: absolute;
+  top: 44px; left: 50%; transform: translateX(-50%);
+  width: 28px; height: 30px;
+  background: linear-gradient(180deg, #4a5e22 0%, #2a3812 100%);
+  border-radius: 14% 14% 20% 20%;
+}
+.l4-id-arm-l {
+  position: absolute;
+  top: 46px; left: 10px;
+  width: 10px; height: 22px;
+  background: #4a5e22; border-radius: 4px;
+  transform: rotate(-25deg); transform-origin: top center;
+}
+.l4-id-arm-r {
+  position: absolute;
+  top: 46px; right: 8px;
+  width: 10px; height: 22px;
+  background: #4a5e22; border-radius: 4px;
+  transform: rotate(15deg); transform-origin: top center;
+}
+.l4-id-gun {
+  position: absolute;
+  top: 48px; left: 28px;
+  width: 68px; height: 12px;
+  background: linear-gradient(180deg, #333 0%, #111 100%);
+  border-radius: 2px 5px 5px 2px;
+  border: 1px solid #555;
+}
+.l4-id-leg-l {
+  position: absolute;
+  top: 72px; left: 18px;
+  width: 11px; height: 26px;
+  background: #2a3812; border-radius: 3px;
+}
+.l4-id-leg-r {
+  position: absolute;
+  top: 72px; right: 18px;
+  width: 11px; height: 26px;
+  background: #2a3812; border-radius: 3px;
+}
+
+/* ════════════════════════════════════════════════════════
+   VICTORY SEQUENCE
+════════════════════════════════════════════════════════ */
+.l4-victory {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 70;
+  overflow: hidden;
+}
+
+/* Scene — head close-up */
+.l4-vc-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+.l4-vc-banner {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 3rem;
+  color: #44ff44;
+  text-shadow: 0 0 20px #00cc00, 0 0 50px #006600;
+  letter-spacing: 5px;
+  margin-bottom: 18px;
+  animation: l4BannerPop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+@keyframes l4BannerPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Head wrapper — falls away on phase 2 */
+.l4-vc-head-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: center bottom;
+}
+.l4-vc-head-wrap.head-falling {
+  animation: l4HeadFall 1.5s cubic-bezier(0.55,0,0.8,0.2) forwards;
+}
+@keyframes l4HeadFall {
+  0%   { transform: translateY(0)    rotate(0deg);  opacity: 1; }
+  25%  { transform: translateY(-22px) rotate(-10deg); opacity: 1; }
+  100% { transform: translateY(200px) rotate(50deg); opacity: 0; }
+}
+
+/* The big monster head */
+.l4-vc-head {
+  width: 190px; height: 178px;
+  background: radial-gradient(ellipse at 38% 28%, #80d0ff 0%, #2060cc 52%, #0a2e80 100%);
+  border-radius: 44% 44% 34% 34%;
+  border: 4px solid #0a2060;
+  box-shadow: 0 10px 40px rgba(0,0,80,0.8);
+  position: relative;
+}
+
+/* Horns */
+.l4-vc-horn {
+  position: absolute;
+  top: -32px;
+  width: 24px; height: 40px;
+  background: linear-gradient(180deg, #0e38a0 0%, #1e60cc 100%);
+  border-radius: 40% 40% 0 0;
+  border: 3px solid #082060;
+}
+.l4-vc-horn-l { left: 32px;  transform: rotate(-14deg); transform-origin: bottom center; }
+.l4-vc-horn-r { right: 32px; transform: rotate(14deg);  transform-origin: bottom center; }
+
+/* Brows */
+.l4-vc-brow {
+  position: absolute;
+  top: 38px;
+  width: 38px; height: 8px;
+  background: #082060;
+  border-radius: 4px;
+}
+.l4-vc-brow-l { left: 20px;  transform: rotate(20deg); }
+.l4-vc-brow-r { right: 20px; transform: rotate(-20deg); }
+
+/* Dead X eyes */
+.l4-vc-eye {
+  position: absolute;
+  top: 52px;
+  width: 42px; height: 42px;
+  background: #f0f8ff;
+  border-radius: 50%;
+  border: 3px solid #082060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #cc0000;
+  font-family: 'Impact', sans-serif;
+}
+.l4-vc-eye-l { left: 20px; }
+.l4-vc-eye-r { right: 20px; }
+.l4-vc-eye::before { content: '✕'; }
+
+.l4-vc-mouth {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  width: 72px; height: 24px;
+  background: #04102e;
+  border-radius: 0 0 36px 36px;
+  border: 3px solid #04082a;
+}
+
+/* Neck stump with bullet holes */
+.l4-vc-neck {
+  width: 110px; height: 56px;
+  background: linear-gradient(180deg, #1a3a6a 0%, #0a1e3a 100%);
+  border-radius: 0 0 18px 18px;
+  border: 4px solid #082060;
+  border-top: none;
+  position: relative;
+  overflow: visible;
+}
+
+/* Bullet holes — appear one by one */
+.l4-vc-hole {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 0%, #1a0000 55%, transparent 100%);
+  border: 2px solid #440011;
+  box-shadow: 0 0 6px rgba(0,0,0,0.8) inset;
+  opacity: 0;
+  animation: l4HoleIn 0.25s ease-out forwards;
+}
+.l4-vh-1 { width: 18px; height: 15px; top:  7px; left:  6px; animation-delay: 0.15s; }
+.l4-vh-2 { width: 13px; height: 11px; top: 24px; left: 18px; animation-delay: 0.45s; }
+.l4-vh-3 { width: 20px; height: 17px; top:  8px; left: 40px; animation-delay: 0.75s; }
+.l4-vh-4 { width: 15px; height: 13px; top: 30px; left: 58px; animation-delay: 1.05s; }
+.l4-vh-5 { width: 11px; height: 10px; top:  7px; right:10px; animation-delay: 0.30s; }
+.l4-vh-6 { width: 17px; height: 14px; top: 22px; right:20px; animation-delay: 0.60s; }
+@keyframes l4HoleIn {
+  0%   { opacity: 0; transform: scale(0); }
+  65%  { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Green blood flood — rises from bottom */
+.l4-vc-flood {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 100%;
+  animation: l4FloodRise 1.6s ease-out forwards;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0,80,0,0.35) 25%,
+    rgba(0,110,0,0.65) 55%,
+    #002800 100%
+  );
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+@keyframes l4FloodRise {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* Green blobs splattered on screen */
+.l4-vc-blob {
+  position: absolute;
+  background: radial-gradient(ellipse at 35% 25%, #99ff44 0%, #22aa00 50%, #084800 100%);
+  border-radius: 55% 45% 62% 38% / 48% 58% 42% 52%;
+  opacity: 0.92;
+}
+.l4-vbl-1 { width: 90px;  height: 62px;  top: 12%; left: 4%; }
+.l4-vbl-2 { width: 65px;  height: 48px;  top: 6%;  right: 8%; }
+.l4-vbl-3 { width: 110px; height: 76px;  top: 22%; left: 38%; }
+.l4-vbl-4 { width: 58px;  height: 42px;  top: 4%;  left: 22%; }
+.l4-vbl-5 { width: 78px;  height: 56px;  top: 16%; right: 28%; }
+
+/* Veins */
+.l4-vc-vein {
+  position: absolute;
+  background: #00bb00;
+  border-radius: 3px;
+  box-shadow: 0 0 5px #00ee00;
+  opacity: 0.9;
+}
+.l4-vcv-1 { width: 5px;  height: 130px; bottom: 28%; left: 14%;  transform: rotate(-18deg); }
+.l4-vcv-2 { width: 3px;  height: 95px;  bottom: 18%; left: 32%;  transform: rotate(14deg); }
+.l4-vcv-3 { width: 5px;  height: 150px; bottom: 22%; right: 18%; transform: rotate(-8deg); }
+.l4-vcv-4 { width: 3px;  height: 85px;  bottom: 38%; right: 34%; transform: rotate(22deg); }
+/* Branch off vcv-1 */
+.l4-vcv-1::before {
+  content: '';
+  position: absolute;
+  top: 35px; left: 5px;
+  width: 3px; height: 65px;
+  background: #00bb00;
+  border-radius: 3px;
+  transform: rotate(38deg);
+  transform-origin: top left;
+}
+/* Branch off vcv-3 */
+.l4-vcv-3::before {
+  content: '';
+  position: absolute;
+  top: 55px; right: 5px;
+  width: 3px; height: 55px;
+  background: #00bb00;
+  border-radius: 3px;
+  transform: rotate(-32deg);
+  transform-origin: top right;
+}
+
+/* Bones */
+.l4-vc-bone {
+  position: absolute;
+  background: #f0eedd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+}
+/* Bone ends via pseudo-elements */
+.l4-vcb-1 {
+  width: 13px; height: 64px;
+  bottom: 33%; left: 20%;
+  border-radius: 6px;
+  transform: rotate(28deg);
+}
+.l4-vcb-1::before, .l4-vcb-1::after {
+  content: '';
+  position: absolute;
+  width: 20px; height: 15px;
+  background: #f0eedd;
+  border-radius: 50%;
+  left: 50%; transform: translateX(-50%);
+}
+.l4-vcb-1::before { top: -6px; }
+.l4-vcb-1::after  { bottom: -6px; }
+
+.l4-vcb-2 {
+  width: 11px; height: 52px;
+  bottom: 28%; right: 24%;
+  border-radius: 5px;
+  transform: rotate(-22deg);
+}
+.l4-vcb-2::before, .l4-vcb-2::after {
+  content: '';
+  position: absolute;
+  width: 17px; height: 13px;
+  background: #f0eedd;
+  border-radius: 50%;
+  left: 50%; transform: translateX(-50%);
+}
+.l4-vcb-2::before { top: -5px; }
+.l4-vcb-2::after  { bottom: -5px; }
+
+.l4-vcb-3 {
+  width: 9px; height: 38px;
+  bottom: 46%; left: 54%;
+  border-radius: 4px;
+  transform: rotate(52deg);
+}
+.l4-vcb-3::before, .l4-vcb-3::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 11px;
+  background: #f0eedd;
+  border-radius: 50%;
+  left: 50%; transform: translateX(-50%);
+}
+.l4-vcb-3::before { top: -4px; }
+.l4-vcb-3::after  { bottom: -4px; }
+
+/* ── Speech Bubble ───────────────────────────────────── */
+.l4-speech-bubble {
+  position: absolute;
+  top: 14%;
+  right: 10%;
+  background: #ffffff;
+  border: 4px solid #111111;
+  border-radius: 20px;
+  padding: 16px 26px;
+  z-index: 10;
+  box-shadow: 5px 5px 0 #000000;
+  animation: l4BubblePop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+.l4-sb-text {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 1.8rem;
+  color: #111111;
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: block;
+}
+/* Speech bubble tail pointing down-left */
+.l4-sb-tail {
+  position: absolute;
+  bottom: -26px; left: 28px;
+  width: 0; height: 0;
+  border-left: 14px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 26px solid #111111;
+}
+.l4-sb-tail::after {
+  content: '';
+  position: absolute;
+  top: -27px; left: -11px;
+  width: 0; height: 0;
+  border-left: 11px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 21px solid #ffffff;
+}
+@keyframes l4BubblePop {
+  from { transform: scale(0) rotate(-10deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);  opacity: 1; }
+}
+
+/* Done button */
+.l4-vc-done {
+  position: absolute;
+  bottom: 8%;
+  z-index: 10;
+  animation: l4FadeUp 0.5s ease-out forwards;
+}
+@keyframes l4FadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

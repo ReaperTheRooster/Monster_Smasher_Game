@@ -31,7 +31,7 @@ function makeBoss() {
   };
 }
 
-export default function Level3Screen({ onBack }) {
+export default function Level3Screen({ onBack, onLevelComplete }) {
   const [score,       setScore]       = useState(0);
   const [killCount,   setKillCount]   = useState(0);
   const [lives,       setLives]       = useState(3);
@@ -599,6 +599,11 @@ export default function Level3Screen({ onBack }) {
             <p className="ov-eyebrow">BAR CLEARED!</p>
             <h2 className="ov-title clear-score">{String(score).padStart(6,'0')}</h2>
             <h3 className="ov-sub">The fat bastard is in two pieces 🩸</h3>
+            {onLevelComplete && (
+              <button className="ov-btn" style={{ marginBottom: 8 }} onClick={() => { stopMusic(); onLevelComplete(); }}>
+                NEXT LEVEL →
+              </button>
+            )}
             <button className="ov-btn" onClick={handleBack}>Back to Menu</button>
           </div>
         </div>

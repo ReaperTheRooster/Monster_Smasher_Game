@@ -3,6 +3,7 @@ import IntroScreen from './components/IntroScreen';
 import GameScreen from './components/GameScreen';
 import Level2Screen from './components/Level2Screen';
 import Level3Screen from './components/Level3Screen';
+import Level4Screen from './components/Level4Screen';
 import './App.css';
 
 function App() {
@@ -24,7 +25,13 @@ function App() {
         />
       )}
       {screen === 'level3' && (
-        <Level3Screen onBack={() => setScreen('intro')} />
+        <Level3Screen
+          onBack={() => setScreen('intro')}
+          onLevelComplete={() => setScreen('level4')}
+        />
+      )}
+      {screen === 'level4' && (
+        <Level4Screen onBack={() => setScreen('intro')} />
       )}
     </div>
   );
