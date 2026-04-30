@@ -1,0 +1,441 @@
+/* ═══════════════════════════════════════════════════════
+   LEVEL 4 INTRO — The Rusty Nail
+═══════════════════════════════════════════════════════ */
+
+.l4i-scene {
+  position: fixed;
+  inset: 0;
+  background: #080412;
+  overflow: hidden;
+  transition: opacity 0.7s ease-out;
+}
+.l4i-scene.l4i-fade { opacity: 0; }
+
+/* ── Night sky ── */
+.l4i-sky {
+  position: absolute;
+  inset: 0 0 20% 0;
+  background:
+    radial-gradient(ellipse at 75% -5%, #3a0850 0%, #18022e 35%, transparent 65%),
+    radial-gradient(ellipse at 20% 25%, rgba(100,0,160,0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+.l4i-sky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 1px at 8%  12%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(circle 1px at 22%  7%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(circle 2px at 35% 18%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(circle 1px at 52%  5%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(circle 1px at 64% 22%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(circle 1px at 78% 10%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(circle 1px at 90% 30%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(circle 1px at 14% 38%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(circle 1px at 44% 34%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(circle 2px at 60% 15%, rgba(255,255,255,0.7) 0%, transparent 100%);
+  background-repeat: no-repeat;
+}
+
+/* ── Street lamp ── */
+.l4i-lamp {
+  position: absolute;
+  left: 10%;
+  bottom: 20%;
+}
+.l4i-lamp-post {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 8px; height: 150px;
+  background: linear-gradient(180deg, #999 0%, #555 100%);
+  border-radius: 4px 4px 2px 2px;
+}
+.l4i-lamp-arm {
+  position: absolute;
+  bottom: 140px; left: 4px;
+  width: 55px; height: 6px;
+  background: linear-gradient(90deg, #777 0%, #999 100%);
+  border-radius: 3px;
+  transform: rotate(-10deg);
+  transform-origin: left center;
+}
+.l4i-lamp-head {
+  position: absolute;
+  bottom: 148px; left: 48px;
+  width: 24px; height: 14px;
+  background: linear-gradient(180deg, #bbb 0%, #888 100%);
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: 0 0 24px rgba(255,220,100,0.9);
+}
+.l4i-lamp-cone {
+  position: absolute;
+  bottom: 134px; left: 44px;
+  width: 0; height: 0;
+  border-left: 34px solid transparent;
+  border-right: 34px solid transparent;
+  border-top: 90px solid rgba(255,220,100,0.1);
+  filter: blur(6px);
+}
+
+/* ── Bar building ── */
+.l4i-bar {
+  position: absolute;
+  right: 0;
+  bottom: 20%;
+  width: 54%;
+  height: 48%;
+  background:
+    repeating-linear-gradient(0deg,   transparent 0px, transparent 18px, rgba(0,0,0,0.18) 18px, rgba(0,0,0,0.18) 20px),
+    repeating-linear-gradient(90deg,  transparent 0px, transparent 36px, rgba(0,0,0,0.12) 36px, rgba(0,0,0,0.12) 38px),
+    linear-gradient(180deg, #261a0e 0%, #1a1008 100%);
+  border-left: 4px solid #3a2818;
+  border-top: 4px solid #3a2818;
+}
+
+/* ── Neon sign ── */
+.l4i-sign {
+  position: absolute;
+  top: -50px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: #060408;
+  border: 2px solid #cc0088;
+  border-radius: 6px;
+  padding: 8px 18px 6px;
+  box-shadow: 0 0 22px #cc0088, 0 0 55px rgba(200,0,120,0.45);
+  white-space: nowrap;
+  animation: l4iSignFlicker 4s ease-in-out infinite;
+}
+.l4i-sign-text {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(0.85rem, 2.2vw, 1.6rem);
+  color: #ff44cc;
+  text-shadow: 0 0 10px #ff44cc, 0 0 26px #cc0088;
+  letter-spacing: 3px;
+}
+.l4i-sign-sub {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(0.45rem, 1.1vw, 0.8rem);
+  color: #ff88dd;
+  letter-spacing: 6px;
+  opacity: 0.85;
+}
+@keyframes l4iSignFlicker {
+  0%, 82%, 100% { opacity: 1; }
+  86%  { opacity: 0.4; }
+  90%  { opacity: 0.95; }
+  94%  { opacity: 0.3; }
+  97%  { opacity: 1; }
+}
+
+/* ── Windows ── */
+.l4i-window {
+  position: absolute;
+  top: 18%;
+  width: 17%; height: 32%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,160,40,0.85) 0%, rgba(180,80,10,0.55) 60%, rgba(60,20,0,0.2) 100%);
+  border: 3px solid #4a3020;
+  border-radius: 2px;
+  box-shadow: 0 0 24px rgba(255,130,20,0.55);
+  overflow: hidden;
+}
+.l4i-win-l { left: 6%; }
+.l4i-win-r { right: 6%; }
+/* Silhouette dancing inside */
+.l4i-window::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 38%; height: 78%;
+  background: rgba(0,0,0,0.65);
+  border-radius: 50% 50% 0 0;
+  animation: l4iSilDance 1.0s ease-in-out infinite alternate;
+}
+@keyframes l4iSilDance {
+  from { transform: translateX(-50%) rotate(-12deg) scaleX(0.9); }
+  to   { transform: translateX(-50%) rotate(12deg)  scaleX(1.1); }
+}
+
+/* ── Door ── */
+.l4i-door {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 18%; height: 62%;
+  background: #0c0604;
+  border: 3px solid #4a3020;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden;
+  perspective: 500px;
+}
+.l4i-door-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255,180,60,0.75) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease 0.25s;
+  pointer-events: none;
+  z-index: 0;
+}
+.l4i-door.open .l4i-door-glow { opacity: 1; }
+/* Door panels */
+.l4i-dp {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  background: linear-gradient(180deg, #3a2010 0%, #281408 60%, #1e1006 100%);
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+.l4i-dp-l { left: 0;  transform-origin: left center; }
+.l4i-dp-r { right: 0; transform-origin: right center; }
+/* Panel window insets */
+.l4i-dp-l::before, .l4i-dp-r::before {
+  content: '';
+  position: absolute;
+  top: 15%; left: 50%;
+  transform: translateX(-50%);
+  width: 42%; height: 32%;
+  border: 2px solid rgba(255,160,60,0.25);
+  border-radius: 2px;
+}
+.l4i-door.open .l4i-dp-l { transform: rotateY(-80deg); }
+.l4i-door.open .l4i-dp-r { transform: rotateY(80deg); }
+
+/* ── Street ── */
+.l4i-street {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 20%;
+  background: linear-gradient(180deg, #181210 0%, #100c08 100%);
+  border-top: 3px solid #2a2018;
+}
+.l4i-street::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(100deg, transparent 22%, rgba(255,255,255,0.02) 22%, rgba(255,255,255,0.02) 23%, transparent 23%),
+    linear-gradient(75deg,  transparent 58%, rgba(255,255,255,0.015) 58%, rgba(255,255,255,0.015) 59%, transparent 59%);
+}
+
+/* ════════════════════════════════════════════════════════
+   POLE DANCER CHARACTER
+════════════════════════════════════════════════════════ */
+.l4i-dancer {
+  position: absolute;
+  bottom: 20%;      /* feet at street level */
+  right: 22%;
+  width: 28px;
+  height: 120px;
+  overflow: visible;
+  opacity: 0;
+}
+.l4i-dancer.walk-out {
+  opacity: 1;
+  animation: l4iWalkOut 2.8s cubic-bezier(0.2, 0, 0.45, 1) forwards;
+}
+@keyframes l4iWalkOut {
+  from { transform: translateX(0);      opacity: 0; }
+  6%   {                                opacity: 1; }
+  to   { transform: translateX(-34vw);  opacity: 1; }
+}
+
+/* Hair — big curly blonde */
+.l4i-dh-hair {
+  position: absolute;
+  top: -8px; left: 50%;
+  transform: translateX(-50%);
+  width: 30px; height: 22px;
+  background: radial-gradient(ellipse at 50% 65%, #ffcc44 0%, #cc8800 55%, #a06600 100%);
+  border-radius: 50% 50% 28% 28%;
+  box-shadow: -7px 2px 0 3px #cc8800, 7px 2px 0 3px #cc8800, 0 -6px 0 3px #ddaa22;
+}
+
+/* Head — skin tone */
+.l4i-dh-head {
+  position: absolute;
+  top: 10px; left: 50%;
+  transform: translateX(-50%);
+  width: 20px; height: 22px;
+  background: radial-gradient(ellipse at 42% 30%, #f8c8a0 0%, #e8a870 65%, #d09050 100%);
+  border-radius: 45% 45% 40% 40%;
+  border: 1px solid #c07840;
+  z-index: 2;
+}
+/* Eyes with lashes */
+.l4i-dh-eye {
+  position: absolute;
+  top: 7px;
+  width: 5px; height: 5px;
+  background: #220011;
+  border-radius: 50%;
+}
+.l4i-dh-el { left: 2px; }
+.l4i-dh-er { right: 2px; }
+.l4i-dh-el::before, .l4i-dh-er::before {
+  content: '';
+  position: absolute;
+  top: -3px; left: 50%;
+  transform: translateX(-50%);
+  width: 7px; height: 3px;
+  background: #110008;
+  border-radius: 50% 50% 0 0;
+}
+/* Lips */
+.l4i-dh-mouth {
+  position: absolute;
+  bottom: 3px; left: 50%;
+  transform: translateX(-50%);
+  width: 8px; height: 4px;
+  background: #cc2244;
+  border-radius: 0 0 5px 5px;
+}
+
+/* Body — pink sparkly leotard */
+.l4i-dh-body {
+  position: absolute;
+  top: 30px; left: 50%;
+  transform: translateX(-50%);
+  width: 16px; height: 38px;
+  background: linear-gradient(180deg, #ff44aa 0%, #cc1188 55%, #aa0066 100%);
+  border-radius: 20% 20% 30% 30%;
+  border: 1px solid #880044;
+  box-shadow: 0 0 10px rgba(255,80,170,0.45);
+  z-index: 1;
+}
+/* Sparkles */
+.l4i-dh-body::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background-image:
+    radial-gradient(circle 2px at 22% 18%, rgba(255,255,200,0.9) 0%, transparent 100%),
+    radial-gradient(circle 2px at 70% 12%, rgba(255,255,200,0.8) 0%, transparent 100%),
+    radial-gradient(circle 2px at 45% 52%, rgba(255,255,200,0.7) 0%, transparent 100%),
+    radial-gradient(circle 2px at 80% 68%, rgba(255,255,200,0.9) 0%, transparent 100%),
+    radial-gradient(circle 2px at 18% 78%, rgba(255,255,200,0.6) 0%, transparent 100%);
+  background-repeat: no-repeat;
+  animation: l4iSparkle 1.4s ease-in-out infinite alternate;
+}
+@keyframes l4iSparkle {
+  from { opacity: 0.7; }
+  to   { opacity: 1; }
+}
+
+/* Arms — skin tone */
+.l4i-dh-arm {
+  position: absolute;
+  top: 32px;
+  width: 8px; height: 26px;
+  background: linear-gradient(180deg, #f0b880 0%, #d89060 100%);
+  border-radius: 4px;
+  border: 1px solid #c07840;
+  transform-origin: top center;
+  z-index: 0;
+}
+.l4i-dh-al { left: 2px; }
+.l4i-dh-ar { right: 2px; }
+.l4i-dancer.walk-out .l4i-dh-al { animation: l4iArmL 0.48s ease-in-out infinite alternate; }
+.l4i-dancer.walk-out .l4i-dh-ar { animation: l4iArmR 0.48s ease-in-out infinite alternate; }
+@keyframes l4iArmL {
+  from { transform: rotate(-22deg); }
+  to   { transform: rotate(18deg); }
+}
+@keyframes l4iArmR {
+  from { transform: rotate(18deg); }
+  to   { transform: rotate(-22deg); }
+}
+
+/* Legs — long skin tone */
+.l4i-dh-leg {
+  position: absolute;
+  top: 64px;
+  width: 9px; height: 48px;
+  background: linear-gradient(180deg, #f0b880 0%, #d89060 100%);
+  border-radius: 3px 3px 0 0;
+  border: 1px solid #c07840;
+  transform-origin: top center;
+}
+.l4i-dh-ll { left: 4px; }
+.l4i-dh-lr { right: 4px; }
+.l4i-dancer.walk-out .l4i-dh-ll { animation: l4iLegL 0.48s ease-in-out infinite alternate; }
+.l4i-dancer.walk-out .l4i-dh-lr { animation: l4iLegR 0.48s ease-in-out infinite alternate; }
+@keyframes l4iLegL {
+  from { transform: rotate(-24deg); }
+  to   { transform: rotate(20deg); }
+}
+@keyframes l4iLegR {
+  from { transform: rotate(20deg); }
+  to   { transform: rotate(-24deg); }
+}
+
+/* High heels — hot pink stilettos */
+.l4i-dh-shoe {
+  position: absolute;
+  top: 112px;
+  width: 14px; height: 8px;
+  background: linear-gradient(180deg, #ff44aa 0%, #aa0066 100%);
+  border-radius: 2px 6px 3px 2px;
+  border: 1px solid #880044;
+}
+.l4i-dh-sl { left: 2px; }
+.l4i-dh-sr { right: 2px; }
+/* Stiletto spike */
+.l4i-dh-sl::after, .l4i-dh-sr::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 2px;
+  width: 3px; height: 11px;
+  background: #cc1188;
+  border-radius: 0 0 2px 2px;
+}
+
+/* ════════════════════════════════════════════════════════
+   LEVEL TITLE CARD
+════════════════════════════════════════════════════════ */
+.l4i-title-card {
+  position: absolute;
+  bottom: 28%;
+  left: 6%;
+  opacity: 0;
+  transition: opacity 0.55s ease 0.3s;
+}
+.l4i-title-card.visible { opacity: 1; }
+
+.l4i-tc-eyebrow {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(0.65rem, 1.4vw, 1rem);
+  color: #44ff44;
+  text-shadow: 0 0 10px #00cc00;
+  letter-spacing: 7px;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+}
+.l4i-tc-title {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  color: #44ff44;
+  text-shadow: 0 0 22px #00cc00, 0 0 55px #006600;
+  letter-spacing: 3px;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  animation: l4iTitleSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.l4i-tc-hint {
+  font-family: 'Arial', sans-serif;
+  font-size: clamp(0.55rem, 1.1vw, 0.82rem);
+  color: rgba(100, 255, 100, 0.65);
+  margin: 0;
+}
+@keyframes l4iTitleSlide {
+  from { transform: translateX(-24px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}

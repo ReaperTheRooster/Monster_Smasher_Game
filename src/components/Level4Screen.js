@@ -27,8 +27,6 @@ export default function Level4Screen({ onBack }) {
   const [bullets,      setBullets]      = useState([]);
   const [greenBloods,  setGreenBloods]  = useState([]);
   const [splashes,     setSplashes]     = useState([]);
-  const [showIntro,    setShowIntro]    = useState(true);
-  const [introPhase,   setIntroPhase]   = useState(0);
   const [playerPos,    setPlayerPos]    = useState({ x: 22, y: 60 });
   const [playerDir,    setPlayerDir]    = useState(1);
   const [isShooting,   setIsShooting]   = useState(false);
@@ -49,17 +47,8 @@ export default function Level4Screen({ onBack }) {
 
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
 
-  // Intro phases: doors closed → doors open → dancer walks in → game starts
-  useEffect(() => {
-    const t1 = setTimeout(() => setIntroPhase(1), 1200);
-    const t2 = setTimeout(() => setIntroPhase(2), 2200);
-    const t3 = setTimeout(() => { setShowIntro(false); }, 3600);
-    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
-  }, []);
-
   // Spawn up to 7 monsters at a time
   useEffect(() => {
-    if (showIntro) return;
     const t = setInterval(() => {
       if (clearRef.current) return;
       setEnemies(prev => {
@@ -68,11 +57,10 @@ export default function Level4Screen({ onBack }) {
       });
     }, 1800);
     return () => clearInterval(t);
-  }, [showIntro]);
+  }, []);
 
   // Enemy proximity damage
   useEffect(() => {
-    if (showIntro) return;
     let atRef = null;
     const schedule = () => {
       atRef = setTimeout(() => {
@@ -95,11 +83,10 @@ export default function Level4Screen({ onBack }) {
     };
     schedule();
     return () => clearTimeout(atRef);
-  }, [showIntro]);
+  }, []);
 
   // Main game loop — player movement + enemy chase + bullet movement
   useEffect(() => {
-    if (showIntro) return;
     const tick = () => {
       const k = keysRef.current;
       let { x, y } = playerRef.current;
@@ -181,33 +168,16 @@ export default function Level4Screen({ onBack }) {
     };
     rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [showIntro]);
+  }, []);
 
   // Keyboard input + rapid fire
   useEffect(() => {
-    if (showIntro) return;
 
     const fireBullet = () => {
       if (!spaceHeldRef.current || clearRef.current) return;
       const { x: px, y: py } = playerRef.current;
-      const cur = enemiesRef.current;
-      let vx, vy;
-      if (cur.length > 0) {
-        let nearest = cur[0], minD = Infinity;
-        for (const e of cur) {
-          const dx = e.x - px, dy = e.y - py;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < minD) { minD = d; nearest = e; }
-        }
-        const dx = nearest.x - px, dy = nearest.y - py;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        vx = (dx / d) * 1.4;
-        vy = (dy / d) * 1.4;
-      } else {
-        vx = playerDirRef.current * 1.4;
-        vy = 0;
-      }
-      const nb = { id: Date.now() + Math.random() * 999, x: px, y: py, vx, vy };
+      const vx = playerDirRef.current * 1.4;
+      const nb = { id: Date.now() + Math.random() * 999, x: px + playerDirRef.current * 5, y: py - 1, vx, vy: 0 };
       bulletsRef.current = [...bulletsRef.current, nb];
       setBullets([...bulletsRef.current]);
     };
@@ -240,7 +210,7 @@ export default function Level4Screen({ onBack }) {
       window.removeEventListener('keyup', up);
       clearInterval(shootIntRef.current);
     };
-  }, [showIntro]);
+  }, []);
 
   return (
     <div className="game-container l4-container">
@@ -271,10 +241,24 @@ export default function Level4Screen({ onBack }) {
         {/* Sky */}
         <div className="l4-sky" />
 
+        {/* Mountains */}
+        <div className="l4-mountain l4-mtn-1" />
+        <div className="l4-mountain l4-mtn-2" />
+        <div className="l4-mountain l4-mtn-3" />
+        <div className="l4-mountain l4-mtn-4" />
+        <div className="l4-mountain l4-mtn-5" />
+
+        {/* Blood waterfall */}
+        <div className="l4-blood-waterfall" />
+
         {/* Buildings */}
         <div className="l4-building l4-bld-1" />
         <div className="l4-building l4-bld-2" />
         <div className="l4-building l4-bld-3" />
+        <div className="l4-building l4-bld-4" />
+        <div className="l4-building l4-bld-5" />
+        <div className="l4-building l4-bld-6" />
+        <div className="l4-building l4-bld-7" />
 
         {/* Demon door remnants */}
         <div className="l4-demon-door l4-dd-l">
@@ -361,7 +345,7 @@ export default function Level4Screen({ onBack }) {
           </div>
         ))}
 
-        {/* ── Player — Dancer in Army Colors ── */}
+        {/* ── Player — Blue Monster with Gun ── */}
         <div
           className={`l4-player-wrap${isShooting ? ' shooting' : ''}`}
           style={{
@@ -379,12 +363,17 @@ export default function Level4Screen({ onBack }) {
             <div className="l4-gun-barrel" />
             {isShooting && <div className="l4-muzzle-flash" />}
           </div>
-          {/* Dancer */}
+          {/* Monster */}
           <div className="l4-p-hair" />
           <div className="l4-p-head">
-            <div className="l4-p-eye l4-p-eye-l" />
-            <div className="l4-p-eye l4-p-eye-r" />
-            <div className="l4-p-mouth" />
+            <div className="l4-p-brow l4-p-brow-l" />
+            <div className="l4-p-brow l4-p-brow-r" />
+            <div className="l4-p-eye l4-p-eye-l"><div className="l4-p-pupil" /></div>
+            <div className="l4-p-eye l4-p-eye-r"><div className="l4-p-pupil" /></div>
+            <div className="l4-p-mouth">
+              <div className="l4-p-tusk l4-p-tusk-l" />
+              <div className="l4-p-tusk l4-p-tusk-r" />
+            </div>
           </div>
           <div className="l4-p-body" />
           <div className="l4-p-arm l4-p-arm-l" />
@@ -397,44 +386,8 @@ export default function Level4Screen({ onBack }) {
 
       </div>{/* end game-world */}
 
-      {/* ── Intro overlay ── */}
-      {showIntro && (
-        <div className="overlay-panel l4-intro-panel">
-          {/* Demon doors */}
-          <div className="l4-intro-doors">
-            <div className={`l4-intro-door l4-idoor-l${introPhase >= 1 ? ' open' : ''}`}>
-              <div className="l4-door-eye" />
-              <div className="l4-door-rune" /><div className="l4-door-rune" /><div className="l4-door-rune" />
-            </div>
-            <div className={`l4-intro-door l4-idoor-r${introPhase >= 1 ? ' open' : ''}`}>
-              <div className="l4-door-eye" />
-              <div className="l4-door-rune" /><div className="l4-door-rune" /><div className="l4-door-rune" />
-            </div>
-          </div>
-          {/* Dancer walks out */}
-          {introPhase >= 2 && (
-            <div className="l4-intro-dancer">
-              <div className="l4-id-gun" />
-              <div className="l4-id-hair" />
-              <div className="l4-id-head" />
-              <div className="l4-id-body" />
-              <div className="l4-id-arm-l" />
-              <div className="l4-id-arm-r" />
-              <div className="l4-id-leg-l" />
-              <div className="l4-id-leg-r" />
-            </div>
-          )}
-          <div className="overlay-box" style={{ zIndex: 2, position: 'relative' }}>
-            <p className="ov-eyebrow">GET READY</p>
-            <h2 className="ov-title" style={{ color: '#44ff44', textShadow: '0 0 20px #00cc00, 0 0 50px #004400' }}>LEVEL 4</h2>
-            <h3 className="ov-sub">Lock &amp; Load</h3>
-            <p className="ov-tip">↑ ↓ ← → to MOVE &nbsp;·&nbsp; Hold SPACE to RAPID FIRE!</p>
-          </div>
-        </div>
-      )}
-
       {/* ── Game over ── */}
-      {lives <= 0 && !levelClear && !showIntro && (
+      {lives <= 0 && !levelClear && (
         <div className="overlay-panel overlay-gameover">
           <div className="overlay-box">
             <p className="ov-eyebrow">YOU GOT SMASHED</p>
