@@ -1077,3 +1077,172 @@
     radial-gradient(circle 8px at 40% 28%, rgba(0,0,0,0.6) 0%, transparent 100%),
     radial-gradient(circle 6px at 60% 62%, rgba(0,80,20,0.45) 0%, transparent 100%);
 }
+
+/* ─── BOSS BLOODY COWBOY HAT ──────────────────────────────────── */
+.l3-boss-hat {
+  position: absolute;
+  top: -56%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 162%;
+  height: 58%;
+  pointer-events: none;
+  z-index: 14;
+}
+.l3-boss-hat-crown {
+  position: absolute;
+  bottom: 26%;
+  left: 22%;
+  width: 56%;
+  height: 76%;
+  background: linear-gradient(160deg, #2e1c0a 0%, #1c0f05 55%, #130b04 100%);
+  border-radius: 8px 8px 2px 2px;
+  border: 2.5px solid #0e0702;
+  box-shadow: inset -4px -8px 14px rgba(0,0,0,0.65), 0 0 6px rgba(0,0,0,0.5);
+}
+/* Bloody hat band */
+.l3-boss-hat-crown::before {
+  content: '';
+  position: absolute;
+  bottom: 16%;
+  left: -2px; right: -2px;
+  height: 15%;
+  background: linear-gradient(180deg, #aa1111 0%, #770808 100%);
+  border-radius: 1px;
+  box-shadow: 0 0 5px rgba(200,0,0,0.5);
+}
+/* Crown dent */
+.l3-boss-hat-crown::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 28%; right: 28%;
+  height: 18%;
+  border-top: 4px solid rgba(0,0,0,0.35);
+  border-radius: 50%;
+}
+.l3-boss-hat-brim {
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  height: 28%;
+  background: linear-gradient(160deg, #2e1c0a 0%, #1c0f05 60%, #110b04 100%);
+  border-radius: 50% 50% 35% 35% / 65% 65% 30% 30%;
+  border: 2px solid #0e0702;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.65), inset 0 3px 0 rgba(80,40,10,0.3);
+}
+/* Blood stain blobs on brim */
+.l3-boss-hat-brim::before {
+  content: '';
+  position: absolute;
+  top: 10%; left: 8%;
+  width: 28%; height: 70%;
+  background: radial-gradient(ellipse at 40% 40%, rgba(180,0,0,0.7) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.l3-boss-hat-brim::after {
+  content: '';
+  position: absolute;
+  top: 15%; right: 12%;
+  width: 22%; height: 60%;
+  background: radial-gradient(ellipse at 60% 40%, rgba(150,0,0,0.55) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.l3-boss-hat-blood {
+  position: absolute;
+  background: linear-gradient(180deg, #cc0000 0%, #880000 65%, transparent 100%);
+  border-radius: 0 0 50% 50%;
+  bottom: -9px;
+}
+.l3-hb-1 { left: 10%;  width: 9px;  height: 20px; animation: hatBloodDrip 2.1s ease-in-out infinite; }
+.l3-hb-2 { left: 43%;  width: 7px;  height: 15px; animation: hatBloodDrip 1.7s ease-in-out infinite; animation-delay: 0.6s; }
+.l3-hb-3 { right: 14%; width: 8px;  height: 18px; animation: hatBloodDrip 2.4s ease-in-out infinite; animation-delay: 1.2s; }
+@keyframes hatBloodDrip {
+  0%,50% { transform: scaleY(1); }
+  75%    { transform: scaleY(1.4); }
+  100%   { transform: scaleY(1); }
+}
+
+/* ─── BOSS BIG SWINGING ARMS ──────────────────────────────────── */
+.l3-boss-arm {
+  position: absolute;
+  top: 28%;
+  width: 52px; height: 116px;
+  background: linear-gradient(180deg, #2a8844 0%, #1a6633 55%, #0e4020 100%);
+  border-radius: 20px 20px 26px 26px;
+  border: 2.5px solid #082e14;
+  box-shadow: inset -5px -10px 20px rgba(0,0,0,0.5);
+  z-index: 0;
+  overflow: visible;
+}
+/* Vein / muscle line */
+.l3-boss-arm::before {
+  content: '';
+  position: absolute;
+  top: 14%; left: 18%; right: 18%;
+  height: 52%;
+  border-left: 3px solid rgba(0,180,60,0.32);
+  border-radius: 50%;
+}
+.l3-boss-arm-l {
+  right: 100%;
+  transform-origin: top right;
+  animation: bossArmSwingL 1.1s ease-in-out infinite;
+}
+.l3-boss-arm-r {
+  left: 100%;
+  transform-origin: top left;
+  animation: bossArmSwingR 1.1s ease-in-out infinite;
+  animation-delay: 0.55s;
+}
+@keyframes bossArmSwingL {
+  0%,100% { transform: rotate(24deg);  }
+  50%      { transform: rotate(-30deg); }
+}
+@keyframes bossArmSwingR {
+  0%,100% { transform: rotate(-24deg); }
+  50%      { transform: rotate(30deg);  }
+}
+
+/* ─── BOSS BASEBALL BAT ───────────────────────────────────────── */
+.l3-boss-bat {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%) rotate(22deg);
+  transform-origin: top center;
+  width: 22px; height: 92px;
+  background: linear-gradient(180deg,
+    #c87530 0%, #c87530 28%,
+    #a85520 44%, #904810 58%,
+    #7a3808 74%, #5c2a06 100%
+  );
+  border-radius: 11px 11px 4px 4px;
+  border: 1.5px solid #3a1804;
+  clip-path: polygon(17% 0%, 83% 0%, 92% 10%, 86% 30%, 76% 52%, 68% 100%, 32% 100%, 24% 52%, 14% 30%, 8% 10%);
+  box-shadow: 2px 0 6px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+/* Wood grain */
+.l3-boss-bat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    168deg,
+    transparent 0px, transparent 5px,
+    rgba(0,0,0,0.12) 5px, rgba(0,0,0,0.12) 6px
+  );
+}
+/* Blood on the barrel */
+.l3-boss-bat::after {
+  content: '';
+  position: absolute;
+  top: 4%;
+  left: 8%; right: 8%;
+  height: 42%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(200,0,0,0.9) 0%, transparent 48%),
+    radial-gradient(circle at 72% 52%, rgba(170,0,0,0.75) 0%, transparent 40%),
+    radial-gradient(circle at 22% 65%, rgba(185,0,0,0.7) 0%, transparent 35%);
+}

@@ -1,0 +1,174 @@
+/* ─── Level 5 ─────────────────────────────────────────────────── */
+/* TODO: set container and world background colors for Level 5     */
+
+.l5-container { background: #000; }   /* TODO */
+
+.l5-world {
+  background: #080808;                 /* TODO */
+}
+
+/* ─── TODO: ENVIRONMENT ───────────────────────────────────────── */
+/* Add ceiling, walls, floor, props, lighting, etc. */
+
+/* ─── MINION ENEMY ────────────────────────────────────────────── */
+.l5-enemy-minion {
+  position: absolute;
+  z-index: 22;
+  /* TODO: color, shape, glow, animation */
+  background: #333;
+  border-radius: 42% 42% 36% 36%;
+  border: 2.5px solid #111;
+  animation: l5MinionRun 0.24s ease-in-out infinite alternate;
+  overflow: visible;
+}
+@keyframes l5MinionRun {
+  from { transform: translateY(0)    skewX(6deg)  scaleY(1); }
+  to   { transform: translateY(-6px) skewX(-6deg) scaleY(1.05); }
+}
+
+/* ─── BOSS ENEMY ──────────────────────────────────────────────── */
+.l5-enemy-boss {
+  position: absolute;
+  z-index: 22;
+  /* TODO: color, shape, glow, animation */
+  background: #444;
+  border-radius: 46% 46% 40% 40% / 44% 44% 44% 44%;
+  border: 3px solid #222;
+  animation: l5BossWaddle 0.75s ease-in-out infinite;
+  overflow: visible;
+}
+@keyframes l5BossWaddle {
+  0%,100% { transform: translateY(0)    rotate(-1deg) scaleX(1);    }
+  25%      { transform: translateY(-4px) rotate(2deg)  scaleX(1.03); }
+  75%      { transform: translateY(2px)  rotate(-2deg) scaleX(0.97); }
+}
+
+/* ─── ENEMY EYES & MOUTH ──────────────────────────────────────── */
+.l5-e-eye {
+  position: absolute;
+  background: #ffee00;           /* TODO: pick eye color */
+  border-radius: 50%;
+  border: 2px solid #220000;
+  box-shadow: 0 0 6px #ffcc00;
+}
+.l5-enemy-minion .l5-e-eye { width: 26%; height: 23%; top: 22%; }
+.l5-enemy-boss   .l5-e-eye { width: 20%; height: 18%; top: 22%; }
+.l5-e-eye-l { left: 12%; }
+.l5-e-eye-r { right: 12%; }
+.l5-e-pupil {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46%; height: 46%;
+  background: #000;
+  border-radius: 50%;
+}
+.l5-e-mouth {
+  position: absolute;
+  bottom: 7%; left: 10%; right: 10%;
+  height: 18%;
+  background: #1a0000;
+  clip-path: polygon(
+    0% 0%, 8% 100%, 17% 0%, 25% 100%,
+    33% 0%, 42% 100%, 50% 0%, 58% 100%,
+    67% 0%, 75% 100%, 83% 0%, 91% 100%, 100% 0%
+  );
+}
+
+/* ─── BOSS HP (floating) ──────────────────────────────────────── */
+.l5-boss-floating-hp {
+  position: absolute;
+  top: -22px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 5px;
+}
+.l5-boss-pip-sm {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 2px solid #ff4400;
+}
+.l5-boss-pip-sm.pip-full  { background: #ff2200; box-shadow: 0 0 6px #ff2200; }
+.l5-boss-pip-sm.pip-empty { background: #330000; }
+
+/* Boss HP in HUD */
+.l5-boss-hpbar { display: flex; flex-direction: column; align-items: flex-end; margin-bottom: 6px; }
+.l5-boss-pips  { display: flex; gap: 5px; margin-top: 2px; flex-wrap: wrap; max-width: 120px; justify-content: flex-end; }
+.l5-boss-pip {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ff4400;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.l5-boss-pip.pip-full  { background: #ff2200; box-shadow: 0 0 8px #ff2200; }
+.l5-boss-pip.pip-empty { background: #220000; }
+
+/* ─── BOSS ENTRANCE CINEMATIC ─────────────────────────────────── */
+.l5-boss-entry-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  overflow: hidden;
+}
+.l5-entry-flash {
+  position: absolute;
+  inset: 0;
+  /* TODO: pick flash color */
+  background: radial-gradient(ellipse at 50% 35%, rgba(255,50,50,0.85) 0%, rgba(200,0,0,0.5) 30%, transparent 70%);
+  animation: l5EntryFlash 2.4s ease-out forwards;
+}
+@keyframes l5EntryFlash {
+  0%   { opacity: 0; }
+  8%   { opacity: 1; }
+  30%  { opacity: 0.7; }
+  60%  { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+.l5-entry-quote {
+  position: absolute;
+  top: 28%; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: #ff2200;
+  text-shadow: 0 0 20px #ff0000, 0 0 50px #cc0000, 4px 4px 0 #440000;
+  letter-spacing: 4px;
+  white-space: nowrap;
+  animation: l5QuoteSlam 2.4s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+  text-align: center;
+}
+@keyframes l5QuoteSlam {
+  0%   { transform: translateX(-50%) scale(0.1) rotate(-10deg); opacity: 0; }
+  15%  { transform: translateX(-50%) scale(1.3) rotate(3deg);   opacity: 1; }
+  30%  { transform: translateX(-50%) scale(1.05) rotate(-1deg); opacity: 1; }
+  75%  { transform: translateX(-50%) scale(1)    rotate(0deg);  opacity: 1; }
+  100% { transform: translateX(-50%) scale(0.9)  rotate(0deg);  opacity: 0; }
+}
+
+/* ─── FLOOR BLOOD STAINS ──────────────────────────────────────── */
+.l5-floor-blood {
+  position: absolute;
+  z-index: 5;
+  background: radial-gradient(ellipse at 44% 40%, #330000 0%, #1a0000 45%, #0a0000 80%, transparent 100%);
+  border-radius: 58% 42% 65% 35% / 38% 62% 38% 62%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+  animation: l5FloorBloodAppear 0.5s ease-out both;
+}
+@keyframes l5FloorBloodAppear {
+  from { transform: translate(-50%,-50%) scale(0); opacity: 0; }
+  to   { transform: translate(-50%,-50%) scale(1); opacity: 0.85; }
+}
+
+/* ─── TODO: PLAYER WEAPON ─────────────────────────────────────── */
+/* Add Level 5 weapon styles here (replaces chainsaw / gun)        */
+
+/* ─── TODO: MINION TRAITS ─────────────────────────────────────── */
+/* tail, mohawk, big arms, etc. — copy from Level3Screen.css       */
+
+/* ─── TODO: BOSS FEATURES ─────────────────────────────────────── */
+/* hat, arms, weapon, etc.                                         */
+
+/* ─── TODO: BOSS DEATH ANIMATION ─────────────────────────────── */
+/* split / explode / dissolve animation on boss kill               */

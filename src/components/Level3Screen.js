@@ -4,7 +4,7 @@ import { startMusic, stopMusic } from '../music';
 import { sfxSmash, sfxKill, sfxBossHit, sfxBossDie, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 const GOAL_REGULAR = 9;
-const BOSS_HP_MAX  = 3;
+const BOSS_HP_MAX  = 6;
 let eid = 0;
 
 function makeMinion() {
@@ -90,7 +90,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
     const t = setInterval(() => {
       if (bossSpawnedRef.current) return;
       setEnemies(prev => {
-        if (prev.filter(e => !e.isBoss && !e.isNPC).length >= 5) return prev;
+        if (prev.filter(e => !e.isBoss && !e.isNPC).length >= 7) return prev;
         return [...prev, makeMinion()];
       });
     }, 2200);
@@ -113,7 +113,26 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
       const nb = { id: Date.now(), x: thrower.x, y: thrower.y, vx: (dx/dist)*spd, vy: (dy/dist)*spd };
       bottlesRef.current = [...bottlesRef.current, nb];
       setBottles([...bottlesRef.current]);
-    }, 3500);
+    }, 2200);
+    return () => clearInterval(t);
+  }, [showIntro]);
+
+  // Boss bottle throwing — faster, aimed at player
+  useEffect(() => {
+    if (showIntro) return;
+    const t = setInterval(() => {
+      if (livesRef.current <= 0) return;
+      const boss = enemiesRef.current.find(e => e.isBoss);
+      if (!boss) return;
+      const { x: px, y: py } = playerRef.current;
+      const dx = px - boss.x, dy = py - boss.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 2) return;
+      const spd = 0.58;
+      const nb = { id: Date.now() + 7777, x: boss.x, y: boss.y, vx: (dx/dist)*spd, vy: (dy/dist)*spd };
+      bottlesRef.current = [...bottlesRef.current, nb];
+      setBottles([...bottlesRef.current]);
+    }, 1700);
     return () => clearInterval(t);
   }, [showIntro]);
 
@@ -126,7 +145,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         const { x: px, y: py } = playerRef.current;
         for (const e of enemiesRef.current) {
           const dx = e.x - px, dy = e.y - py;
-          if (Math.sqrt(dx * dx + dy * dy) < (e.isBoss ? 14 : 10) && !invulRef.current) {
+          if (Math.sqrt(dx * dx + dy * dy) < (e.isBoss ? 17 : 10) && !invulRef.current) {
             const nl = Math.max(0, livesRef.current - 1);
             livesRef.current = nl;
             setLives(nl);
@@ -140,7 +159,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
           }
         }
         schedule();
-      }, 1600);
+      }, 1000);
     };
     schedule();
     return () => clearTimeout(enemyAttackRef.current);
@@ -170,7 +189,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         const dx = x - e.x, dy = y - e.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 0.5) return e;
-        const spd = e.isBoss ? 0.026 : 0.052;
+        const spd = e.isBoss ? 0.038 : 0.052;
         const nx = Math.max(5, Math.min(92, e.x + (dx / dist) * spd));
         const ny = Math.max(8, Math.min(82, e.y + (dy / dist) * spd));
         return { ...e, x: nx, y: ny };
@@ -499,8 +518,27 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
             {/* Eyes */}
             <div className="l3-e-eye l3-e-eye-l"><div className="l3-e-pupil" /></div>
             <div className="l3-e-eye l3-e-eye-r"><div className="l3-e-pupil" /></div>
+            {/* Boss big swinging arms + bat */}
+            {e.isBoss && (
+              <>
+                <div className="l3-boss-arm l3-boss-arm-l" />
+                <div className="l3-boss-arm l3-boss-arm-r">
+                  <div className="l3-boss-bat" />
+                </div>
+              </>
+            )}
             {/* Horns on boss */}
             {e.isBoss && <><div className="l3-boss-horn l3-bh-l"/><div className="l3-boss-horn l3-bh-r"/></>}
+            {/* Boss bloody cowboy hat */}
+            {e.isBoss && (
+              <div className="l3-boss-hat">
+                <div className="l3-boss-hat-crown" />
+                <div className="l3-boss-hat-brim" />
+                <div className="l3-boss-hat-blood l3-hb-1" />
+                <div className="l3-boss-hat-blood l3-hb-2" />
+                <div className="l3-boss-hat-blood l3-hb-3" />
+              </div>
+            )}
             {/* Teeth */}
             <div className="l3-e-mouth" />
             {/* Boss floating HP */}

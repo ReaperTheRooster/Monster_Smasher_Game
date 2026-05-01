@@ -29,8 +29,8 @@ export default function Level4Intro({ onComplete }) {
       {/* Bar building */}
       <div className="l4i-bar">
         <div className="l4i-sign">
-          <span className="l4i-sign-text">THE RUSTY NAIL</span>
-          <span className="l4i-sign-sub">GIRLS · GIRLS · GIRLS</span>
+          <span className="l4i-sign-text">THE SHITTY TWISTER</span>
+          <span className="l4i-sign-sub">MONSTERS · MONSTERS · MONSTERS</span>
         </div>
         <div className="l4i-window l4i-win-l" />
         <div className="l4i-window l4i-win-r" />
