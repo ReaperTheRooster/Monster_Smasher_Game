@@ -2,16 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import './Level5Screen.css';
 import { startMusic, stopMusic } from '../music';
 import { sfxSmash, sfxKill, sfxPlayerHurt, sfxLevelClear } from '../sfx';
-// TODO: import any additional sfx needed (sfxBossHit, sfxBossDie, etc.)
 
 // ─── Constants ────────────────────────────────────────────────────
-const GOAL_REGULAR = 12;   // TODO: tune kill count before boss spawns
-const BOSS_HP_MAX  = 8;    // TODO: tune boss health
+const GOAL_REGULAR = 20;
+const BOSS_HP_MAX  = 10;
 let eid = 0;
 
 // ─── Enemy factories ──────────────────────────────────────────────
 function makeMinion() {
-  // TODO: tune size, speed, traits, spawn positions
   const side = Math.floor(Math.random() * 4);
   let x, y;
   if (side === 0)      { x = 10 + Math.random() * 80; y = 8; }
@@ -20,21 +18,21 @@ function makeMinion() {
   else                 { x = 8;  y = 15 + Math.random() * 60; }
   return {
     id: ++eid, isBoss: false, isNPC: false,
-    w: 64, h: 78, pts: 150, hp: 1, x, y,
-    hasTail:    Math.random() < 0.35,
-    hasMohawk:  Math.random() < 0.35,
-    hasBigArms: Math.random() < 0.28,
-    // TODO: add any Level 5-specific traits
+    w: 92, h: 110, pts: 200, hp: 1, x, y,
+    hasTail:    Math.random() < 0.45,
+    hasMohawk:  Math.random() < 0.42,
+    hasBigArms: Math.random() < 0.35,
+    isPuking:   false,
+    speedMult:  0.85 + Math.random() * 0.42,
   };
 }
 
 function makeBoss() {
-  // TODO: set boss size, starting position, and any extra properties
   return {
     id: ++eid, isBoss: true,
-    w: 140, h: 165, pts: 1000,
+    w: 344, h: 408, pts: 3500,
     hp: BOSS_HP_MAX, x: 80, y: 45,
-    // TODO: add boss-specific fields (phase, enraged flag, etc.)
+    isPuking: false,
   };
 }
 
@@ -46,7 +44,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
   const [lives,        setLives]        = useState(3);
   const [hitFlash,     setHitFlash]     = useState(false);
   const [isInvul,      setIsInvul]      = useState(false);
-  const [enemies,      setEnemies]      = useState(() => [makeMinion(), makeMinion(), makeMinion()]);
+  const [enemies,      setEnemies]      = useState(() => Array.from({ length: 8 }, makeMinion));
   const [splashes,     setSplashes]     = useState([]);
   const [bloods,       setBloods]       = useState([]);
   const [bloodFlash,   setBloodFlash]   = useState(false);
@@ -58,7 +56,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
   const [playerPos,    setPlayerPos]    = useState({ x: 50, y: 55 });
   const [bossEntering, setBossEntering] = useState(false);
   const [floorBloods,  setFloorBloods]  = useState([]);
-  // TODO: add any Level 5-specific state (projectiles, hazards, etc.)
+  const [vomitBlobs,   setVomitBlobs]   = useState([]);
 
   // ── Refs ─────────────────────────────────────────────────────────
   const playerRef      = useRef({ x: 50, y: 55 });
@@ -73,6 +71,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
   const enemyAttackRef = useRef(null);
   const invulRef       = useRef(false);
   const levelClearRef  = useRef(false);
+  const vomitBlobsRef  = useRef([]);
 
   const handleBack = () => { stopMusic(); onBack(); };
 
@@ -90,11 +89,10 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
     const t = setInterval(() => {
       if (bossSpawnedRef.current) return;
       setEnemies(prev => {
-        if (prev.filter(e => !e.isBoss && !e.isNPC).length >= 6) return prev;
-        // TODO: tune spawn interval and max count below
+        if (prev.filter(e => !e.isBoss && !e.isNPC).length >= 14) return prev;
         return [...prev, makeMinion()];
       });
-    }, 2000);
+    }, 900);
     return () => clearInterval(t);
   }, [showIntro]);
 
@@ -107,7 +105,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
         const { x: px, y: py } = playerRef.current;
         for (const e of enemiesRef.current) {
           const dx = e.x - px, dy = e.y - py;
-          if (Math.sqrt(dx * dx + dy * dy) < (e.isBoss ? 16 : 10) && !invulRef.current) {
+          if (Math.sqrt(dx * dx + dy * dy) < (e.isBoss ? 26 : 10) && !invulRef.current) {
             const nl = Math.max(0, livesRef.current - 1);
             livesRef.current = nl;
             setLives(nl);
@@ -121,11 +119,85 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
           }
         }
         schedule();
-        // TODO: tune attack check interval
-      }, 1000);
+      }, 900);
     };
     schedule();
     return () => clearTimeout(enemyAttackRef.current);
+  }, [showIntro]);
+
+  // ── Vomit spawner — enemies puke toward the player ─────────────────
+  useEffect(() => {
+    if (showIntro) return;
+    const t = setInterval(() => {
+      if (levelClearRef.current) return;
+      const cur = enemiesRef.current;
+      if (!cur.length) return;
+      const { x: px, y: py } = playerRef.current;
+
+      // Each enemy has a 32 % chance to fire each tick
+      const shooters = cur.filter(() => Math.random() < 0.58);
+      if (!shooters.length) return;
+
+      // Flag puking briefly so CSS can animate
+      const shooterIds = new Set(shooters.map(e => e.id));
+      setEnemies(prev => prev.map(e => shooterIds.has(e.id) ? { ...e, isPuking: true } : e));
+      setTimeout(() => setEnemies(prev => prev.map(e => ({ ...e, isPuking: false }))), 750);
+
+      const blobs = shooters.flatMap(e => {
+        const ddx = px - e.x, ddy = py - e.y;
+        const dist = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+        const spd  = e.isBoss ? 3.2 : 1.2 + Math.random() * 0.7;
+        if (e.isBoss) {
+          // Boss fires a furious 5-blob spread
+          return [-22, -11, 0, 11, 22].map(deg => {
+            const rad = Math.atan2(ddy, ddx) + deg * (Math.PI / 180);
+            return { id: ++eid, x: e.x, y: e.y, dx: Math.cos(rad) * spd, dy: Math.sin(rad) * spd, big: true };
+          });
+        }
+        return [{ id: ++eid, x: e.x, y: e.y, dx: (ddx / dist) * spd, dy: (ddy / dist) * spd, big: false }];
+      });
+
+      const updated = [...vomitBlobsRef.current, ...blobs];
+      vomitBlobsRef.current = updated;
+      setVomitBlobs(updated);
+    }, 700);
+    return () => clearInterval(t);
+  }, [showIntro]);
+
+  // ── Vomit movement + player hit detection ─────────────────────────
+  useEffect(() => {
+    if (showIntro) return;
+    const t = setInterval(() => {
+      if (!vomitBlobsRef.current.length) return;
+      const { x: px, y: py } = playerRef.current;
+      let hitPlayer = false;
+      const next = [];
+      for (const b of vomitBlobsRef.current) {
+        const nx = b.x + b.dx, ny = b.y + b.dy;
+        if (nx < 0 || nx > 100 || ny < 2 || ny > 96) continue; // left screen
+        const ddx = nx - px, ddy = ny - py;
+        if (Math.sqrt(ddx * ddx + ddy * ddy) < 5 && !invulRef.current) {
+          hitPlayer = true;
+          continue; // blob consumed on hit
+        }
+        next.push({ ...b, x: nx, y: ny });
+      }
+      vomitBlobsRef.current = next;
+      setVomitBlobs([...next]);
+
+      if (hitPlayer && !invulRef.current) {
+        const nl = Math.max(0, livesRef.current - 1);
+        livesRef.current = nl;
+        setLives(nl);
+        sfxPlayerHurt();
+        invulRef.current = true;
+        setIsInvul(true);
+        setHitFlash(true);
+        setTimeout(() => setHitFlash(false), 380);
+        setTimeout(() => { invulRef.current = false; setIsInvul(false); }, 1200);
+      }
+    }, 50);
+    return () => clearInterval(t);
   }, [showIntro]);
 
   // ── Game loop — player moves, enemies chase ───────────────────────
@@ -134,10 +206,10 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
     const tick = () => {
       const k = keysRef.current;
       let { x, y } = playerRef.current;
-      if (k['ArrowLeft'])  x = Math.max(4,  x - 0.72);
-      if (k['ArrowRight']) x = Math.min(92, x + 0.72);
-      if (k['ArrowUp'])    y = Math.max(8,  y - 0.72);
-      if (k['ArrowDown'])  y = Math.min(82, y + 0.72);
+      if (k['ArrowLeft'])  x = Math.max(4,  x - 0.88);
+      if (k['ArrowRight']) x = Math.min(92, x + 0.88);
+      if (k['ArrowUp'])    y = Math.max(8,  y - 0.88);
+      if (k['ArrowDown'])  y = Math.min(82, y + 0.88);
       playerRef.current = { x, y };
       setPlayerPos({ x, y });
 
@@ -145,8 +217,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
         const dx = x - e.x, dy = y - e.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 0.5) return e;
-        // TODO: tune minion vs boss speed, add patrol/strafe logic
-        const spd = e.isBoss ? 0.040 : 0.055;
+        const spd = e.isBoss ? 0.072 : 0.062 * (e.speedMult || 1);
         const nx = Math.max(5, Math.min(92, e.x + (dx / dist) * spd));
         const ny = Math.max(8, Math.min(82, e.y + (dy / dist) * spd));
         return { ...e, x: nx, y: ny };
@@ -158,7 +229,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
     return () => cancelAnimationFrame(rafRef.current);
   }, [showIntro]);
 
-  // ── Keyboard — movement + SPACE attack ───────────────────────────
+  // ── Keyboard — movement + SPACE nunchuck attack ───────────────────
   useEffect(() => {
     const down = (e) => {
       keysRef.current[e.code] = true;
@@ -170,7 +241,6 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
         cooldownRef.current = true;
         setIsAttacking(true);
         sfxSmash();
-        // TODO: replace sfxSmash with Level 5 weapon sound
 
         setTimeout(() => {
           const { x: px, y: py } = playerRef.current;
@@ -186,8 +256,8 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
             const en   = newEnemies[i];
             const dx   = en.x - px, dy = en.y - py;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            // TODO: tune hit range for Level 5 weapon
-            if (dist >= (en.isBoss ? 30 : 26)) continue;
+            // Nunchucks hit wider than hammer thanks to spinning reach
+            if (dist >= (en.isBoss ? 34 : 30)) continue;
 
             bloodSources.push(en);
 
@@ -203,7 +273,6 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
                 pops.push({ id: Date.now() + en.id, x: en.x, y: en.y, pts: en.pts });
                 newEnemies.splice(i, 1);
               } else {
-                // sfxBossHit(); // TODO: uncomment once sfxBossHit imported
                 newEnemies[i] = { ...en, hp: newHp };
               }
             } else {
@@ -245,12 +314,12 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
               setTimeout(() => setSplashes(sp => sp.filter(s => !pops.find(p => p.id === s.id))), 900);
             }
 
-            // Floor blood stains
+            // Toxic floor stains
             const killed = bloodSources.filter(en => !en.isBoss || bossKilled);
             if (killed.length > 0) {
               const newFloor = killed.flatMap(en => [
-                { id: Date.now() + en.id + 80000, x: en.x + (Math.random()-0.5)*10, y: 70 + Math.random()*12, size: 24 + Math.random()*34 },
-                { id: Date.now() + en.id + 80001, x: en.x + (Math.random()-0.5)*14, y: 72 + Math.random()*10, size: 18 + Math.random()*28 },
+                { id: Date.now() + en.id + 80000, x: en.x + (Math.random()-0.5)*10, y: 70 + Math.random()*12, size: 28 + Math.random()*40 },
+                { id: Date.now() + en.id + 80001, x: en.x + (Math.random()-0.5)*14, y: 72 + Math.random()*10, size: 20 + Math.random()*32 },
               ]);
               setFloorBloods(f => [...f, ...newFloor]);
               setTimeout(() => setFloorBloods(f => f.filter(fb => !newFloor.find(n => n.id === fb.id))), 30000);
@@ -261,13 +330,13 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
 
             const newBloods = bloodSources.flatMap(en => {
               const base   = Date.now() + en.id * 100;
-              const count  = bossKilled ? 70 : 14;
-              const spread = bossKilled ? 160 : 48;
+              const count  = bossKilled ? 80 : 18;
+              const spread = bossKilled ? 180 : 55;
               return Array.from({ length: count }).map((_, i) => ({
                 id:   base + i,
                 x:    en.x + (Math.random() - 0.5) * spread,
                 y:    en.y + (Math.random() - 0.5) * spread * 0.85,
-                size: Math.round((bossKilled ? 100 : 32) * (0.4 + Math.random() * 1.1)),
+                size: Math.round((bossKilled ? 115 : 38) * (0.4 + Math.random() * 1.1)),
               }));
             });
             setBloods(b => [...b, ...newBloods]);
@@ -278,9 +347,9 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
               setTimeout(() => setLevelClear(true), 3500);
             }
           }
-        }, 250);
+        }, 230);
 
-        setTimeout(() => { setIsAttacking(false); cooldownRef.current = false; }, 450);
+        setTimeout(() => { setIsAttacking(false); cooldownRef.current = false; }, 350);
       }
     };
     const up = (e) => { keysRef.current[e.code] = false; };
@@ -300,9 +369,8 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
           <span className="hud-value">{String(score).padStart(6, '0')}</span>
         </div>
         <div className="hud-center">
-          {/* TODO: pick level name and accent colors */}
-          <span className="level-name" style={{ color: '#ff4444', textShadow: '0 0 12px #ff0000' }}>LEVEL 5</span>
-          <span className="level-sub"  style={{ color: 'rgba(255,150,150,0.8)' }}>TODO: Level Name</span>
+          <span className="level-name" style={{ color: '#ff3300', textShadow: '0 0 14px #ff2200, 0 0 32px #cc0000' }}>LEVEL 5</span>
+          <span className="level-sub"  style={{ color: 'rgba(255,140,60,0.88)' }}>Descent Into Hell</span>
         </div>
         <div className="hud-section hud-right">
           {bossSpawned && (
@@ -321,7 +389,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
             {Array.from({ length: Math.max(0, 3 - lives) }).map((_, i) => <span key={'e'+i} className="life-icon" style={{ opacity: 0.2 }}>🖤</span>)}
           </span>
           <span className="hud-label" style={{ marginTop: 4 }}>
-            {bossSpawned ? 'BOSS FIGHT!' : `${killCount}/${GOAL_REGULAR} KILLED`}
+            {bossSpawned ? '⚠ BOSS FIGHT!' : `${killCount}/${GOAL_REGULAR} SLAIN`}
           </span>
         </div>
       </div>
@@ -329,12 +397,18 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
       {/* ── Game World ── */}
       <div className="game-world l5-world">
 
-        {/* TODO: background environment — walls, props, decoration */}
-
-        {/* ── Floor blood stains ── */}
+        {/* ── Toxic floor stains ── */}
         {floorBloods.map(f => (
-          <div key={f.id} className="l5-floor-blood"
+          <div key={f.id} className="l5-floor-stain"
             style={{ left: `${f.x}%`, top: `${f.y}%`, width: f.size, height: Math.round(f.size * 0.45) }}
+          />
+        ))}
+
+        {/* ── Vomit projectiles ── */}
+        {vomitBlobs.map(b => (
+          <div key={b.id}
+            className={`l5-vomit-blob${b.big ? ' boss-vomit' : ''}`}
+            style={{ left: `${b.x}%`, top: `${b.y}%` }}
           />
         ))}
 
@@ -342,7 +416,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
         {enemies.map(e => (
           <div
             key={e.id}
-            className={`enemy ${e.isBoss ? 'l5-enemy-boss' : 'l5-enemy-minion'}`}
+            className={`enemy ${e.isBoss ? 'l5-enemy-boss' : 'l5-enemy-minion'}${e.isPuking ? ' puking' : ''}`}
             style={{
               left:   `calc(${e.x}% - ${e.w / 2}px)`,
               top:    `calc(${e.y}% - ${e.h / 2}px)`,
@@ -350,14 +424,46 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
               height: e.h,
             }}
           >
-            {/* TODO: minion traits (tail, mohawk, big arms) */}
-            {/* TODO: boss features (hat, arms, weapon, etc.) */}
+            {/* Mohawk flames */}
+            {e.hasMohawk && !e.isBoss && (
+              <>
+                <div className="l5-e-mohawk l5-mh-1" />
+                <div className="l5-e-mohawk l5-mh-2" />
+                <div className="l5-e-mohawk l5-mh-3" />
+              </>
+            )}
+
+            {/* Barbed tail */}
+            {e.hasTail && !e.isBoss && <div className="l5-e-tail" />}
+
+            {/* Big swinging arms */}
+            {e.hasBigArms && !e.isBoss && (
+              <>
+                <div className="l5-e-bigarm l5-barm-l" />
+                <div className="l5-e-bigarm l5-barm-r" />
+              </>
+            )}
+
+            {/* Boss horns + arms */}
+            {e.isBoss && (
+              <>
+                <div className="l5-boss-horn l5-boss-hl" />
+                <div className="l5-boss-horn l5-boss-hr" />
+                <div className="l5-boss-arm l5-boss-al" />
+                <div className="l5-boss-arm l5-boss-ar" />
+              </>
+            )}
 
             {/* Eyes */}
             <div className="l5-e-eye l5-e-eye-l"><div className="l5-e-pupil" /></div>
             <div className="l5-e-eye l5-e-eye-r"><div className="l5-e-pupil" /></div>
-            <div className="l5-e-mouth" />
 
+            {/* Mouth — shows vomit spray when puking */}
+            <div className="l5-e-mouth">
+              {e.isPuking && <div className="l5-vomit-spray" />}
+            </div>
+
+            {/* Floating HP pips for boss */}
             {e.isBoss && (
               <div className="l5-boss-floating-hp">
                 {Array.from({ length: BOSS_HP_MAX }).map((_, i) => (
@@ -371,15 +477,16 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
         {hitFlash   && <div className="hit-flash" />}
         {bloodFlash && <div className="blood-flash" />}
 
+        {/* Toxic splatter on kill */}
         {bloods.map(b => (
-          <div key={b.id} className="blood-splatter"
+          <div key={b.id} className="blood-splatter l5-toxic-splat"
             style={{ left: `${b.x}%`, top: `${b.y}%`, width: b.size, height: b.size }}
           />
         ))}
 
         {splashes.map(s => (
           <div key={s.id} className="splash-pop" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
-            <span className="splash-wave">🩸</span>
+            <span className="splash-wave">🤮</span>
             <span className="splash-score">+{s.pts}</span>
           </div>
         ))}
@@ -388,18 +495,25 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
         {bossEntering && (
           <div className="l5-boss-entry-overlay">
             <div className="l5-entry-flash" />
-            {/* TODO: entry quote and crack effects */}
-            <div className="l5-entry-quote">TODO: BOSS QUOTE!!</div>
+            <div className="l5-entry-quote">YOUR SOUL IS MINE!</div>
           </div>
         )}
 
-        {/* ── Player — TODO: replace weapon/sprite with Level 5 design ── */}
+        {/* ── Player — green monster with nunchucks ── */}
         <div
           className={`monster-wrap${isAttacking ? ' attacking' : ''}${isInvul ? ' invulnerable' : ''}`}
           style={{ left: `${playerPos.x}%`, top: `${playerPos.y}%` }}
         >
           <div className="monster">
-            {/* TODO: Level 5 weapon element */}
+            {/* Nunchuck weapon (replaces hammer in L5) */}
+            <div className={`l5-nc-wrap${isAttacking ? ' spinning' : ''}`}>
+              <div className="l5-nc-h1" />
+              <div className="l5-nc-chain">
+                {[0,1,2,3,4,5].map(i => <div key={i} className="l5-nc-link" />)}
+              </div>
+              <div className="l5-nc-h2" />
+            </div>
+
             <div className="monster-head">
               <div className="m-eye m-eye-l"><div className="m-pupil" /></div>
               <div className="m-eye m-eye-r"><div className="m-pupil" /></div>
@@ -434,9 +548,9 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
         <div className="overlay-panel">
           <div className="overlay-box">
             <p className="ov-eyebrow">GET READY</p>
-            <h2 className="ov-title" style={{ color: '#ff4444', textShadow: '0 0 20px #ff0000, 0 0 50px #cc0000' }}>LEVEL 5</h2>
-            <h3 className="ov-sub">TODO: Level Name</h3>
-            <p className="ov-tip">↑ ↓ ← → to MOVE · SPACE to TODO!</p>
+            <h2 className="ov-title" style={{ color: '#ff3300', textShadow: '0 0 22px #ff2200, 0 0 55px #cc0000' }}>LEVEL 5</h2>
+            <h3 className="ov-sub">Descent Into Hell</h3>
+            <p className="ov-tip">↑ ↓ ← → MOVE · SPACE = Nunchucks! · Dodge the vomit!</p>
           </div>
         </div>
       )}
@@ -445,8 +559,8 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
       {lives <= 0 && !levelClear && !showIntro && (
         <div className="overlay-panel overlay-gameover">
           <div className="overlay-box">
-            <p className="ov-eyebrow">TODO: death message</p>
-            <h2 className="ov-title" style={{ color: '#ff2222' }}>GAME OVER</h2>
+            <p className="ov-eyebrow">YOU HAVE BEEN CONSUMED</p>
+            <h2 className="ov-title" style={{ color: '#ff2200' }}>GAME OVER</h2>
             <h3 className="ov-sub">Score: {String(score).padStart(6, '0')}</h3>
             <button className="ov-btn" onClick={handleBack}>Try Again</button>
           </div>
@@ -457,9 +571,9 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
       {levelClear && (
         <div className="overlay-panel overlay-clear">
           <div className="overlay-box">
-            <p className="ov-eyebrow">TODO: clear message</p>
+            <p className="ov-eyebrow">HELL HAS BEEN SMASHED!</p>
             <h2 className="ov-title clear-score">{String(score).padStart(6, '0')}</h2>
-            <h3 className="ov-sub">TODO: victory text 🩸</h3>
+            <h3 className="ov-sub">You fought your way out of Hell! 🔥</h3>
             {onLevelComplete && (
               <button className="ov-btn" style={{ marginBottom: 8 }} onClick={() => { stopMusic(); onLevelComplete(); }}>
                 NEXT LEVEL →
@@ -470,7 +584,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
         </div>
       )}
 
-      <div className="controls-hint">↑↓←→ Move &nbsp;·&nbsp; Space TODO</div>
+      <div className="controls-hint">↑↓←→ Move &nbsp;·&nbsp; Space = Nunchucks! &nbsp;·&nbsp; Dodge the vomit!</div>
       <button className="back-btn" onClick={handleBack}>↩ Menu</button>
     </div>
   );

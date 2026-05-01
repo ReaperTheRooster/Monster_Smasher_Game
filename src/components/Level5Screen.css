@@ -1,86 +1,509 @@
-/* ─── Level 5 ─────────────────────────────────────────────────── */
-/* TODO: set container and world background colors for Level 5     */
+/* ═══════════════════════════════════════════════════════
+   LEVEL 5 — Descent Into Hell
+═══════════════════════════════════════════════════════ */
 
-.l5-container { background: #000; }   /* TODO */
-
-.l5-world {
-  background: #080808;                 /* TODO */
+/* ── Container & World ───────────────────────────────── */
+.l5-container {
+  background: #0d0000;
 }
 
-/* ─── TODO: ENVIRONMENT ───────────────────────────────────────── */
-/* Add ceiling, walls, floor, props, lighting, etc. */
+.l5-world {
+  background:
+    radial-gradient(ellipse at 50% 108%, rgba(255,65,0,0.32) 0%, transparent 42%),
+    radial-gradient(ellipse at 8%  100%, rgba(255,40,0,0.18) 0%, transparent 26%),
+    radial-gradient(ellipse at 92% 100%, rgba(255,40,0,0.18) 0%, transparent 26%),
+    linear-gradient(180deg, #0f0000 0%, #1b0200 32%, #280500 68%, #350800 100%);
+  border: 4px solid #5a0a00;
+  box-shadow: inset 0 0 90px rgba(255,35,0,0.10), inset 0 -25px 70px rgba(255,70,0,0.14);
+}
 
-/* ─── MINION ENEMY ────────────────────────────────────────────── */
+/* Fire edge glow on walls */
+.l5-world::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg,  rgba(255,80,0,0.20) 0%, transparent 9%),
+    linear-gradient(270deg, rgba(255,80,0,0.20) 0%, transparent 9%),
+    linear-gradient(180deg, rgba(255,50,0,0.12) 0%, transparent 14%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Lava pool glow at floor level */
+.l5-world::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 24%;
+  background:
+    radial-gradient(ellipse at 28% 100%, rgba(255,110,0,0.26) 0%, transparent 42%),
+    radial-gradient(ellipse at 72% 100%, rgba(255,85,0,0.22) 0%, transparent 36%);
+  pointer-events: none;
+  z-index: 1;
+  animation: l5LavaGlow 2s ease-in-out infinite alternate;
+}
+@keyframes l5LavaGlow {
+  from { opacity: 0.65; }
+  to   { opacity: 1; }
+}
+
+/* Hide hammer from base GameScreen styles in L5 */
+.l5-container .m-hammer { display: none; }
+
+
+/* ════════════════════════════════════════════════════════
+   MINION ENEMY — Hell Demon
+════════════════════════════════════════════════════════ */
+
 .l5-enemy-minion {
   position: absolute;
   z-index: 22;
-  /* TODO: color, shape, glow, animation */
-  background: #333;
+  background: linear-gradient(180deg, #8c0000 0%, #640000 50%, #3e0000 100%);
   border-radius: 42% 42% 36% 36%;
-  border: 2.5px solid #111;
-  animation: l5MinionRun 0.24s ease-in-out infinite alternate;
+  border: 2.5px solid #cc2200;
+  box-shadow:
+    0 0 20px rgba(255,35,0,0.55),
+    0 0 44px rgba(200,0,0,0.20),
+    inset 0 -10px 22px rgba(0,0,0,0.45);
+  animation: l5MinionRun 0.20s ease-in-out infinite alternate;
   overflow: visible;
 }
-@keyframes l5MinionRun {
-  from { transform: translateY(0)    skewX(6deg)  scaleY(1); }
-  to   { transform: translateY(-6px) skewX(-6deg) scaleY(1.05); }
+
+/* Scale-pattern overlay */
+.l5-enemy-minion::before {
+  content: '';
+  position: absolute;
+  inset: 5% 8% 12%;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0px, transparent 6px,
+    rgba(0,0,0,0.14) 6px, rgba(0,0,0,0.14) 8px
+  );
+  border-radius: inherit;
+  pointer-events: none;
 }
 
-/* ─── BOSS ENEMY ──────────────────────────────────────────────── */
+@keyframes l5MinionRun {
+  from { transform: translateY(0)    skewX(5deg)  scaleY(1);    }
+  to   { transform: translateY(-8px) skewX(-5deg) scaleY(1.04); }
+}
+
+/* Glow up while puking */
+.l5-enemy-minion.puking {
+  box-shadow:
+    0 0 35px rgba(255,130,0,0.85),
+    0 0 70px rgba(200,80,0,0.40),
+    inset 0 -10px 22px rgba(0,0,0,0.45);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   BOSS ENEMY — Hell Overlord
+════════════════════════════════════════════════════════ */
+
 .l5-enemy-boss {
   position: absolute;
   z-index: 22;
-  /* TODO: color, shape, glow, animation */
-  background: #444;
+  background: linear-gradient(180deg, #280000 0%, #180000 50%, #0c0000 100%);
   border-radius: 46% 46% 40% 40% / 44% 44% 44% 44%;
-  border: 3px solid #222;
-  animation: l5BossWaddle 0.75s ease-in-out infinite;
+  border: 4px solid #ff2200;
+  box-shadow:
+    0 0 40px rgba(255,25,0,0.70),
+    0 0 90px rgba(200,0,0,0.36),
+    inset 0 0 35px rgba(0,0,0,0.65);
+  animation: l5BossWaddle 0.42s ease-in-out infinite;
   overflow: visible;
 }
-@keyframes l5BossWaddle {
-  0%,100% { transform: translateY(0)    rotate(-1deg) scaleX(1);    }
-  25%      { transform: translateY(-4px) rotate(2deg)  scaleX(1.03); }
-  75%      { transform: translateY(2px)  rotate(-2deg) scaleX(0.97); }
+
+.l5-enemy-boss::before {
+  content: '';
+  position: absolute;
+  inset: 6% 10% 14%;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0px, transparent 9px,
+    rgba(255,20,0,0.12) 9px, rgba(255,20,0,0.12) 11px
+  );
+  border-radius: inherit;
+  pointer-events: none;
 }
 
-/* ─── ENEMY EYES & MOUTH ──────────────────────────────────────── */
+@keyframes l5BossWaddle {
+  0%,100% { transform: translateY(0)     rotate(-2deg)  scaleX(1);    }
+  25%      { transform: translateY(-10px) rotate(3.5deg) scaleX(1.06); }
+  75%      { transform: translateY(5px)   rotate(-3deg)  scaleX(0.95); }
+}
+
+.l5-enemy-boss.puking {
+  box-shadow:
+    0 0 60px rgba(255,150,0,0.90),
+    0 0 120px rgba(200,80,0,0.45),
+    inset 0 0 35px rgba(0,0,0,0.65);
+}
+
+/* ── Boss horns ── */
+.l5-boss-horn {
+  position: absolute;
+  top: -12%;
+  width: 0; height: 0;
+  border-left: 24px solid transparent;
+  border-right: 24px solid transparent;
+  border-bottom: 60px solid #cc2200;
+  filter: drop-shadow(0 0 14px rgba(255,50,0,0.95));
+}
+/* Second inner horn for layered look */
+.l5-boss-horn::after {
+  content: '';
+  position: absolute;
+  top: 10px; left: -12px;
+  width: 0; height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 36px solid rgba(255,80,0,0.45);
+}
+.l5-boss-hl { left: 14%;  transform: rotate(-16deg); }
+.l5-boss-hr { right: 14%; transform: rotate(16deg); }
+
+/* ── Boss arms — massive spiked clubs ── */
+.l5-boss-arm {
+  position: absolute;
+  top: 28%;
+  width: 24%; height: 52%;
+  background: linear-gradient(180deg, #4a0000, #240000);
+  border-radius: 10px 10px 6px 6px;
+  border: 3px solid #aa0000;
+  box-shadow: 0 0 18px rgba(255,20,0,0.55), inset 0 0 10px rgba(0,0,0,0.5);
+}
+/* Spikes on the arms */
+.l5-boss-arm::before {
+  content: '';
+  position: absolute;
+  top: 20%; left: 50%;
+  transform: translateX(-50%);
+  width: 130%; height: 15%;
+  background: linear-gradient(90deg, transparent, #880000, #cc2200, #880000, transparent);
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(255,30,0,0.5);
+}
+.l5-boss-arm::after {
+  content: '';
+  position: absolute;
+  top: 55%; left: 50%;
+  transform: translateX(-50%);
+  width: 130%; height: 15%;
+  background: linear-gradient(90deg, transparent, #880000, #cc2200, #880000, transparent);
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(255,30,0,0.5);
+}
+.l5-boss-al { left: -14%;  transform-origin: top right; animation: l5BossArmL 0.45s ease-in-out infinite alternate; }
+.l5-boss-ar { right: -14%; transform-origin: top left;  animation: l5BossArmR 0.45s ease-in-out infinite alternate; }
+@keyframes l5BossArmL {
+  from { transform: rotate(30deg) scaleY(1);    }
+  to   { transform: rotate(-12deg) scaleY(1.05); }
+}
+@keyframes l5BossArmR {
+  from { transform: rotate(-30deg) scaleY(1);   }
+  to   { transform: rotate(12deg)  scaleY(1.05); }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   ENEMY EYES, MOUTH & TRAITS
+════════════════════════════════════════════════════════ */
+
+/* Eyes — glowing orange ember */
 .l5-e-eye {
   position: absolute;
-  background: #ffee00;           /* TODO: pick eye color */
+  background: radial-gradient(circle at 38% 32%, #ffcc00 0%, #ff8800 52%, #cc3300 100%);
   border-radius: 50%;
-  border: 2px solid #220000;
-  box-shadow: 0 0 6px #ffcc00;
+  border: 2px solid #1a0000;
+  box-shadow: 0 0 9px #ff8800, 0 0 22px rgba(255,130,0,0.70);
 }
-.l5-enemy-minion .l5-e-eye { width: 26%; height: 23%; top: 22%; }
-.l5-enemy-boss   .l5-e-eye { width: 20%; height: 18%; top: 22%; }
+.l5-enemy-minion .l5-e-eye { width: 24%; height: 21%; top: 21%; }
+.l5-enemy-boss   .l5-e-eye { width: 18%; height: 16%; top: 20%; }
 .l5-e-eye-l { left: 12%; }
 .l5-e-eye-r { right: 12%; }
+
 .l5-e-pupil {
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 46%; height: 46%;
+  width: 44%; height: 55%;
   background: #000;
   border-radius: 50%;
 }
+
+/* Mouth — jagged fang row */
 .l5-e-mouth {
   position: absolute;
-  bottom: 7%; left: 10%; right: 10%;
-  height: 18%;
-  background: #1a0000;
+  bottom: 8%; left: 8%; right: 8%;
+  height: 20%;
+  background: #110000;
   clip-path: polygon(
     0% 0%, 8% 100%, 17% 0%, 25% 100%,
     33% 0%, 42% 100%, 50% 0%, 58% 100%,
-    67% 0%, 75% 100%, 83% 0%, 91% 100%, 100% 0%
+    67% 0%, 75% 100%, 83% 0%, 92% 100%, 100% 0%
   );
+  overflow: visible;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.l5-enemy-minion.puking .l5-e-mouth,
+.l5-enemy-boss.puking   .l5-e-mouth {
+  transform: scaleY(1.9) translateY(22%);
+  background: #ff6600;
 }
 
-/* ─── BOSS HP (floating) ──────────────────────────────────────── */
+/* ── Vomit spray (child of mouth, visible while puking) ── */
+.l5-vomit-spray {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180%;
+  height: 220%;
+  background: radial-gradient(ellipse at 50% 100%,
+    rgba(255,160,0,0.95) 0%,
+    rgba(255,80,0,0.60) 35%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 5;
+  animation: l5VomitSpray 0.75s ease-out forwards;
+}
+@keyframes l5VomitSpray {
+  0%   { transform: translateX(-50%) scaleX(0.2) scaleY(0.1); opacity: 1; }
+  45%  { transform: translateX(-50%) scaleX(1.3) scaleY(1);   opacity: 0.9; }
+  100% { transform: translateX(-50%) scaleX(1.6) scaleY(1.8); opacity: 0; }
+}
+
+/* ── Mohawk flames ── */
+.l5-e-mohawk {
+  position: absolute;
+  top: -7%;
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom-style: solid;
+  filter: drop-shadow(0 0 4px rgba(255,100,0,0.8));
+}
+.l5-mh-1 { left: 28%; border-bottom-width: 24px; border-bottom-color: #ff3300; transform: rotate(-10deg); }
+.l5-mh-2 { left: 42%; border-bottom-width: 30px; border-bottom-color: #ff7700; }
+.l5-mh-3 { left: 56%; border-bottom-width: 22px; border-bottom-color: #ff3300; transform: rotate(10deg); }
+
+/* ── Barbed tail ── */
+.l5-e-tail {
+  position: absolute;
+  right: -9%;
+  bottom: 18%;
+  width: 0; height: 0;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 30px solid #7a0000;
+  transform: rotate(18deg);
+  transform-origin: left center;
+}
+/* Barb tip */
+.l5-e-tail::after {
+  content: '';
+  position: absolute;
+  right: -16px; top: -7px;
+  width: 0; height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 15px solid #550000;
+  transform: rotate(12deg);
+}
+
+/* ── Big swinging arms ── */
+.l5-e-bigarm {
+  position: absolute;
+  top: 32%;
+  width: 26%; height: 52%;
+  background: linear-gradient(180deg, #6e0000, #3c0000);
+  border-radius: 10px;
+  border: 2px solid #aa1100;
+  box-shadow: 0 0 8px rgba(255,20,0,0.35);
+}
+.l5-barm-l {
+  left: -14%;
+  transform-origin: top right;
+  animation: l5BigArmL 0.28s ease-in-out infinite alternate;
+}
+.l5-barm-r {
+  right: -14%;
+  transform-origin: top left;
+  animation: l5BigArmR 0.28s ease-in-out infinite alternate;
+}
+@keyframes l5BigArmL {
+  from { transform: rotate(28deg); }
+  to   { transform: rotate(-6deg); }
+}
+@keyframes l5BigArmR {
+  from { transform: rotate(-28deg); }
+  to   { transform: rotate(6deg); }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   VOMIT PROJECTILES
+════════════════════════════════════════════════════════ */
+
+.l5-vomit-blob {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 20px; height: 17px;
+  background: radial-gradient(circle at 38% 32%, #ffee00 0%, #ff8800 48%, #cc4400 85%);
+  border-radius: 62% 38% 58% 42% / 56% 44% 56% 44%;
+  border: 1.5px solid rgba(255,120,0,0.55);
+  box-shadow: 0 0 10px rgba(255,120,0,0.85), 0 0 24px rgba(255,70,0,0.40);
+  z-index: 35;
+  pointer-events: none;
+  animation: l5BlobWobble 0.18s ease-in-out infinite alternate;
+}
+@keyframes l5BlobWobble {
+  from { transform: translate(-50%,-50%) rotate(-10deg) scale(0.90); }
+  to   { transform: translate(-50%,-50%) rotate(10deg)  scale(1.10); }
+}
+
+/* Boss vomit — bigger, toxic green */
+.l5-vomit-blob.boss-vomit {
+  width: 27px; height: 24px;
+  background: radial-gradient(circle at 38% 32%, #aaff00 0%, #44cc00 48%, #228800 85%);
+  border-color: rgba(100,255,0,0.65);
+  box-shadow: 0 0 14px rgba(100,255,0,0.90), 0 0 32px rgba(60,200,0,0.50);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   FLOOR STAINS (toxic orange goo)
+════════════════════════════════════════════════════════ */
+
+.l5-floor-stain {
+  position: absolute;
+  z-index: 5;
+  background: radial-gradient(ellipse at 44% 40%, #994400 0%, #662200 45%, #221000 80%, transparent 100%);
+  border-radius: 58% 42% 65% 35% / 38% 62% 38% 62%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0.88;
+  animation: l5StainAppear 0.45s ease-out both;
+}
+@keyframes l5StainAppear {
+  from { transform: translate(-50%,-50%) scale(0); opacity: 0; }
+  to   { transform: translate(-50%,-50%) scale(1); opacity: 0.88; }
+}
+
+/* Override generic blood-splatter in L5 to orange toxic goo */
+.l5-container .blood-splatter.l5-toxic-splat {
+  background: radial-gradient(circle, #ff8800 0%, #cc4400 42%, rgba(180,60,0,0.18) 100%);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   NUNCHUCK WEAPON  (inside .monster, position: relative)
+════════════════════════════════════════════════════════ */
+
+.l5-nc-wrap {
+  position: absolute;
+  right: -18px;
+  top: 62px;          /* mid-body — near the arm */
+  width: 16px;
+  height: 118px;      /* h1 36 + chain 46 + h2 36 */
+  transform-origin: 8px 0;   /* top-centre = grip point */
+  z-index: 26;
+  pointer-events: none;
+}
+
+/* Idle: free end gently swings */
+.l5-nc-wrap:not(.spinning) .l5-nc-h2 {
+  animation: l5NcIdleSwing 1.05s ease-in-out infinite alternate;
+}
+@keyframes l5NcIdleSwing {
+  from { transform: translateX(-50%) rotate(-20deg); }
+  to   { transform: translateX(-50%) rotate(20deg); }
+}
+
+/* Attack: whole wrap spins 720° around grip */
+.l5-nc-wrap.spinning {
+  animation: l5NcAttack 0.35s cubic-bezier(0.18, 0.82, 0.36, 1.05) forwards;
+}
+@keyframes l5NcAttack {
+  0%   { transform: rotate(0deg)    scale(1);    }
+  38%  { transform: rotate(360deg)  scale(1.40); }
+  68%  { transform: rotate(620deg)  scale(1.25); }
+  100% { transform: rotate(720deg)  scale(1);    }
+}
+
+/* Handle shared styles */
+.l5-nc-h1,
+.l5-nc-h2 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13px; height: 36px;
+  background: linear-gradient(180deg, #7a3a10 0%, #4a1e06 55%, #2e1004 100%);
+  border-radius: 6px 6px 4px 4px;
+  border: 1.5px solid #2a1004;
+  box-shadow: 2px 1px 5px rgba(0,0,0,0.55), inset 1px 0 3px rgba(255,255,255,0.12);
+}
+.l5-nc-h1 { top: 0; }
+.l5-nc-h2 { bottom: 0; }
+
+/* Tape wrap band on each handle */
+.l5-nc-h1::before,
+.l5-nc-h2::before {
+  content: '';
+  position: absolute;
+  left: -1px; right: -1px;
+  top: 9px; height: 4px;
+  background: #1a0a00;
+  border-radius: 2px;
+}
+.l5-nc-h1::after,
+.l5-nc-h2::after {
+  content: '';
+  position: absolute;
+  left: -1px; right: -1px;
+  top: 20px; height: 4px;
+  background: #1a0a00;
+  border-radius: 2px;
+}
+
+/* Chain links */
+.l5-nc-chain {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5px;
+  padding: 3px 0;
+}
+.l5-nc-link {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d8d8d8 0%, #888 55%, #555 100%);
+  border: 1px solid #333;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.55);
+  flex-shrink: 0;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   BOSS HP BARS
+════════════════════════════════════════════════════════ */
+
 .l5-boss-floating-hp {
   position: absolute;
-  top: -22px; left: 50%;
+  top: -30px; left: 50%;
   transform: translateX(-50%);
-  display: flex; gap: 5px;
+  display: flex; gap: 6px;
+  flex-wrap: wrap;
+  max-width: 240px;
+  justify-content: center;
 }
 .l5-boss-pip-sm {
   width: 13px; height: 13px;
@@ -88,11 +511,10 @@
   border: 2px solid #ff4400;
 }
 .l5-boss-pip-sm.pip-full  { background: #ff2200; box-shadow: 0 0 6px #ff2200; }
-.l5-boss-pip-sm.pip-empty { background: #330000; }
+.l5-boss-pip-sm.pip-empty { background: #300000; }
 
-/* Boss HP in HUD */
 .l5-boss-hpbar { display: flex; flex-direction: column; align-items: flex-end; margin-bottom: 6px; }
-.l5-boss-pips  { display: flex; gap: 5px; margin-top: 2px; flex-wrap: wrap; max-width: 120px; justify-content: flex-end; }
+.l5-boss-pips  { display: flex; gap: 5px; margin-top: 2px; flex-wrap: wrap; max-width: 130px; justify-content: flex-end; }
 .l5-boss-pip {
   width: 18px; height: 18px;
   border-radius: 50%;
@@ -100,9 +522,13 @@
   transition: background 0.2s, box-shadow 0.2s;
 }
 .l5-boss-pip.pip-full  { background: #ff2200; box-shadow: 0 0 8px #ff2200; }
-.l5-boss-pip.pip-empty { background: #220000; }
+.l5-boss-pip.pip-empty { background: #200000; }
 
-/* ─── BOSS ENTRANCE CINEMATIC ─────────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════
+   BOSS ENTRANCE CINEMATIC
+════════════════════════════════════════════════════════ */
+
 .l5-boss-entry-overlay {
   position: absolute;
   inset: 0;
@@ -113,25 +539,24 @@
 .l5-entry-flash {
   position: absolute;
   inset: 0;
-  /* TODO: pick flash color */
-  background: radial-gradient(ellipse at 50% 35%, rgba(255,50,50,0.85) 0%, rgba(200,0,0,0.5) 30%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 35%, rgba(255,40,0,0.90) 0%, rgba(200,0,0,0.55) 28%, transparent 68%);
   animation: l5EntryFlash 2.4s ease-out forwards;
 }
 @keyframes l5EntryFlash {
   0%   { opacity: 0; }
   8%   { opacity: 1; }
-  30%  { opacity: 0.7; }
-  60%  { opacity: 0.4; }
+  30%  { opacity: 0.75; }
+  60%  { opacity: 0.42; }
   100% { opacity: 0; }
 }
 .l5-entry-quote {
   position: absolute;
-  top: 28%; left: 50%;
+  top: 27%; left: 50%;
   transform: translateX(-50%);
   font-family: 'Bangers', cursive;
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(2rem, 5.5vw, 4.2rem);
   color: #ff2200;
-  text-shadow: 0 0 20px #ff0000, 0 0 50px #cc0000, 4px 4px 0 #440000;
+  text-shadow: 0 0 22px #ff0000, 0 0 55px #cc0000, 4px 4px 0 #3a0000;
   letter-spacing: 4px;
   white-space: nowrap;
   animation: l5QuoteSlam 2.4s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
@@ -144,31 +569,3 @@
   75%  { transform: translateX(-50%) scale(1)    rotate(0deg);  opacity: 1; }
   100% { transform: translateX(-50%) scale(0.9)  rotate(0deg);  opacity: 0; }
 }
-
-/* ─── FLOOR BLOOD STAINS ──────────────────────────────────────── */
-.l5-floor-blood {
-  position: absolute;
-  z-index: 5;
-  background: radial-gradient(ellipse at 44% 40%, #330000 0%, #1a0000 45%, #0a0000 80%, transparent 100%);
-  border-radius: 58% 42% 65% 35% / 38% 62% 38% 62%;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  opacity: 0.85;
-  animation: l5FloorBloodAppear 0.5s ease-out both;
-}
-@keyframes l5FloorBloodAppear {
-  from { transform: translate(-50%,-50%) scale(0); opacity: 0; }
-  to   { transform: translate(-50%,-50%) scale(1); opacity: 0.85; }
-}
-
-/* ─── TODO: PLAYER WEAPON ─────────────────────────────────────── */
-/* Add Level 5 weapon styles here (replaces chainsaw / gun)        */
-
-/* ─── TODO: MINION TRAITS ─────────────────────────────────────── */
-/* tail, mohawk, big arms, etc. — copy from Level3Screen.css       */
-
-/* ─── TODO: BOSS FEATURES ─────────────────────────────────────── */
-/* hat, arms, weapon, etc.                                         */
-
-/* ─── TODO: BOSS DEATH ANIMATION ─────────────────────────────── */
-/* split / explode / dissolve animation on boss kill               */

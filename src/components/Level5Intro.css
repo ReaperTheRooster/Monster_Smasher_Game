@@ -1,10 +1,11 @@
-/* ─── Level 5 Intro Cutscene ──────────────────────────────────── */
-/* TODO: set background color / theme to match Level 5 location   */
+/* ═══════════════════════════════════════════════════════
+   LEVEL 5 INTRO — Descent Into Hell
+═══════════════════════════════════════════════════════ */
 
 .l5i-scene {
   position: fixed;
   inset: 0;
-  background: #000;          /* TODO: replace with scene background */
+  background: #0d0000;
   overflow: hidden;
 }
 .l5i-fade {
@@ -13,42 +14,664 @@
 @keyframes l5iFadeOut {
   to { opacity: 0; }
 }
+.l5i-shake {
+  animation: l5iScreenShake 0.45s ease-out;
+}
+@keyframes l5iScreenShake {
+  0%,100% { transform: translate(0,0); }
+  15%     { transform: translate(-7px, 4px); }
+  30%     { transform: translate(7px, -5px); }
+  45%     { transform: translate(-5px, 3px); }
+  60%     { transform: translate(6px, -3px); }
+  75%     { transform: translate(-3px, 2px); }
+}
 
-/* ─── Title card (reuse Level4Intro pattern) ──────────────────── */
+
+/* ════════════════════════════════════════════════════════
+   HELL BACKGROUND
+════════════════════════════════════════════════════════ */
+
+.l5i-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 115%, #ff4400 0%, #cc1100 16%, #880000 34%, transparent 58%),
+    radial-gradient(ellipse at 12% 88%, rgba(255,80,0,0.4) 0%, transparent 35%),
+    radial-gradient(ellipse at 88% 82%, rgba(255,50,0,0.3) 0%, transparent 30%),
+    radial-gradient(ellipse at 50% 10%, rgba(40,0,0,0.9) 0%, transparent 65%),
+    linear-gradient(180deg, #100000 0%, #1c0200 40%, #320500 72%, #480800 100%);
+  pointer-events: none;
+}
+
+/* floating embers */
+.l5i-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 1.5px at 10% 42%, rgba(255,140,0,0.9) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 26% 28%, rgba(255,180,0,0.7) 0%, transparent 100%),
+    radial-gradient(circle 2px  at 41% 52%, rgba(255,90,0,0.8)  0%, transparent 100%),
+    radial-gradient(circle 1px  at 57% 24%, rgba(255,150,0,0.6) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 70% 38%, rgba(255,110,0,0.9) 0%, transparent 100%),
+    radial-gradient(circle 2px  at 87% 32%, rgba(255,130,0,0.7) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 6%  66%, rgba(255,80,0,0.5)  0%, transparent 100%),
+    radial-gradient(circle 1px  at 35% 70%, rgba(255,170,0,0.6) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 64% 60%, rgba(255,100,0,0.8) 0%, transparent 100%),
+    radial-gradient(circle 2px  at 93% 55%, rgba(255,80,0,0.5)  0%, transparent 100%);
+  background-repeat: no-repeat;
+  animation: l5iEmber 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.l5i-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 1px at 18% 18%, rgba(255,110,0,0.6) 0%, transparent 100%),
+    radial-gradient(circle 1px at 48% 14%, rgba(255,150,0,0.5) 0%, transparent 100%),
+    radial-gradient(circle 1px at 76% 22%, rgba(255,90,0,0.7)  0%, transparent 100%),
+    radial-gradient(circle 1px at 32% 44%, rgba(255,130,0,0.4) 0%, transparent 100%),
+    radial-gradient(circle 1px at 61% 50%, rgba(255,100,0,0.5) 0%, transparent 100%);
+  background-repeat: no-repeat;
+  animation: l5iEmber 2.2s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+}
+@keyframes l5iEmber {
+  from { transform: translateY(0);   opacity: 0.65; }
+  to   { transform: translateY(-9px); opacity: 1; }
+}
+
+/* lava glow pulse at horizon */
+.l5i-lava-glow {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 28%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255,80,0,0.55) 0%, rgba(200,30,0,0.25) 40%, transparent 70%);
+  animation: l5iLavaGlow 2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes l5iLavaGlow {
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   FIRE PILLARS
+════════════════════════════════════════════════════════ */
+
+.l5i-fire {
+  position: absolute;
+  bottom: 20%;
+  border-radius: 50% 50% 20% 20% / 65% 65% 35% 35%;
+  pointer-events: none;
+  animation: l5iFlicker 0.5s ease-in-out infinite alternate;
+}
+@keyframes l5iFlicker {
+  from { transform: scaleX(0.87) scaleY(0.93) rotate(-2deg); opacity: 0.72; }
+  to   { transform: scaleX(1.13) scaleY(1.12) rotate(2deg);  opacity: 1; }
+}
+
+/* Far-left tall column */
+.l5i-fa {
+  left: 1%;
+  width: 52px; height: 130px;
+  background: linear-gradient(180deg, transparent 0%, #ffee00 15%, #ff8800 50%, #cc2200 80%, transparent 100%);
+  filter: blur(1.5px);
+  animation-duration: 0.58s;
+  animation-delay: 0s;
+}
+/* Left-of-centre small */
+.l5i-fb {
+  left: 12%;
+  width: 32px; height: 75px;
+  background: linear-gradient(180deg, transparent 0%, #ff9900 28%, #cc2200 72%, transparent 100%);
+  filter: blur(0.6px);
+  animation-duration: 0.42s;
+  animation-delay: 0.1s;
+}
+/* Big glow column behind left rocks */
+.l5i-fc {
+  left: 5%;
+  width: 72px; height: 190px;
+  background: linear-gradient(180deg, transparent 0%, #ffcc00 8%, #ff5500 38%, #bb1100 68%, transparent 100%);
+  filter: blur(3px);
+  opacity: 0.65;
+  animation-duration: 0.68s;
+  animation-delay: 0.04s;
+}
+/* Right side column */
+.l5i-fd {
+  right: 6%;
+  width: 48px; height: 110px;
+  background: linear-gradient(180deg, transparent 0%, #ffdd00 22%, #ff7700 55%, #cc2200 82%, transparent 100%);
+  filter: blur(0.8px);
+  animation-duration: 0.50s;
+  animation-delay: 0.15s;
+}
+/* Far-right medium */
+.l5i-fe {
+  right: 17%;
+  width: 38px; height: 88px;
+  background: linear-gradient(180deg, transparent 0%, #ffaa00 28%, #cc3300 70%, transparent 100%);
+  filter: blur(0.5px);
+  animation-duration: 0.44s;
+  animation-delay: 0.08s;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   ROCKY TERRAIN SILHOUETTES
+════════════════════════════════════════════════════════ */
+
+.l5i-rocks {
+  position: absolute;
+  bottom: 20%;
+  background: linear-gradient(180deg, #1e0500 0%, #0e0100 100%);
+  pointer-events: none;
+}
+.l5i-rocks-l {
+  left: 0;
+  width: 24%;
+  height: 22%;
+  clip-path: polygon(0% 100%, 0% 58%, 12% 28%, 25% 52%, 40% 18%, 54% 46%, 68% 24%, 82% 50%, 92% 36%, 100% 48%, 100% 100%);
+}
+.l5i-rocks-r {
+  right: 0;
+  width: 24%;
+  height: 22%;
+  clip-path: polygon(0% 48%, 8% 36%, 18% 50%, 32% 24%, 46% 46%, 60% 18%, 75% 52%, 88% 28%, 100% 58%, 100% 100%, 0% 100%);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   GROUND / FLOOR
+════════════════════════════════════════════════════════ */
+
+.l5i-ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 20%;
+  background: linear-gradient(180deg, #2e0700 0%, #1e0300 45%, #100100 100%);
+  border-top: 3px solid #550b00;
+  overflow: visible;
+}
+/* subtle texture */
+.l5i-ground::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 35px 9px at 18% 35%, rgba(255,90,0,0.18) 0%, transparent 100%),
+    radial-gradient(ellipse 48px 11px at 52% 55%, rgba(255,70,0,0.14) 0%, transparent 100%),
+    radial-gradient(ellipse 28px 7px at 82% 28%, rgba(255,90,0,0.18) 0%, transparent 100%);
+}
+
+/* ── Crack lines ── */
+.l5i-crack {
+  position: absolute;
+  background: #ff3300;
+  box-shadow: 0 0 6px rgba(255,80,0,0.8);
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 0.18s ease-out, opacity 0.1s ease;
+}
+.l5i-ground.cracked .l5i-crack {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.l5i-ck-a {
+  top: 0; left: calc(50% - 2px);
+  width: 3px; height: 75%;
+  transform: scaleY(0) rotate(7deg);
+  transition-delay: 0s;
+  transition-duration: 0.2s;
+}
+.l5i-ck-b {
+  top: 0; left: calc(50% - 28px);
+  width: 3px; height: 60%;
+  transform: scaleY(0) rotate(-18deg);
+  transition-delay: 0.04s;
+  transition-duration: 0.22s;
+}
+.l5i-ck-c {
+  top: 0; left: calc(50% + 22px);
+  width: 2px; height: 55%;
+  transform: scaleY(0) rotate(26deg);
+  transition-delay: 0.07s;
+  transition-duration: 0.2s;
+}
+.l5i-ck-d {
+  top: 0; left: calc(50% - 14px);
+  width: 2px; height: 45%;
+  transform: scaleY(0) rotate(-10deg);
+  transition-delay: 0.1s;
+  transition-duration: 0.18s;
+}
+.l5i-ground.cracked .l5i-ck-a { transform: scaleY(1) rotate(7deg); }
+.l5i-ground.cracked .l5i-ck-b { transform: scaleY(1) rotate(-18deg); }
+.l5i-ground.cracked .l5i-ck-c { transform: scaleY(1) rotate(26deg); }
+.l5i-ground.cracked .l5i-ck-d { transform: scaleY(1) rotate(-10deg); }
+
+/* ── Hole ── */
+.l5i-hole {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%) scaleX(0) scaleY(0);
+  transform-origin: bottom center;
+  width: 140px; height: 90px;
+  background: radial-gradient(ellipse at 50% 70%, #000 0%, #1a0000 75%);
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  border: 2px solid #ff2200;
+  box-shadow: 0 0 24px rgba(255,40,0,0.7), inset 0 0 30px rgba(0,0,0,0.9);
+  transition: transform 0.45s cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+.l5i-ground.broken .l5i-hole {
+  transform: translateX(-50%) scaleX(1) scaleY(1);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   IMPACT DUST
+════════════════════════════════════════════════════════ */
+
+.l5i-dust {
+  position: absolute;
+  bottom: 20%;
+  left: calc(50% - 90px);
+  width: 180px; height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(210,110,50,0.85) 0%, rgba(160,60,20,0.45) 55%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 28;
+}
+.l5i-dust.active {
+  animation: l5iDust 0.85s ease-out forwards;
+}
+@keyframes l5iDust {
+  0%   { transform: scale(0.1) translateY(0);    opacity: 1; }
+  35%  { transform: scale(1.6) translateY(-14px); opacity: 0.85; }
+  100% { transform: scale(3.2) translateY(-40px); opacity: 0; }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   BIG HAMMER  (inside .l5i-monster, moves with it)
+════════════════════════════════════════════════════════ */
+
+.l5i-hammer {
+  position: absolute;
+  right: -18px;
+  top: 5px;
+  transform-origin: bottom center;
+  transform: rotate(-80deg) scale(0);
+  opacity: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+.l5i-hammer.raised {
+  animation: l5iHammerRaise 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.l5i-hammer.slammed {
+  animation: l5iHammerSlam 0.45s cubic-bezier(0.1, 0.8, 0.2, 1.3) forwards !important;
+}
+@keyframes l5iHammerRaise {
+  from { transform: rotate(-80deg) scale(0);    opacity: 0; }
+  to   { transform: rotate(-155deg) scale(2.2); opacity: 1; }
+}
+@keyframes l5iHammerSlam {
+  0%   { transform: rotate(-155deg) scale(2.2); opacity: 1; }
+  55%  { transform: rotate(-15deg)  scale(2.6); opacity: 1; }
+  80%  { transform: rotate(5deg)    scale(2.4); opacity: 0.7; }
+  100% { transform: rotate(0deg)    scale(0);   opacity: 0; }
+}
+
+/* Hammer head */
+.l5i-hh {
+  width: 72px; height: 46px;
+  background: linear-gradient(160deg, #d0d0d0 0%, #999 45%, #666 100%);
+  border-radius: 6px 6px 4px 4px;
+  border: 2px solid #444;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.25);
+}
+/* Handle */
+.l5i-hn {
+  width: 13px; height: 108px;
+  background: linear-gradient(180deg, #8B4513 0%, #6B3410 55%, #4a2008 100%);
+  border-radius: 5px 5px 3px 3px;
+  margin: 0 auto;
+  border: 1.5px solid #3a1a04;
+  box-shadow: 1px 0 4px rgba(0,0,0,0.4);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   GREEN MONSTER CHARACTER
+════════════════════════════════════════════════════════ */
+
+.l5i-monster {
+  position: absolute;
+  bottom: 20%;
+  left: calc(50% - 52px); /* center resting position */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 30;
+  filter: drop-shadow(0 8px 18px rgba(0,200,80,0.4));
+}
+
+/* Phase 0: hidden off-screen left */
+.l5i-monster.offscreen {
+  transform: translateX(-130vw);
+}
+
+/* Phase 1: walk animation — moves from off-screen left to centre */
+.l5i-monster.walking {
+  animation: l5iMonsterWalk 1.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes l5iMonsterWalk {
+  from { transform: translateX(-130vw); }
+  to   { transform: translateX(0); }
+}
+
+/* Phase 2–4: gentle idle bob */
+.l5i-monster.arrived {
+  animation: l5iMonsterBob 2.4s ease-in-out infinite;
+}
+@keyframes l5iMonsterBob {
+  0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+  50%      { transform: translateY(-9px) rotate(0.5deg); }
+}
+
+/* Phase 5: fall through crack */
+.l5i-monster.falling {
+  animation: l5iMonsterFall 0.75s ease-in forwards !important;
+}
+@keyframes l5iMonsterFall {
+  0%   { transform: translateY(0)    scale(1);   opacity: 1; }
+  45%  { transform: translateY(40px) scale(0.65); opacity: 1; }
+  100% { transform: translateY(180px) scale(0.08); opacity: 0; }
+}
+
+/* Walking: leg + arm swing animations */
+.l5i-monster.walking .l5i-m-al { animation: l5iArmL 0.38s ease-in-out infinite alternate; }
+.l5i-monster.walking .l5i-m-ar { animation: l5iArmR 0.38s ease-in-out infinite alternate; }
+@keyframes l5iArmL {
+  from { transform: rotate(28deg); }
+  to   { transform: rotate(-14deg); }
+}
+@keyframes l5iArmR {
+  from { transform: rotate(-14deg); }
+  to   { transform: rotate(28deg); }
+}
+.l5i-monster.walking .l5i-m-ll { animation: l5iLegL 0.38s ease-in-out infinite alternate; }
+.l5i-monster.walking .l5i-m-lr { animation: l5iLegR 0.38s ease-in-out infinite alternate; }
+@keyframes l5iLegL {
+  from { transform: rotate(-22deg); }
+  to   { transform: rotate(22deg); }
+}
+@keyframes l5iLegR {
+  from { transform: rotate(22deg); }
+  to   { transform: rotate(-22deg); }
+}
+
+/* Hammer-up pose: arms raise */
+.l5i-monster.hammer-up .l5i-m-al { animation: none !important; transform: rotate(-145deg); }
+.l5i-monster.hammer-up .l5i-m-ar { animation: none !important; transform: rotate(-55deg); }
+
+/* ── Monster Head ── */
+.l5i-mh {
+  position: relative;
+  width: 96px; height: 82px;
+  background: linear-gradient(180deg, #1a8844 0%, #136633 60%, #0e4d26 100%);
+  border-radius: 45% 45% 35% 35%;
+  border: 2px solid #0a3018;
+  z-index: 2;
+}
+
+/* Eyes */
+.l5i-m-eye {
+  position: absolute;
+  top: 22px;
+  width: 18px; height: 20px;
+  background: #ffffcc;
+  border-radius: 50%;
+  border: 2px solid #0a3018;
+}
+.l5i-m-el { left: 14px; }
+.l5i-m-er { right: 14px; }
+.l5i-m-pu {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 9px; height: 11px;
+  background: #110033;
+  border-radius: 50%;
+}
+
+/* Eyebrows */
+.l5i-m-brow {
+  position: absolute;
+  top: 13px;
+  width: 22px; height: 4px;
+  background: #0a3018;
+  border-radius: 2px;
+}
+.l5i-m-bl { left: 12px; transform: rotate(-14deg); }
+.l5i-m-br { right: 12px; transform: rotate(14deg); }
+
+/* Eyebrows angle more on hammer-up (determined look) */
+.l5i-monster.hammer-up .l5i-m-bl { transform: rotate(-28deg); }
+.l5i-monster.hammer-up .l5i-m-br { transform: rotate(28deg); }
+
+/* Mouth */
+.l5i-m-mouth {
+  position: absolute;
+  bottom: 9px; left: 50%;
+  transform: translateX(-50%);
+  width: 38px; height: 14px;
+  background: #005518;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+  transition: background 0.2s ease, height 0.2s ease;
+}
+.l5i-m-mouth.open {
+  background: #cc1100;
+  height: 22px;
+}
+
+/* Fangs */
+.l5i-m-fang {
+  position: absolute;
+  top: 0;
+  width: 9px; height: 11px;
+  background: #fffee0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.l5i-m-fl { left: 5px; }
+.l5i-m-fr { right: 5px; }
+
+/* Nostrils */
+.l5i-m-ns {
+  position: absolute;
+  bottom: 24px;
+  width: 5px; height: 4px;
+  background: #0a3018;
+  border-radius: 50%;
+}
+.l5i-m-nsl { left: 28px; }
+.l5i-m-nsr { right: 28px; }
+
+/* ── Monster Body ── */
+.l5i-mb-wrap {
+  display: flex;
+  align-items: center;
+  margin-top: -3px;
+  position: relative;
+  z-index: 1;
+}
+
+.l5i-m-torso {
+  width: 84px; height: 64px;
+  background: linear-gradient(180deg, #1a8844 0%, #136633 60%, #0e5028 100%);
+  border-radius: 20% 20% 25% 25%;
+  border: 2px solid #0a3018;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scale markings */
+.l5i-m-sc {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.18);
+}
+.l5i-sc1 { width: 24px; height: 12px; top: 9px;  left: 10px; }
+.l5i-sc2 { width: 20px; height: 11px; top: 9px;  right: 10px; }
+.l5i-sc3 { width: 22px; height: 12px; bottom: 14px; left: 50%; transform: translateX(-50%); }
+
+/* Arms */
+.l5i-m-arm {
+  width: 19px; height: 50px;
+  background: linear-gradient(180deg, #1a8844 0%, #136633 100%);
+  border-radius: 9px;
+  border: 2px solid #0a3018;
+  transform-origin: top center;
+  transition: transform 0.3s ease;
+}
+.l5i-m-al { transform: rotate(18deg);  margin-right: -5px; }
+.l5i-m-ar { transform: rotate(-18deg); margin-left: -5px; }
+
+/* Tail */
+.l5i-m-tail {
+  align-self: flex-end;
+  margin-right: 62px;
+  margin-top: -16px;
+  width: 0; height: 0;
+  border-left: 18px solid transparent;
+  border-top: 30px solid #136633;
+  border-radius: 0 0 5px 0;
+}
+
+/* Legs */
+.l5i-m-legs {
+  display: flex;
+  gap: 10px;
+  margin-top: -3px;
+}
+.l5i-m-leg {
+  width: 26px; height: 38px;
+  background: linear-gradient(180deg, #136633 0%, #0e4d26 100%);
+  border-radius: 4px 4px 10px 10px;
+  border: 2px solid #0a3018;
+  transform-origin: top center;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   SPEECH BUBBLE
+════════════════════════════════════════════════════════ */
+
+.l5i-bubble {
+  position: absolute;
+  /* sits above the monster's head once it arrives at centre */
+  bottom: calc(20% + 210px);
+  left: calc(50% + 30px);
+  background: #fff;
+  border: 3px solid #111;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.3rem, 2.8vw, 2.1rem);
+  color: #111;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 45;
+  box-shadow: 3px 3px 0 #111;
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity   0.2s ease;
+}
+
+/* Tail pointing down-left toward monster head */
+.l5i-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -17px; left: 22%;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 17px solid #111;
+}
+.l5i-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -12px; left: calc(22% + 3px);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 13px solid #fff;
+  z-index: 1;
+}
+
+.l5i-bubble.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   LEVEL TITLE CARD
+════════════════════════════════════════════════════════ */
+
 .l5i-title-card {
   position: absolute;
   right: 5%; top: 50%;
-  transform: translateY(-50%) translateX(60px);
+  transform: translateY(-50%) translateX(65px);
   opacity: 0;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
   text-align: right;
   pointer-events: none;
+  z-index: 50;
 }
 .l5i-title-card.visible {
   opacity: 1;
   transform: translateY(-50%) translateX(0);
 }
+
 .l5i-tc-eyebrow {
   font-family: 'Bangers', cursive;
-  font-size: clamp(1rem, 2vw, 1.4rem);
-  color: rgba(255,255,255,0.6);
-  letter-spacing: 6px;
+  font-size: clamp(0.95rem, 2vw, 1.4rem);
+  color: rgba(255,140,40,0.8);
+  letter-spacing: 7px;
   margin: 0 0 6px;
+  text-shadow: 0 0 12px rgba(255,80,0,0.6);
 }
 .l5i-tc-title {
   font-family: 'Bangers', cursive;
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
-  color: #fff;                /* TODO: pick accent color for Level 5 */
-  text-shadow: 0 0 20px rgba(255,255,255,0.5);
+  font-size: clamp(2.3rem, 5.8vw, 4.4rem);
+  color: #ff3300;
+  text-shadow:
+    0 0 18px #ff6600,
+    0 0 48px rgba(255,80,0,0.45),
+    2px 2px 0 #880000;
   letter-spacing: 4px;
   margin: 0 0 10px;
+  animation: l5iTitlePulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes l5iTitlePulse {
+  from { text-shadow: 0 0 18px #ff6600, 0 0 48px rgba(255,80,0,0.45), 2px 2px 0 #880000; }
+  to   { text-shadow: 0 0 28px #ff8800, 0 0 72px rgba(255,110,0,0.65), 2px 2px 0 #aa0000; }
 }
 .l5i-tc-hint {
   font-family: 'Bangers', cursive;
-  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
-  color: rgba(255,255,255,0.5);
+  font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+  color: rgba(255,140,50,0.55);
   letter-spacing: 2px;
   margin: 0;
 }
-
-/* TODO: add all scene-specific styles below */
