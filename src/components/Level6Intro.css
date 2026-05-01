@@ -1,0 +1,611 @@
+/* ═══════════════════════════════════════════════════════
+   LEVEL 6 INTRO — The Gates of Hell
+═══════════════════════════════════════════════════════ */
+
+.l6i-scene {
+  position: fixed;
+  inset: 0;
+  background: #020005;
+  overflow: hidden;
+}
+.l6i-fade  { animation: l6iFadeOut 0.8s ease-in forwards; }
+.l6i-shake { animation: l6iShake 0.5s ease-out; }
+@keyframes l6iFadeOut { to { opacity: 0; } }
+@keyframes l6iShake {
+  0%,100% { transform: translate(0,0); }
+  12%     { transform: translate(-9px, 5px); }
+  26%     { transform: translate(9px, -7px); }
+  40%     { transform: translate(-7px, 4px); }
+  55%     { transform: translate(8px, -4px); }
+  70%     { transform: translate(-4px, 3px); }
+  85%     { transform: translate(5px, -2px); }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   BACKGROUND
+════════════════════════════════════════════════════════ */
+
+.l6i-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 110%, #5a0000 0%, #2a0008 18%, #0d0002 42%, transparent 65%),
+    radial-gradient(ellipse at 10% 90%,  rgba(255,60,0,0.3) 0%, transparent 30%),
+    radial-gradient(ellipse at 90% 85%,  rgba(220,40,0,0.25) 0%, transparent 28%),
+    radial-gradient(ellipse at 50% 8%,   rgba(60,0,20,0.95) 0%, transparent 60%),
+    linear-gradient(180deg, #0a0002 0%, #160004 35%, #250006 68%, #380008 100%);
+  pointer-events: none;
+}
+.l6i-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 1.5px at 8%  38%, rgba(255,120,0,0.8) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 22% 24%, rgba(255,170,0,0.6) 0%, transparent 100%),
+    radial-gradient(circle 2px  at 38% 48%, rgba(255,80,0,0.75) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 54% 20%, rgba(255,140,0,0.5) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 68% 35%, rgba(255,100,0,0.8) 0%, transparent 100%),
+    radial-gradient(circle 2px  at 84% 28%, rgba(255,120,0,0.65) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 4%  62%, rgba(255,70,0,0.45) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 32% 68%, rgba(255,160,0,0.55) 0%, transparent 100%),
+    radial-gradient(circle 1px  at 62% 55%, rgba(255,90,0,0.7) 0%, transparent 100%),
+    radial-gradient(circle 2px  at 91% 50%, rgba(255,70,0,0.45) 0%, transparent 100%);
+  background-repeat: no-repeat;
+  animation: l6iEmber 2.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes l6iEmber {
+  from { transform: translateY(0);    opacity: 0.6; }
+  to   { transform: translateY(-11px); opacity: 1; }
+}
+
+.l6i-lava-glow {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 30%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255,70,0,0.5) 0%, rgba(180,20,0,0.22) 45%, transparent 72%);
+  animation: l6iLavaGlow 2.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes l6iLavaGlow {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   FIRE PILLARS
+════════════════════════════════════════════════════════ */
+
+.l6i-fire {
+  position: absolute;
+  bottom: 38%;
+  border-radius: 50% 50% 22% 22% / 70% 70% 30% 30%;
+  pointer-events: none;
+  animation: l6iFlicker 0.55s ease-in-out infinite alternate;
+}
+@keyframes l6iFlicker {
+  from { transform: scaleX(0.85) scaleY(0.9)  rotate(-2deg); opacity: 0.7; }
+  to   { transform: scaleX(1.15) scaleY(1.14) rotate(2deg);  opacity: 1; }
+}
+.l6i-fa { left: 2%;   width: 50px; height: 140px; background: linear-gradient(180deg,transparent 0%,#ffee00 12%,#ff8800 48%,#cc2200 80%,transparent 100%); filter: blur(1.5px); animation-duration:0.60s; }
+.l6i-fb { left: 14%;  width: 30px; height: 70px;  background: linear-gradient(180deg,transparent 0%,#ff9900 28%,#cc2200 72%,transparent 100%); filter: blur(0.5px); animation-duration:0.40s; animation-delay:0.12s; }
+.l6i-fc { left: 4%;   width: 68px; height: 200px; background: linear-gradient(180deg,transparent 0%,#ffcc00 8%,#ff5500 36%,#bb1100 68%,transparent 100%); filter: blur(3px); opacity:0.6; animation-duration:0.70s; animation-delay:0.05s; }
+.l6i-fd { right: 7%;  width: 46px; height: 120px; background: linear-gradient(180deg,transparent 0%,#ffdd00 20%,#ff7700 55%,#cc2200 80%,transparent 100%); filter: blur(0.8px); animation-duration:0.50s; animation-delay:0.18s; }
+.l6i-fe { right: 18%; width: 36px; height: 90px;  background: linear-gradient(180deg,transparent 0%,#ffaa00 28%,#cc3300 70%,transparent 100%); filter: blur(0.5px); animation-duration:0.44s; animation-delay:0.08s; }
+
+
+/* ════════════════════════════════════════════════════════
+   ROCK SPIRES (background silhouette)
+════════════════════════════════════════════════════════ */
+
+.l6i-spires {
+  position: absolute;
+  bottom: 37%;
+  background: linear-gradient(180deg, #0e0202 0%, #060000 100%);
+  pointer-events: none;
+}
+.l6i-spires-l {
+  left: 0;
+  width: 26%; height: 24%;
+  clip-path: polygon(0% 100%, 0% 62%, 8% 18%, 18% 58%, 28% 8%, 40% 52%, 52% 22%, 62% 48%, 74% 10%, 86% 44%, 96% 28%, 100% 40%, 100% 100%);
+}
+.l6i-spires-r {
+  right: 0;
+  width: 26%; height: 24%;
+  clip-path: polygon(0% 40%, 4% 28%, 14% 44%, 26% 10%, 38% 48%, 48% 22%, 60% 52%, 72% 8%, 82% 58%, 92% 18%, 100% 62%, 100% 100%, 0% 100%);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   LAVA RIVER
+════════════════════════════════════════════════════════ */
+
+.l6i-river {
+  position: absolute;
+  bottom: 18%; left: 0; right: 0;
+  height: 20%;
+  overflow: hidden;
+}
+.l6i-river-flow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ff7700 0%, #cc2200 40%, #ff5500 70%, #aa1800 100%);
+  animation: l6iRiverFlow 1.5s linear infinite;
+}
+@keyframes l6iRiverFlow {
+  from { background-position: 0 0; }
+  to   { background-position: 80px 0; }
+}
+.l6i-rwave {
+  position: absolute;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,200,0,0.35);
+  animation: l6iWave 1.8s ease-in-out infinite;
+}
+.l6i-rw1 { top: 25%; left: 10%; width: 14%; animation-duration:1.6s; animation-delay:0s; }
+.l6i-rw2 { top: 55%; left: 38%; width: 18%; animation-duration:2.0s; animation-delay:0.4s; }
+.l6i-rw3 { top: 35%; left: 68%; width: 12%; animation-duration:1.7s; animation-delay:0.7s; }
+@keyframes l6iWave {
+  0%,100% { opacity:0.3; transform:translateX(0)   scaleY(1); }
+  50%     { opacity:0.8; transform:translateX(20px) scaleY(1.5); }
+}
+
+/* River banks */
+.l6i-bank {
+  position: absolute;
+  left: 0; right: 0;
+  pointer-events: none;
+}
+.l6i-bank-top {
+  bottom: 38%;
+  height: 4%;
+  background: linear-gradient(180deg, #2e0a00 0%, #1e0400 100%);
+  border-bottom: 2px solid #6b1800;
+  clip-path: polygon(0% 0%, 4% 40%, 9% 0%, 15% 60%, 22% 20%, 30% 55%, 38% 10%, 47% 50%, 55% 15%, 63% 55%, 71% 25%, 79% 58%, 87% 12%, 94% 48%, 100% 20%, 100% 100%, 0% 100%);
+}
+.l6i-bank-bot {
+  bottom: 14%;
+  height: 5%;
+  background: linear-gradient(0deg, #1e0400 0%, #2e0a00 100%);
+  border-top: 2px solid #4a1200;
+  clip-path: polygon(0% 100%, 3% 50%, 8% 90%, 16% 40%, 24% 80%, 33% 45%, 42% 85%, 52% 35%, 61% 78%, 70% 42%, 78% 80%, 86% 38%, 93% 72%, 100% 50%, 100% 0%, 0% 0%);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   GATES OF HELL
+════════════════════════════════════════════════════════ */
+
+.l6i-gate-wrap {
+  position: absolute;
+  right: 4%; bottom: 16%;
+  width: 24%; height: 76%;
+}
+
+/* Stone arch above doors */
+.l6i-gate-arch {
+  position: absolute;
+  top: -5%; left: -6%; right: -6%;
+  height: 14%;
+  background: linear-gradient(180deg, #1e0f04 0%, #140a02 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border: 4px solid #3a1a00;
+  border-bottom: none;
+  box-shadow: 0 -8px 24px rgba(255,60,0,0.3), inset 0 4px 12px rgba(0,0,0,0.6);
+}
+.l6i-gate-arch::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border: 3px solid #5a2800;
+  border-bottom: none;
+  opacity: 0.5;
+}
+
+/* Flanking stone pillars */
+.l6i-gate-side {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 10%;
+  background: linear-gradient(90deg, #150800 0%, #250e02 50%, #150800 100%);
+  border: 2px solid #2a1200;
+}
+.l6i-gs-l { left: -11%; }
+.l6i-gs-r { right: -11%; }
+
+/* Hellfire glow behind the doors */
+.l6i-hell-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,60,0,0.18) 0%, transparent 70%);
+  transition: background 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.l6i-hell-glow.burst {
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,150,0,1) 0%, rgba(255,50,0,0.9) 25%, rgba(200,20,0,0.6) 55%, transparent 80%);
+  animation: l6iHellBurst 0.5s ease-out forwards;
+}
+@keyframes l6iHellBurst {
+  0%   { transform: scale(0.5); opacity: 0.5; }
+  40%  { transform: scale(2.5); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0.85; }
+}
+
+/* Iron doors */
+.l6i-door {
+  position: absolute;
+  bottom: 0;
+  width: 49%; height: 100%;
+  background: linear-gradient(180deg, #1c1006 0%, #100802 60%, #0a0501 100%);
+  border: 3px solid #3a2000;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 0 10px rgba(255,50,0,0.15);
+  z-index: 2;
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.5, 1);
+}
+.l6i-door-l {
+  left: 1%;
+  transform-origin: left center;
+  border-right: none;
+}
+.l6i-door-r {
+  right: 1%;
+  transform-origin: right center;
+  border-left: none;
+}
+.l6i-door-l.open { transform: perspective(500px) rotateY(-72deg); }
+.l6i-door-r.open { transform: perspective(500px) rotateY(72deg); }
+
+/* Door raised panels */
+.l6i-dp {
+  position: absolute;
+  left: 12%; right: 12%;
+  background: linear-gradient(180deg, #221408 0%, #160c04 100%);
+  border: 2px solid #3a2000;
+  border-radius: 2px;
+}
+.l6i-dp-t { top:   6%; height: 38%; }
+.l6i-dp-b { bottom:6%; height: 48%; }
+
+/* Iron rivets */
+.l6i-drv {
+  position: absolute;
+  width: 9px; height: 9px;
+  background: radial-gradient(circle at 35% 35%, #5a3a10, #2a1400);
+  border-radius: 50%;
+  border: 1.5px solid #1a0c02;
+}
+.l6i-drv-1 { top: 5%;  left: 6%; }
+.l6i-drv-2 { top: 5%;  right: 6%; }
+.l6i-drv-3 { bottom: 5%; left: 6%; }
+.l6i-drv-4 { bottom: 5%; right: 6%; }
+
+/* Door ring handles */
+.l6i-dring {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px; height: 22px;
+  border: 3px solid #5a3000;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Impact flash when boat hits */
+.l6i-impact {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255,200,50,1) 0%, rgba(255,80,0,0.8) 30%, rgba(200,20,0,0.4) 60%, transparent 80%);
+  z-index: 20;
+  animation: l6iImpact 0.35s ease-out forwards;
+}
+.l6i-impact.faded { animation: l6iImpactFade 0.4s ease-out forwards; }
+@keyframes l6iImpact {
+  0%   { transform: scale(0.2); opacity: 0; }
+  40%  { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(1.0); opacity: 1; }
+}
+@keyframes l6iImpactFade {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   BOAT + VESSEL
+════════════════════════════════════════════════════════ */
+
+.l6i-vessel {
+  position: absolute;
+  bottom: 34%;
+  left: -38%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+}
+.l6i-vessel.sailing  { left: 22%; transition: left 1500ms cubic-bezier(0.3,0,0.6,1); }
+.l6i-vessel.speeding { left: 53%; transition: left 1150ms cubic-bezier(0.7,0,1,0.4); transform: rotate(-4deg); }
+.l6i-vessel.smashed  { left: 55%; transition: none; transform: rotate(14deg) translateY(5px); }
+
+/* Speed lines behind vessel when speeding */
+.l6i-sl {
+  position: absolute;
+  right: 100%;
+  height: 3px;
+  background: linear-gradient(to left, rgba(255,200,50,0.8), transparent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.l6i-sl1 { top: 30%; width: 80px; animation: l6iSpeedLine 0.18s linear infinite; }
+.l6i-sl2 { top: 50%; width: 55px; animation: l6iSpeedLine 0.18s linear infinite 0.06s; }
+.l6i-sl3 { top: 65%; width: 90px; animation: l6iSpeedLine 0.18s linear infinite 0.03s; }
+.l6i-sl4 { top: 20%; width: 45px; animation: l6iSpeedLine 0.18s linear infinite 0.09s; }
+@keyframes l6iSpeedLine {
+  from { opacity: 1; transform: scaleX(1); }
+  to   { opacity: 0; transform: scaleX(0.3); }
+}
+
+/* Boat hull */
+.l6i-boat {
+  position: relative;
+  width: 200px;
+  z-index: 2;
+}
+.l6i-boat-body {
+  width: 200px; height: 46px;
+  background: linear-gradient(180deg, #5a2e08 0%, #3d1e04 55%, #2a1202 100%);
+  border-radius: 8px 8px 30px 30px;
+  border: 3px solid #1e0e02;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+}
+/* Prow (pointed front) */
+.l6i-boat-prow {
+  position: absolute;
+  top: 10px; right: -22px;
+  width: 0; height: 0;
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+  border-left: 22px solid #3d1e04;
+}
+/* Stern */
+.l6i-boat-stern {
+  position: absolute;
+  top: 8px; left: -8px;
+  width: 12px; height: 28px;
+  background: #2a1202;
+  border-radius: 4px 0 0 8px;
+  border-left: 2px solid #1e0e02;
+}
+/* Top rail */
+.l6i-boat-rail {
+  position: absolute;
+  top: -4px; left: 4px; right: 18px;
+  height: 6px;
+  background: linear-gradient(180deg, #7a4010 0%, #5a2e08 100%);
+  border-radius: 3px;
+  border: 1.5px solid #2a1202;
+}
+/* Deck planks */
+.l6i-boat-plank {
+  position: absolute;
+  top: 4px; height: 2px;
+  background: rgba(255,180,80,0.25);
+  border-radius: 1px;
+}
+.l6i-bp1 { left: 20px; width: 50px; }
+.l6i-bp2 { left: 80px; width: 60px; }
+.l6i-bp3 { left: 150px; width: 30px; }
+/* Wake behind the boat */
+.l6i-wake {
+  position: absolute;
+  bottom: -8px; left: -20px;
+  width: 60px; height: 10px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,150,50,0.45) 0%, transparent 75%);
+  border-radius: 50%;
+  animation: l6iWake 0.6s ease-in-out infinite alternate;
+}
+@keyframes l6iWake {
+  from { transform: scaleX(0.8); opacity: 0.4; }
+  to   { transform: scaleX(1.3); opacity: 0.7; }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   MONSTER CHARACTER (on the boat)
+════════════════════════════════════════════════════════ */
+
+.l6i-monster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -2px;
+  z-index: 3;
+  filter: drop-shadow(0 6px 14px rgba(0,180,60,0.35));
+  animation: l6iMonsterBob 1.8s ease-in-out infinite;
+}
+@keyframes l6iMonsterBob {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-5px); }
+}
+.l6i-monster.hyped { animation: l6iMonsterHype 0.22s ease-in-out infinite alternate; }
+@keyframes l6iMonsterHype {
+  from { transform: translateY(0)  rotate(-3deg) scale(1.04); }
+  to   { transform: translateY(-7px) rotate(3deg) scale(0.96); }
+}
+
+/* Head */
+.l6i-mh {
+  position: relative;
+  width: 72px; height: 60px;
+  background: linear-gradient(180deg, #1a8844 0%, #136633 60%, #0e4d26 100%);
+  border-radius: 45% 45% 36% 36%;
+  border: 2px solid #0a3018;
+}
+.l6i-mhorn {
+  position: absolute;
+  top: -18px;
+  width: 12px; height: 20px;
+  background: linear-gradient(to top, #8b3a00, #cc5500);
+  clip-path: polygon(20% 100%, 0 0, 100% 20%);
+}
+.l6i-mhorn-l { left: 12px; transform: rotate(-12deg); transform-origin: bottom center; }
+.l6i-mhorn-r { right: 12px; transform: rotate(12deg); transform-origin: bottom center; }
+.l6i-mbrow {
+  position: absolute;
+  top: 10px;
+  width: 16px; height: 3px;
+  background: #0a3018;
+  border-radius: 1.5px;
+}
+.l6i-mbrow-l { left: 9px;  transform: rotate(-14deg); }
+.l6i-mbrow-r { right: 9px; transform: rotate(14deg); }
+.l6i-meye {
+  position: absolute;
+  top: 17px;
+  width: 14px; height: 15px;
+  background: #ffffcc;
+  border-radius: 50%;
+  border: 1.5px solid #0a3018;
+}
+.l6i-meye-l { left: 10px; }
+.l6i-meye-r { right: 10px; }
+.l6i-mpup {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 7px; height: 9px;
+  background: #110033;
+  border-radius: 50%;
+}
+.l6i-mnos {
+  position: absolute;
+  bottom: 17px;
+  width: 4px; height: 3px;
+  background: #0a3018;
+  border-radius: 50%;
+}
+.l6i-mnos-l { left: 21px; }
+.l6i-mnos-r { right: 21px; }
+.l6i-mmou {
+  position: absolute;
+  bottom: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 28px; height: 10px;
+  background: #005518;
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+  transition: height 0.2s, background 0.2s;
+}
+.l6i-mmou.open { height: 16px; background: #cc1100; }
+.l6i-mfang {
+  position: absolute;
+  top: 0;
+  width: 7px; height: 9px;
+  background: #fffee0;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+}
+.l6i-mfang-l { left: 3px; }
+.l6i-mfang-r { right: 3px; }
+
+/* Body */
+.l6i-mbwrap { display: flex; align-items: center; margin-top: -2px; }
+.l6i-mtor {
+  width: 62px; height: 48px;
+  background: linear-gradient(180deg, #1a8844 0%, #136633 60%, #0e5028 100%);
+  border-radius: 18% 18% 24% 24%;
+  border: 2px solid #0a3018;
+  position: relative; overflow: hidden;
+}
+.l6i-msc {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.18);
+}
+.l6i-msc1 { width: 18px; height: 9px; top: 7px;  left: 7px; }
+.l6i-msc2 { width: 16px; height: 8px; top: 7px;  right: 7px; }
+.l6i-msc3 { width: 17px; height: 9px; bottom: 10px; left: 50%; transform: translateX(-50%); }
+.l6i-marm {
+  width: 14px; height: 38px;
+  background: linear-gradient(180deg, #1a8844 0%, #136633 100%);
+  border-radius: 7px;
+  border: 2px solid #0a3018;
+  transform-origin: top center;
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+}
+.l6i-marm-l { transform: rotate(20deg);  margin-right: -4px; }
+.l6i-marm-r { transform: rotate(-20deg); margin-left: -4px; }
+.l6i-marm-l.raised { transform: rotate(-120deg); }
+.l6i-marm-r.raised { transform: rotate(120deg); }
+.l6i-mtail {
+  align-self: flex-end;
+  margin-right: 48px;
+  margin-top: -12px;
+  width: 0; height: 0;
+  border-left: 14px solid transparent;
+  border-top: 22px solid #136633;
+}
+.l6i-mlegs { display: flex; gap: 8px; margin-top: -2px; }
+.l6i-mleg {
+  width: 20px; height: 28px;
+  background: linear-gradient(180deg, #136633 0%, #0e4d26 100%);
+  border-radius: 3px 3px 8px 8px;
+  border: 2px solid #0a3018;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   LEVEL TITLE CARD
+════════════════════════════════════════════════════════ */
+
+.l6i-title-card {
+  position: absolute;
+  right: 5%; top: 50%;
+  transform: translateY(-50%) translateX(55px);
+  opacity: 0;
+  transition: opacity 0.55s ease 0.2s, transform 0.55s ease 0.2s;
+  text-align: right;
+  pointer-events: none;
+  z-index: 50;
+}
+.l6i-title-card.visible {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+.l6i-tc-eye {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(0.85rem, 1.8vw, 1.3rem);
+  color: rgba(255,200,40,0.9);
+  letter-spacing: 8px;
+  margin: 0 0 6px;
+  text-shadow: 0 0 14px rgba(255,140,0,0.7);
+}
+.l6i-tc-main {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.4rem, 6.2vw, 4.8rem);
+  color: #ff1100;
+  text-shadow:
+    0 0 22px #ff4400,
+    0 0 58px rgba(255,80,0,0.5),
+    3px 3px 0 #660000;
+  letter-spacing: 3px;
+  line-height: 1.05;
+  margin: 0 0 12px;
+  animation: l6iTitlePulse 1.3s ease-in-out infinite alternate;
+}
+@keyframes l6iTitlePulse {
+  from { text-shadow: 0 0 22px #ff4400, 0 0 58px rgba(255,80,0,0.50), 3px 3px 0 #660000; }
+  to   { text-shadow: 0 0 36px #ff6600, 0 0 88px rgba(255,110,0,0.70), 3px 3px 0 #880000; }
+}
+.l6i-tc-hint {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(0.75rem, 1.4vw, 1.05rem);
+  color: rgba(255,140,50,0.5);
+  letter-spacing: 2px;
+  margin: 0;
+}

@@ -7,11 +7,13 @@ import Level4Screen from './components/Level4Screen';
 import Level4Intro  from './components/Level4Intro';
 import Level5Intro  from './components/Level5Intro';
 import Level5Screen from './components/Level5Screen';
+import Level6Intro  from './components/Level6Intro';
+import Level6Screen from './components/Level6Screen';
 import './App.css';
 
 /* DEV ONLY — remove before ship */
 function DevPanel({ setScreen }) {
-  const levels = ['intro','level1','level2','level3','level4intro','level4','level5intro','level5'];
+  const levels = ['intro','level1','level2','level3','level4intro','level4','level5intro','level5','level6intro','level6'];
   return (
     <div style={{
       position:'fixed', bottom:10, right:10, zIndex:9999,
@@ -68,7 +70,16 @@ function App() {
       {screen === 'level5' && (
         <Level5Screen
           onBack={() => setScreen('intro')}
-          onLevelComplete={() => setScreen('intro')} // TODO: wire to credits / win screen
+          onLevelComplete={() => setScreen('level6intro')}
+        />
+      )}
+      {screen === 'level6intro' && (
+        <Level6Intro onComplete={() => setScreen('level6')} />
+      )}
+      {screen === 'level6' && (
+        <Level6Screen
+          onBack={() => setScreen('intro')}
+          onLevelComplete={() => setScreen('intro')}
         />
       )}
     </div>

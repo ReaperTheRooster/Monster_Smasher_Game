@@ -204,6 +204,10 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
   useEffect(() => {
     if (showIntro) return;
     const tick = () => {
+      if (livesRef.current <= 0 && !levelClearRef.current) {
+        rafRef.current = requestAnimationFrame(tick);
+        return;
+      }
       const k = keysRef.current;
       let { x, y } = playerRef.current;
       if (k['ArrowLeft'])  x = Math.max(4,  x - 0.88);
@@ -237,7 +241,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
 
       if (e.code === 'Space') {
         e.preventDefault();
-        if (cooldownRef.current || showIntro) return;
+        if (cooldownRef.current || showIntro || livesRef.current <= 0) return;
         cooldownRef.current = true;
         setIsAttacking(true);
         sfxSmash();

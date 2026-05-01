@@ -19,7 +19,7 @@ function makeMonster() {
   };
 }
 
-export default function Level4Screen({ onBack }) {
+export default function Level4Screen({ onBack, onLevelComplete }) {
   const [score,        setScore]        = useState(0);
   const [killCount,    setKillCount]    = useState(0);
   const [lives,        setLives]        = useState(3);
@@ -95,6 +95,10 @@ export default function Level4Screen({ onBack }) {
   // Main game loop — player movement + enemy chase + bullet movement
   useEffect(() => {
     const tick = () => {
+      if (livesRef.current <= 0 && !clearRef.current) {
+        rafRef.current = requestAnimationFrame(tick);
+        return;
+      }
       const k = keysRef.current;
       let { x, y } = playerRef.current;
       if (k['ArrowLeft'])  { x = Math.max(4,  x - 0.68); playerDirRef.current = -1; setPlayerDir(-1); }
@@ -183,7 +187,7 @@ export default function Level4Screen({ onBack }) {
   useEffect(() => {
 
     const fireBullet = () => {
-      if (!spaceHeldRef.current || clearRef.current) return;
+      if (!spaceHeldRef.current || clearRef.current || livesRef.current <= 0) return;
       sfxShoot();
       const { x: px, y: py } = playerRef.current;
       const vx = playerDirRef.current * 1.4;
@@ -480,7 +484,7 @@ export default function Level4Screen({ onBack }) {
             <div className="l4-vc-endscreen">
               <div className="l4-bye-text">BYE BYE<br />SHIT BAG</div>
               <div className="l4-vc-done">
-                <button className="ov-btn" onClick={onBack}>Back to Menu</button>
+                <button className="ov-btn" onClick={onLevelComplete}>Next Level →</button>
               </div>
             </div>
           )}
