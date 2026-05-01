@@ -1,0 +1,105 @@
+/* ═══════════════════════════════════════════════════════
+   ENDING SCREEN — skeleton styles
+═══════════════════════════════════════════════════════ */
+
+.end-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  overflow: hidden;
+  background: #000;
+}
+
+/* ── Background placeholder ── */
+.end-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #000 0%, #0a0010 100%);
+  /* Replace/extend this with ending art later */
+}
+
+/* ── Title block ── */
+.end-title-wrap {
+  position: relative;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.end-title-wrap.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.end-eyebrow {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  letter-spacing: 4px;
+  color: #ff4400;
+  margin: 0 0 6px;
+}
+.end-main {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(3rem, 10vw, 7rem);
+  color: #fff;
+  letter-spacing: 6px;
+  margin: 0;
+  text-shadow: 0 0 30px rgba(255,100,0,0.6);
+}
+.end-sub {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  color: rgba(255,200,120,0.8);
+  letter-spacing: 2px;
+  margin: 8px 0 0;
+}
+
+/* ── Body / story text ── */
+.end-body {
+  position: relative;
+  max-width: 600px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.end-body.visible { opacity: 1; }
+
+/* ── Credits ── */
+.end-credits {
+  position: relative;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.end-credits.visible { opacity: 1; }
+
+/* ── Play again button ── */
+.end-restart-btn {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  letter-spacing: 3px;
+  color: #fff;
+  background: #cc0000;
+  border: 3px solid #ff2200;
+  border-radius: 8px;
+  padding: 12px 36px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,30,0,0.5);
+  transition: background 0.2s, transform 0.15s;
+}
+.end-restart-btn:hover {
+  background: #ff1100;
+  transform: scale(1.06);
+}
+
+/* ── Placeholder text (remove when filling in content) ── */
+.end-placeholder {
+  color: rgba(255,255,255,0.3);
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-style: italic;
+}
