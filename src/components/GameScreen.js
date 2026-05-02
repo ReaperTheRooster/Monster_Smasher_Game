@@ -42,7 +42,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
   const [lives,      setLives]      = useState(3);
   const [hitFlash,   setHitFlash]   = useState(false);
   const [isInvul,    setIsInvul]    = useState(false);
-  const [enemies,    setEnemies]    = useState(() => [makeEnemy(), makeEnemy(), makeEnemy()]);
+  const [enemies,    setEnemies]    = useState(() => Array.from({ length: 6 }, makeEnemy));
   const [splashes,   setSplashes]   = useState([]);
   const [bloods,     setBloods]     = useState([]);
   const [bloodFlash, setBloodFlash] = useState(false);
@@ -84,8 +84,8 @@ export default function GameScreen({ onBack, onLevelComplete }) {
   useEffect(() => {
     if (showIntro) return;
     const t = setInterval(() => {
-      setEnemies(prev => prev.length >= 9 ? prev : [...prev, makeEnemy()]);
-    }, 2200);
+      setEnemies(prev => prev.length >= 14 ? prev : [...prev, makeEnemy()]);
+    }, 1400);
     return () => clearInterval(t);
   }, [showIntro]);
 
@@ -313,15 +313,17 @@ export default function GameScreen({ onBack, onLevelComplete }) {
         {enemies.map(e => (
           <div
             key={e.id}
-            className={`enemy enemy-${e.type}`}
             style={{
-              left:    `calc(${e.x}% - ${e.w / 2}px)`,
-              top:     `calc(${e.y}% - ${e.h / 2}px)`,
-              width:   e.w,
-              height:  e.h,
-              '--mc':  e.color,
+              position: 'absolute', left: 0, top: 0,
+              width: e.w, height: e.h,
+              transform: `translate(calc(${e.x}vw - ${e.w/2}px), calc(${e.y}vh - ${e.h/2}px))`,
+              willChange: 'transform',
             }}
           >
+            <div
+              className={`enemy enemy-${e.type}`}
+              style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', '--mc': e.color }}
+            >
             <div className="scream-bubble">{e.scream}</div>
             {e.hasTail    && <div className="enemy-tail" />}
             {e.hasMohawk  && <div className="enemy-mohawk" />}
@@ -340,6 +342,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
               </>
             )}
             <div className="e-teeth" />
+            </div>
           </div>
         ))}
 
@@ -372,7 +375,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
         {/* ── Captain Monster (player) ── */}
         <div
           className={`monster-wrap${isAttacking ? ' attacking' : ''}${isInvul ? ' invulnerable' : ''}`}
-          style={{ left: `${playerPos.x}%`, top: `${playerPos.y}%` }}
+          style={{ left: 0, top: 0, transform: `translate(calc(${playerPos.x}vw - 50%), calc(${playerPos.y}vh - 50%))` }}
         >
           <div className="monster">
             <div className="m-hammer">

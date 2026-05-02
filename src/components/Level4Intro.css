@@ -248,26 +248,45 @@
   to   { transform: translateX(-34vw);  opacity: 1; }
 }
 
-/* Hair — big curly blonde */
-.l4i-dh-hair {
+/* Horns — demon */
+.l4i-dh-horns {
   position: absolute;
-  top: -8px; left: 50%;
+  top: -14px; left: 50%;
   transform: translateX(-50%);
-  width: 30px; height: 22px;
-  background: radial-gradient(ellipse at 50% 65%, #ffcc44 0%, #cc8800 55%, #a06600 100%);
-  border-radius: 50% 50% 28% 28%;
-  box-shadow: -7px 2px 0 3px #cc8800, 7px 2px 0 3px #cc8800, 0 -6px 0 3px #ddaa22;
+  width: 26px; height: 16px;
+  background: transparent;
+}
+.l4i-dh-horns::before,
+.l4i-dh-horns::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 16px solid #aa1100;
+  filter: drop-shadow(0 -2px 4px #ff2200);
+}
+.l4i-dh-horns::before {
+  left: 2px;
+  transform: rotate(-12deg);
+  transform-origin: bottom center;
+}
+.l4i-dh-horns::after {
+  right: 2px;
+  transform: rotate(12deg);
+  transform-origin: bottom center;
 }
 
-/* Head — skin tone */
+/* Head — demon red */
 .l4i-dh-head {
   position: absolute;
   top: 10px; left: 50%;
   transform: translateX(-50%);
   width: 20px; height: 22px;
-  background: radial-gradient(ellipse at 42% 30%, #f8c8a0 0%, #e8a870 65%, #d09050 100%);
+  background: radial-gradient(ellipse at 42% 30%, #dd3322 0%, #bb1a0d 65%, #991100 100%);
   border-radius: 45% 45% 40% 40%;
-  border: 1px solid #c07840;
+  border: 1px solid #770000;
   z-index: 2;
 }
 /* Eyes with lashes */
@@ -330,14 +349,14 @@
   to   { opacity: 1; }
 }
 
-/* Arms — skin tone */
+/* Arms — demon red */
 .l4i-dh-arm {
   position: absolute;
   top: 32px;
   width: 8px; height: 26px;
-  background: linear-gradient(180deg, #f0b880 0%, #d89060 100%);
+  background: linear-gradient(180deg, #cc2211 0%, #aa1a0d 100%);
   border-radius: 4px;
-  border: 1px solid #c07840;
+  border: 1px solid #770000;
   transform-origin: top center;
   z-index: 0;
 }
@@ -354,14 +373,14 @@
   to   { transform: rotate(-22deg); }
 }
 
-/* Legs — long skin tone */
+/* Legs — demon red */
 .l4i-dh-leg {
   position: absolute;
   top: 64px;
   width: 9px; height: 48px;
-  background: linear-gradient(180deg, #f0b880 0%, #d89060 100%);
+  background: linear-gradient(180deg, #cc2211 0%, #aa1a0d 100%);
   border-radius: 3px 3px 0 0;
-  border: 1px solid #c07840;
+  border: 1px solid #770000;
   transform-origin: top center;
 }
 .l4i-dh-ll { left: 4px; }

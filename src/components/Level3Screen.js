@@ -374,7 +374,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         </div>
         <div className="hud-center">
           <span className="level-name" style={{color:'#ffaa00', textShadow:'0 0 12px #ff8800'}}>LEVEL 3</span>
-          <span className="level-sub"  style={{color:'rgba(255,220,100,0.8)'}}>The Biker Bar</span>
+          <span className="level-sub"  style={{color:'rgba(255,220,100,0.8)'}}>Dirty Demons</span>
         </div>
         <div className="hud-section hud-right">
           {bossSpawned && (
@@ -404,7 +404,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         {/* Ceiling + neon signs */}
         <div className="l3-ceiling">
           <div className="l3-neon l3-neon-beer">BEER</div>
-          <div className="l3-neon l3-neon-bar">BAR</div>
+          <div className="l3-neon l3-neon-bar">DIRTY DEMONS</div>
           <div className="l3-neon l3-neon-live">LIVE MUSIC</div>
           <div className="l3-lamp l3-lamp-1" />
           <div className="l3-lamp l3-lamp-2" />
@@ -424,7 +424,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         <div className="l3-stage l3-stage-left">
           <div className="l3-pole" />
           <div className="l3-dancer">
-            <div className="l3-d-hair" />
+            <div className="l3-d-horns" />
             <div className="l3-d-head" />
             <div className="l3-d-chest" />
             <div className="l3-d-boob l3-d-boob-l" />
@@ -443,7 +443,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         <div className="l3-stage l3-stage-right">
           <div className="l3-pole" />
           <div className="l3-dancer l3-dancer-alt">
-            <div className="l3-d-hair l3-d-hair-2" />
+            <div className="l3-d-horns l3-d-horns-2" />
             <div className="l3-d-head" />
             <div className="l3-d-chest l3-d-chest-2" />
             <div className="l3-d-boob l3-d-boob-l" />
@@ -492,14 +492,18 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         {enemies.map(e => (
           <div
             key={e.id}
-            className={`enemy ${e.isBoss ? 'l3-enemy-boss' : e.isNPC ? 'l3-drunk' : 'l3-enemy-minion'}`}
             style={{
-              left:   `calc(${e.x}% - ${e.w / 2}px)`,
-              top:    `calc(${e.y}% - ${e.h / 2}px)`,
-              width:  e.w,
-              height: e.h,
+              position: 'absolute', left: 0, top: 0,
+              width: e.w, height: e.h,
+              transform: `translate(calc(${e.x}vw - ${e.w/2}px), calc(${e.y}vh - ${e.h/2}px))`,
+              willChange: 'transform',
+              zIndex: 25,
             }}
           >
+            <div
+              className={`enemy ${e.isBoss ? 'l3-enemy-boss' : e.isNPC ? 'l3-drunk' : 'l3-enemy-minion'}`}
+              style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }}
+            >
             {/* Random features: tail, mohawk, big arms */}
             {!e.isBoss && e.hasTail   && <div className="l3-m-tail" />}
             {!e.isBoss && e.hasMohawk && <div className="l3-m-mohawk" />}
@@ -549,6 +553,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
                 ))}
               </div>
             )}
+            </div>
           </div>
         ))}
 
@@ -601,7 +606,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
         {/* ── Captain Monster — chainsaw ── */}
         <div
           className={`monster-wrap${isAttacking ? ' attacking' : ''}${isInvul ? ' invulnerable' : ''}`}
-          style={{ left:`${playerPos.x}%`, top:`${playerPos.y}%` }}
+          style={{ left: 0, top: 0, transform: `translate(calc(${playerPos.x}vw - 50%), calc(${playerPos.y}vh - 50%))` }}
         >
           <div className="monster">
             {/* Chainsaw replaces hammer */}
@@ -647,7 +652,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
           <div className="overlay-box">
             <p className="ov-eyebrow">GET READY</p>
             <h2 className="ov-title" style={{color:'#ffaa00', textShadow:'0 0 20px #ff8800, 0 0 50px #cc6600'}}>LEVEL 3</h2>
-            <h3 className="ov-sub">The Biker Bar</h3>
+            <h3 className="ov-sub">Dirty Demons</h3>
             <p className="ov-tip">↑ ↓ ← → to MOVE · SPACE to CHAINSAW!</p>
           </div>
         </div>

@@ -286,6 +286,8 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
                 setBossSpawned(true);
                 bossHpRef.current = BOSS_HP_MAX;
                 setBossHp(BOSS_HP_MAX);
+                livesRef.current = 5;
+                setLives(5);
                 setBossEntering(true);
                 setTimeout(() => {
                   setBossEntering(false);
@@ -395,23 +397,25 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
 
         {/* Hellfire projectiles */}
         {fireBlobs.map(b => (
-          <div key={b.id}
-            className={`l6-fire-blob${b.big ? ' boss-fire' : ''}`}
-            style={{ left: `${b.x}%`, top: `${b.y}%` }}
-          />
+          <div key={b.id} style={{ position: 'absolute', left: 0, top: 0, width: 0, height: 0, transform: `translate(${b.x}vw, ${b.y}vh)`, willChange: 'transform' }}>
+            <div className={`l6-fire-blob${b.big ? ' boss-fire' : ''}`} />
+          </div>
         ))}
 
         {/* Enemies */}
         {enemies.map(e => (
           <div
             key={e.id}
-            className={`enemy ${e.isBoss ? 'l6-enemy-satan' : 'l6-enemy-minion'}${e.isPuking ? ' firing' : ''}`}
             style={{
-              left:   `calc(${e.x}% - ${e.w / 2}px)`,
-              top:    `calc(${e.y}% - ${e.h / 2}px)`,
-              width:  e.w,
-              height: e.h,
+              position: 'absolute', left: 0, top: 0,
+              width: e.w, height: e.h,
+              transform: `translate(calc(${e.x}vw - ${e.w/2}px), calc(${e.y}vh - ${e.h/2}px))`,
+              willChange: 'transform',
             }}
+          >
+            <div
+              className={`enemy ${e.isBoss ? 'l6-enemy-satan' : 'l6-enemy-minion'}${e.isPuking ? ' firing' : ''}`}
+              style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }}
           >
             {/* ── Minion parts ── */}
             {!e.isBoss && (
@@ -479,6 +483,7 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
                 </div>
               </>
             )}
+            </div>
           </div>
         ))}
 
@@ -509,7 +514,7 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
         {/* Player */}
         <div
           className={`monster-wrap${isAttacking ? ' attacking' : ''}${isInvul ? ' invulnerable' : ''}`}
-          style={{ left: `${playerPos.x}%`, top: `${playerPos.y}%` }}
+          style={{ left: 0, top: 0, transform: `translate(calc(${playerPos.x}vw - 50%), calc(${playerPos.y}vh - 50%))` }}
         >
           <div className="monster">
             <div className={`l5-nc-wrap${isAttacking ? ' spinning' : ''}`}>

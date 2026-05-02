@@ -46,7 +46,7 @@ export default function Level4Intro({ onComplete }) {
 
       {/* Pole dancer walks out */}
       <div className={`l4i-dancer${phase >= 2 ? ' walk-out' : ''}`}>
-        <div className="l4i-dh-hair" />
+        <div className="l4i-dh-horns" />
         <div className="l4i-dh-head">
           <div className="l4i-dh-eye l4i-dh-el" />
           <div className="l4i-dh-eye l4i-dh-er" />

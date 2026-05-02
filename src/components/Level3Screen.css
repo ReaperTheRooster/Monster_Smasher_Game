@@ -253,17 +253,40 @@
   100% { transform: rotate(0deg)   scaleX(1);  }
 }
 
-/* Hair */
-.l3-d-hair {
+/* Horns */
+.l3-d-horns {
   position: absolute;
-  top: -9px; left: 50%;
+  top: -18px; left: 50%;
   transform: translateX(-50%);
-  width: 38px; height: 22px;
-  background: #cc2200;
-  border-radius: 50% 50% 0 0;
-  box-shadow: -6px 6px 0 #aa1800, 6px 6px 0 #aa1800;
+  width: 38px; height: 20px;
+  background: transparent;
 }
-.l3-d-hair-2 { background: #220088; box-shadow: -6px 6px 0 #180066, 6px 6px 0 #180066; }
+.l3-d-horns::before,
+.l3-d-horns::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 22px solid #bb1100;
+  filter: drop-shadow(0 -3px 6px #ff2200);
+}
+.l3-d-horns::before {
+  left: 3px;
+  transform: rotate(-12deg);
+  transform-origin: bottom center;
+}
+.l3-d-horns::after {
+  right: 3px;
+  transform: rotate(12deg);
+  transform-origin: bottom center;
+}
+.l3-d-horns-2::before,
+.l3-d-horns-2::after {
+  border-bottom-color: #880022;
+  filter: drop-shadow(0 -3px 6px #cc0011);
+}
 
 /* Head */
 .l3-d-head {
@@ -271,7 +294,7 @@
   top: 10px; left: 50%;
   transform: translateX(-50%);
   width: 30px; height: 30px;
-  background: #d4895a;
+  background: #cc2211;
   border-radius: 50%;
 }
 .l3-d-head::after {
@@ -289,17 +312,17 @@
   top: 38px; left: 50%;
   transform: translateX(-50%);
   width: 30px; height: 34px;
-  background: #d4895a;
+  background: #cc2211;
   border-radius: 4px 4px 3px 3px;
 }
-.l3-d-chest-2 { background: #c07840; }
+.l3-d-chest-2 { background: #bb1f10; }
 
 /* Boobs */
 .l3-d-boob {
   position: absolute;
   top: 38px;
   width: 22px; height: 26px;
-  background: radial-gradient(circle at 38% 32%, #e8a070 0%, #d4895a 55%, #b87040 100%);
+  background: radial-gradient(circle at 38% 32%, #e83322 0%, #cc2211 55%, #991100 100%);
   border-radius: 50% 50% 55% 55% / 55% 55% 45% 45%;
   z-index: 2;
   border-bottom: 2px solid rgba(0,0,0,0.18);
@@ -312,7 +335,7 @@
   position: absolute;
   top: 40px;
   width: 12px; height: 38px;
-  background: #d4895a;
+  background: #cc2211;
   border-radius: 6px;
   transform-origin: top center;
 }
@@ -361,7 +384,7 @@
   position: absolute;
   top: 100px;
   width: 14px; height: 36px;
-  background: #d4895a;
+  background: #cc2211;
   border-radius: 6px;
   transform-origin: top center;
 }

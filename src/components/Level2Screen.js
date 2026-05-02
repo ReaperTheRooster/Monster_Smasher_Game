@@ -951,33 +951,31 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
         ))}
 
         {enemies.map(e => (
-          e.isBoss ? (
-            <div key={e.id} className="enemy l2-enemy-boss"
-              style={{ left:`calc(${e.x}% - ${e.w/2}px)`, top:`calc(${e.y}% - ${e.h/2}px)`, width:e.w, height:e.h }}
-            >
-              <div className="l2-bh-l" /><div className="l2-bh-r" />
-              <div className="l2-be-l"><div className="l2-be-pupil" /></div>
-              <div className="l2-be-r"><div className="l2-be-pupil" /></div>
-              <div className="l2-bm" />
-              {e.hasTail    && <div className="l2-boss-tail" />}
-              {e.hasMohawk  && <div className="l2-boss-mohawk" />}
-              {e.hasBigArms && (
-                <>
-                  <div className="l2-boss-arm l2-boss-arm-l"><div className="l2-b-tattoo" /></div>
-                  <div className="l2-boss-arm l2-boss-arm-r"><div className="l2-b-tattoo" /></div>
-                </>
-              )}
-              <div className="l2-boss-floating-hp">
-                {Array.from({length:BOSS_HP_MAX}).map((_,i) => (
-                  <div key={i} className={`l3-boss-pip-sm ${i < e.hp ? 'pip-full' : 'pip-empty'}`} />
-                ))}
+          <div key={e.id} style={{ position: 'absolute', left: 0, top: 0, width: e.w, height: e.h, transform: `translate(calc(${e.x}vw - ${e.w/2}px), calc(${e.y}vh - ${e.h/2}px))`, willChange: 'transform' }}>
+            {e.isBoss ? (
+              <div className="enemy l2-enemy-boss" style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }}>
+                <div className="l2-bh-l" /><div className="l2-bh-r" />
+                <div className="l2-be-l"><div className="l2-be-pupil" /></div>
+                <div className="l2-be-r"><div className="l2-be-pupil" /></div>
+                <div className="l2-bm" />
+                {e.hasTail    && <div className="l2-boss-tail" />}
+                {e.hasMohawk  && <div className="l2-boss-mohawk" />}
+                {e.hasBigArms && (
+                  <>
+                    <div className="l2-boss-arm l2-boss-arm-l"><div className="l2-b-tattoo" /></div>
+                    <div className="l2-boss-arm l2-boss-arm-r"><div className="l2-b-tattoo" /></div>
+                  </>
+                )}
+                <div className="l2-boss-floating-hp">
+                  {Array.from({length:BOSS_HP_MAX}).map((_,i) => (
+                    <div key={i} className={`l3-boss-pip-sm ${i < e.hp ? 'pip-full' : 'pip-empty'}`} />
+                  ))}
+                </div>
               </div>
-            </div>
-          ) : (
-            <div key={e.id} className="enemy l2-enemy-saw"
-              style={{ left:`calc(${e.x}% - ${e.w/2}px)`, top:`calc(${e.y}% - ${e.h/2}px)`, width:e.w, height:e.h, '--mc':e.color }}
-            />
-          )
+            ) : (
+              <div className="enemy l2-enemy-saw" style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', '--mc': e.color }} />
+            )}
+          </div>
         ))}
 
         {/* Lava geysers */}
@@ -1016,7 +1014,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
         ))}
 
         <div className={`monster-wrap${isAttacking ? ' attacking' : ''}${isInvul ? ' invulnerable' : ''}`}
-             style={{ left:`${playerPos.x}%`, top:`${playerPos.y}%` }}>
+             style={{ left: 0, top: 0, transform: `translate(calc(${playerPos.x}vw - 50%), calc(${playerPos.y}vh - 50%))` }}>
           <div className="monster">
             <div className="m-hammer"><div className="hammer-head"/><div className="hammer-handle"/></div>
             <div className="monster-head">

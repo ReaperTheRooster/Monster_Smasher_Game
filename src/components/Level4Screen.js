@@ -312,18 +312,15 @@ export default function Level4Screen({ onBack, onLevelComplete }) {
 
         {/* Bullets */}
         {bullets.map(b => (
-          <div key={b.id} className="l4-bullet"
-            style={{
-              left: `${b.x}%`, top: `${b.y}%`,
-              transform: `translate(-50%,-50%) rotate(${Math.atan2(b.vy, b.vx) * 180 / Math.PI}deg)`,
-            }}
-          />
+          <div key={b.id} style={{ position: 'absolute', left: 0, top: 0, width: 0, height: 0, transform: `translate(${b.x}vw, ${b.y}vh)`, willChange: 'transform' }}>
+            <div className="l4-bullet" style={{ transform: `translate(-50%,-50%) rotate(${Math.atan2(b.vy, b.vx) * 180 / Math.PI}deg)` }} />
+          </div>
         ))}
 
         {/* ── Blue Monsters ── */}
         {enemies.map(e => (
-          <div key={e.id} className="l4-monster"
-            style={{ left: `calc(${e.x}% - ${e.w / 2}px)`, top: `calc(${e.y}% - ${e.h / 2}px)`, width: e.w, height: e.h }}>
+          <div key={e.id} style={{ position: 'absolute', left: 0, top: 0, width: e.w, height: e.h, transform: `translate(calc(${e.x}vw - ${e.w/2}px), calc(${e.y}vh - ${e.h/2}px))`, willChange: 'transform' }}>
+            <div className="l4-monster" style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }}>
             {/* Random traits */}
             {e.hasTail    && <div className="l4-m-tail" />}
             {e.hasMohawk  && <div className="l4-m-mohawk" />}
@@ -352,6 +349,7 @@ export default function Level4Screen({ onBack, onLevelComplete }) {
             {/* Legs */}
             <div className="l4-m-leg l4-m-leg-l" />
             <div className="l4-m-leg l4-m-leg-r" />
+            </div>
           </div>
         ))}
 
@@ -369,9 +367,8 @@ export default function Level4Screen({ onBack, onLevelComplete }) {
         <div
           className={`l4-player-wrap${isShooting ? ' shooting' : ''}${isInvul ? ' invulnerable' : ''}`}
           style={{
-            left: `${playerPos.x}%`,
-            top:  `${playerPos.y}%`,
-            transform: `translate(-50%,-50%) scaleX(${playerDir})`,
+            left: 0, top: 0,
+            transform: `translate(calc(${playerPos.x}vw - 50%), calc(${playerPos.y}vh - 50%)) scaleX(${playerDir})`,
           }}
         >
           {/* Machine gun */}
