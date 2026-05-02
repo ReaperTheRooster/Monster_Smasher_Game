@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Level2Screen.css';
-import { startMusic, stopMusic } from '../music';
+import { startBgMusic, stopBgMusic } from '../bgMusic';
 import { sfxSmash, sfxKill, sfxBossHit, sfxBossDie, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 // ── Saw blade enemy types — bigger & greyer ────────────────────
@@ -602,7 +602,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
   const [geysers,     setGeysers]     = useState([]);
   const [trailParts,  setTrailParts]  = useState([]);
 
-  const handleBack = () => { stopMusic(); onBack(); };
+  const handleBack = () => { stopBgMusic(); onBack(); };
 
   const playerRef      = useRef({ x: 50, y: 55 });
   const enemiesRef     = useRef(enemies);
@@ -626,7 +626,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
     const t3 = setTimeout(() => setCinPhase('blood'),     5000);
     const t4 = setTimeout(() => setCinPhase('bloodfade'), 5900);
     const t5 = setTimeout(() => { setCinDone(true); setShowIntro(true); }, 7000);
-    const t6 = setTimeout(() => { setShowIntro(false); startMusic(); }, 9800);
+    const t6 = setTimeout(() => { setShowIntro(false); startBgMusic('level2'); }, 9800);
     return () => [t1, t2, t3, t4, t5, t6].forEach(clearTimeout);
   }, []);
 
@@ -1092,7 +1092,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
             <h2 className="ov-title clear-score">{String(score).padStart(6, '0')}</h2>
             <h3 className="ov-sub">Demon slain — Hell is yours! 🩸</h3>
             {onLevelComplete && (
-              <button className="ov-btn" onClick={() => { stopMusic(); onLevelComplete(); }}>Next Level →</button>
+              <button className="ov-btn" onClick={() => { stopBgMusic(); onLevelComplete(); }}>Next Level →</button>
             )}
             <button className="ov-btn" style={{background:'linear-gradient(180deg,#334,#112)',border:'1px solid #556',boxShadow:'none',fontSize:'clamp(1rem,1.8vw,1.4rem)',marginTop:4}} onClick={handleBack}>Back to Menu</button>
           </div>

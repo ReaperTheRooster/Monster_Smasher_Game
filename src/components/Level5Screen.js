@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Level5Screen.css';
-import { startMusic, stopMusic } from '../music';
+import { startBgMusic, stopBgMusic } from '../bgMusic';
 import { sfxSmash, sfxKill, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 // ─── Constants ────────────────────────────────────────────────────
@@ -73,13 +73,13 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
   const levelClearRef  = useRef(false);
   const vomitBlobsRef  = useRef([]);
 
-  const handleBack = () => { stopMusic(); onBack(); };
+  const handleBack = () => { stopBgMusic(); onBack(); };
 
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
 
   // ── Intro countdown ───────────────────────────────────────────────
   useEffect(() => {
-    const t = setTimeout(() => { setShowIntro(false); startMusic(); }, 2800);
+    const t = setTimeout(() => { setShowIntro(false); startBgMusic('level5'); }, 2800);
     return () => clearTimeout(t);
   }, []);
 
@@ -579,7 +579,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
             <h2 className="ov-title clear-score">{String(score).padStart(6, '0')}</h2>
             <h3 className="ov-sub">You fought your way out of Hell! 🔥</h3>
             {onLevelComplete && (
-              <button className="ov-btn" style={{ marginBottom: 8 }} onClick={() => { stopMusic(); onLevelComplete(); }}>
+              <button className="ov-btn" style={{ marginBottom: 8 }} onClick={() => { stopBgMusic(); onLevelComplete(); }}>
                 NEXT LEVEL →
               </button>
             )}

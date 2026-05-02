@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Level6Screen.css';
-import { startMusic, stopMusic } from '../music';
+import { startBgMusic, stopBgMusic } from '../bgMusic';
 import { sfxSmash, sfxKill, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 const GOAL_REGULAR = 12;
@@ -36,7 +36,7 @@ function makeSatan() {
 export default function Level6Screen({ onBack, onLevelComplete }) {
   const [score,        setScore]        = useState(0);
   const [killCount,    setKillCount]    = useState(0);
-  const [lives,        setLives]        = useState(4);
+  const [lives,        setLives]        = useState(5);
   const [hitFlash,     setHitFlash]     = useState(false);
   const [isInvul,      setIsInvul]      = useState(false);
   const [enemies,      setEnemies]      = useState(() => Array.from({ length: 8 }, makeMinion));
@@ -59,7 +59,7 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
   const cooldownRef    = useRef(false);
   const rafRef         = useRef(null);
   const killRef        = useRef(0);
-  const livesRef       = useRef(4);
+  const livesRef       = useRef(5);
   const bossSpawnedRef = useRef(false);
   const bossHpRef      = useRef(BOSS_HP_MAX);
   const enemyAttackRef = useRef(null);
@@ -67,12 +67,12 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
   const levelClearRef  = useRef(false);
   const fireBlobsRef   = useRef([]);
 
-  const handleBack = () => { stopMusic(); onBack(); };
+  const handleBack = () => { stopBgMusic(); onBack(); };
 
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
 
   useEffect(() => {
-    const t = setTimeout(() => { setShowIntro(false); startMusic(); }, 2800);
+    const t = setTimeout(() => { setShowIntro(false); startBgMusic('level6'); }, 2800);
     return () => clearTimeout(t);
   }, []);
 
@@ -375,7 +375,7 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
           <span className="hud-label">LIVES</span>
           <span className="hud-value lives-row">
             {Array.from({ length: lives }).map((_, i) => <span key={i} className="life-icon">❤️</span>)}
-            {Array.from({ length: Math.max(0, 4 - lives) }).map((_, i) => <span key={'e'+i} className="life-icon" style={{ opacity: 0.2 }}>🖤</span>)}
+            {Array.from({ length: Math.max(0, 5 - lives) }).map((_, i) => <span key={'e'+i} className="life-icon" style={{ opacity: 0.2 }}>🖤</span>)}
           </span>
           <span className="hud-label" style={{ marginTop: 4 }}>
             {bossSpawned ? '⚠ FINAL BOSS!' : `${killCount}/${GOAL_REGULAR} SLAIN`}
@@ -580,7 +580,7 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
             <h2 className="ov-title clear-score">{String(score).padStart(6, '0')}</h2>
             <h3 className="ov-sub">You destroyed the Dark Lord! Hell is yours! 💀</h3>
             {onLevelComplete && (
-              <button className="ov-btn" style={{ marginBottom: 8 }} onClick={() => { stopMusic(); onLevelComplete(); }}>
+              <button className="ov-btn" style={{ marginBottom: 8 }} onClick={() => { stopBgMusic(); onLevelComplete(); }}>
                 PLAY AGAIN →
               </button>
             )}

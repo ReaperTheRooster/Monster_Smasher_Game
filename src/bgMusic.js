@@ -1,10 +1,14 @@
 // File-based background music — low volume so SFX stay prominent
 
 const TRACKS = {
-  intro:  '/audio/intro.wav',
-  level1: '/audio/level1.wav',
-  level3: '/audio/level3.wav',
-  level4: '/audio/level4.wav',
+  intro:    '/audio/intro.wav',
+  level1:   '/audio/level1.wav',
+  level2:   '/audio/level2.wav',
+  level3:   '/audio/level3.wav',
+  level4:   '/audio/level4.wav',
+  level5:   '/audio/level5.wav',
+  level6:   '/audio/level6.wav',
+  endscene: '/audio/endscene.wav',
 };
 
 let audio = null;

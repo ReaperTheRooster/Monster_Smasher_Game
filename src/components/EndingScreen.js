@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import './EndingScreen.css';
+import { startBgMusic, stopBgMusic } from '../bgMusic';
 
 export default function EndingScreen({ onRestart }) {
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {
+    startBgMusic('endscene');
     const timers = [
       setTimeout(() => setPhase(1), 400),   // player walks in
       setTimeout(() => setPhase(2), 2300),  // player sits
@@ -13,7 +15,7 @@ export default function EndingScreen({ onRestart }) {
       setTimeout(() => setPhase(5), 5900),  // text + laugh
       setTimeout(() => setPhase(6), 8200),  // play again button
     ];
-    return () => timers.forEach(clearTimeout);
+    return () => { timers.forEach(clearTimeout); stopBgMusic(); };
   }, []);
 
   return (
@@ -142,7 +144,7 @@ export default function EndingScreen({ onRestart }) {
 
       {/* ── Play Again ── */}
       {phase >= 6 && (
-        <button className="end-restart-btn" onClick={onRestart}>
+        <button className="end-restart-btn" onClick={() => { stopBgMusic(); onRestart(); }}>
           Play Again →
         </button>
       )}
