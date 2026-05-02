@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Level4Screen.css';
 import { sfxShoot, sfxBulletHit, sfxPlayerHurt, sfxLevelClear } from '../sfx';
+import { startBgMusic, stopBgMusic } from '../bgMusic';
 
 const KILL_GOAL = 20;
 let eid = 0;
@@ -49,6 +50,11 @@ export default function Level4Screen({ onBack, onLevelComplete }) {
   const invulRef      = useRef(false);
 
   useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
+
+  useEffect(() => {
+    startBgMusic('level4');
+    return () => stopBgMusic();
+  }, []);
 
   // Spawn up to 7 monsters at a time
   useEffect(() => {
@@ -407,7 +413,7 @@ export default function Level4Screen({ onBack, onLevelComplete }) {
             <p className="ov-eyebrow">YOU GOT SMASHED</p>
             <h2 className="ov-title" style={{ color: '#ff2222' }}>GAME OVER</h2>
             <h3 className="ov-sub">Score: {String(score).padStart(6,'0')}</h3>
-            <button className="ov-btn" onClick={onBack}>Try Again</button>
+            <button className="ov-btn" onClick={() => { stopBgMusic(); onBack(); }}>Try Again</button>
           </div>
         </div>
       )}
@@ -484,7 +490,7 @@ export default function Level4Screen({ onBack, onLevelComplete }) {
             <div className="l4-vc-endscreen">
               <div className="l4-bye-text">BYE BYE<br />SHIT BAG</div>
               <div className="l4-vc-done">
-                <button className="ov-btn" onClick={onLevelComplete}>Next Level →</button>
+                <button className="ov-btn" onClick={() => { stopBgMusic(); onLevelComplete(); }}>Next Level →</button>
               </div>
             </div>
           )}
@@ -492,7 +498,7 @@ export default function Level4Screen({ onBack, onLevelComplete }) {
       )}
 
       <div className="controls-hint">↑↓←→ Move &nbsp;·&nbsp; Hold Space = Rapid Fire</div>
-      <button className="back-btn" onClick={onBack}>↩ Menu</button>
+      <button className="back-btn" onClick={() => { stopBgMusic(); onBack(); }}>↩ Menu</button>
     </div>
   );
 }

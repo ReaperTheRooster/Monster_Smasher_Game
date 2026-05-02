@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Level3Screen.css';
-import { startMusic, stopMusic } from '../music';
+import { startBgMusic, stopBgMusic } from '../bgMusic';
 import { sfxSmash, sfxKill, sfxBossHit, sfxBossDie, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 const GOAL_REGULAR = 9;
@@ -60,7 +60,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
   const [floorBloods, setFloorBloods] = useState([]);
   const [bossEntering,setBossEntering]= useState(false);
 
-  const handleBack = () => { stopMusic(); onBack(); };
+  const handleBack = () => { stopBgMusic(); onBack(); };
 
   const playerRef      = useRef({ x: 50, y: 55 });
   const enemiesRef     = useRef(enemies);
@@ -80,7 +80,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
 
   // Intro countdown
   useEffect(() => {
-    const t = setTimeout(() => { setShowIntro(false); startMusic(); }, 2800);
+    const t = setTimeout(() => { setShowIntro(false); startBgMusic('level3'); }, 2800);
     return () => clearTimeout(t);
   }, []);
 
@@ -673,7 +673,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
             <h2 className="ov-title clear-score">{String(score).padStart(6,'0')}</h2>
             <h3 className="ov-sub">The fat bastard is in two pieces 🩸</h3>
             {onLevelComplete && (
-              <button className="ov-btn" style={{ marginBottom: 8 }} onClick={() => { stopMusic(); onLevelComplete(); }}>
+              <button className="ov-btn" style={{ marginBottom: 8 }} onClick={() => { stopBgMusic(); onLevelComplete(); }}>
                 NEXT LEVEL →
               </button>
             )}

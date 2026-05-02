@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './GameScreen.css';
-import { startMusic, stopMusic } from '../music';
+import { startBgMusic, stopBgMusic } from '../bgMusic';
 import { sfxSmash, sfxKill, sfxCombo, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 
 const MONSTER_TYPES = [
@@ -54,7 +54,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
   const [screenShake,setScreenShake]= useState(false);
   const [bloodPools, setBloodPools] = useState([]);
 
-  const handleBack = () => { stopMusic(); onBack(); };
+  const handleBack = () => { stopBgMusic(); onBack(); };
 
   const playerRef      = useRef({ x: 50, y: 55 });
   const enemiesRef     = useRef(enemies);
@@ -75,7 +75,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
   useEffect(() => {
     const t = setTimeout(() => {
       setShowIntro(false);
-      startMusic();
+      startBgMusic('level1');
     }, 2800);
     return () => clearTimeout(t);
   }, []);
@@ -445,7 +445,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
             <h2 className="ov-title clear-score">{String(score).padStart(6, '0')}</h2>
             <h3 className="ov-sub">All monsters smashed! 💦</h3>
             {onLevelComplete && (
-              <button className="ov-btn" onClick={() => { stopMusic(); onLevelComplete(); }}>Next Level →</button>
+              <button className="ov-btn" onClick={() => { stopBgMusic(); onLevelComplete(); }}>Next Level →</button>
             )}
             <button className="ov-btn" style={{background:'linear-gradient(180deg,#334,#112)',border:'1px solid #556',boxShadow:'none',fontSize:'clamp(1rem,1.8vw,1.4rem)'}} onClick={handleBack}>Back to Menu</button>
           </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import './IntroScreen.css';
+import { startBgMusic, stopBgMusic } from '../bgMusic';
 
 const CastleSVG = () => (
   <svg
@@ -127,11 +128,13 @@ const IntroScreen = ({ onStart }) => {
   const [buttonVisible, setButtonVisible] = useState(false);
 
   useEffect(() => {
+    startBgMusic('intro');
     const t1 = setTimeout(() => setTitleVisible(true), 400);
     const t2 = setTimeout(() => setButtonVisible(true), 1400);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      stopBgMusic();
     };
   }, []);
 
@@ -193,7 +196,7 @@ const IntroScreen = ({ onStart }) => {
 
       {/* Start button */}
       <div className={`button-container${buttonVisible ? ' visible' : ''}`}>
-        <button className="start-button" onClick={onStart}>
+        <button className="start-button" onClick={() => { stopBgMusic(); onStart(); }}>
           <span className="btn-icon" aria-hidden="true">👾</span>
           Let's Go Monster!
           <span className="btn-icon" aria-hidden="true">👾</span>
