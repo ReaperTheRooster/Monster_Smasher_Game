@@ -41,7 +41,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
   // ── State ────────────────────────────────────────────────────────
   const [score,        setScore]        = useState(0);
   const [killCount,    setKillCount]    = useState(0);
-  const [lives,        setLives]        = useState(3);
+  const [lives,        setLives]        = useState(5);
   const [hitFlash,     setHitFlash]     = useState(false);
   const [isInvul,      setIsInvul]      = useState(false);
   const [enemies,      setEnemies]      = useState(() => Array.from({ length: 8 }, makeMinion));
@@ -65,7 +65,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
   const cooldownRef    = useRef(false);
   const rafRef         = useRef(null);
   const killRef        = useRef(0);
-  const livesRef       = useRef(3);
+  const livesRef       = useRef(5);
   const bossSpawnedRef = useRef(false);
   const bossHpRef      = useRef(BOSS_HP_MAX);
   const enemyAttackRef = useRef(null);
@@ -301,6 +301,8 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
                 setBossSpawned(true);
                 bossHpRef.current = BOSS_HP_MAX;
                 setBossHp(BOSS_HP_MAX);
+                livesRef.current = 3;
+                setLives(3);
                 setBossEntering(true);
                 setTimeout(() => {
                   setBossEntering(false);
@@ -391,7 +393,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
           <span className="hud-label">LIVES</span>
           <span className="hud-value lives-row">
             {Array.from({ length: lives }).map((_, i) => <span key={i} className="life-icon">❤️</span>)}
-            {Array.from({ length: Math.max(0, 3 - lives) }).map((_, i) => <span key={'e'+i} className="life-icon" style={{ opacity: 0.2 }}>🖤</span>)}
+            {Array.from({ length: Math.max(0, (bossSpawned ? 3 : 5) - lives) }).map((_, i) => <span key={'e'+i} className="life-icon" style={{ opacity: 0.2 }}>🖤</span>)}
           </span>
           <span className="hud-label" style={{ marginTop: 4 }}>
             {bossSpawned ? '⚠ BOSS FIGHT!' : `${killCount}/${GOAL_REGULAR} SLAIN`}
