@@ -283,6 +283,82 @@
   }
 }
 
+/* ─── Mini Monster (button decoration) ──────────────────────── */
+.intro-mini-monster {
+  position: relative;
+  display: inline-flex;
+  width: 42px;
+  height: 50px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.imm-body {
+  position: absolute;
+  left: 0; right: 0;
+  top: 0; bottom: 10px;
+  background: radial-gradient(ellipse at 50% 32%, #3daa48 0%, #1e7030 58%, #0f4018 100%);
+  border-radius: 44% 44% 38% 38%;
+  border: 2.5px solid #0a3010;
+  box-shadow: 0 0 14px rgba(0, 220, 60, 0.55), inset -3px -5px 10px rgba(0,0,0,0.45);
+  animation: immBob 2s ease-in-out infinite;
+}
+@keyframes immBob {
+  0%, 100% { transform: translateY(0)   scaleY(1);    }
+  50%       { transform: translateY(-5px) scaleY(1.05); }
+}
+.imm-eye {
+  position: absolute;
+  top: 20%;
+  width: 28%; height: 27%;
+  background: #ffee00;
+  border-radius: 50%;
+  border: 1.5px solid #110000;
+  box-shadow: 0 0 7px #ffcc00;
+}
+.imm-el { left: 11%; }
+.imm-er { right: 11%; }
+.imm-pupil {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46%; height: 46%;
+  background: #000;
+  border-radius: 50%;
+}
+.imm-brow {
+  position: absolute;
+  top: 11%;
+  width: 26%; height: 7%;
+  background: #050f05;
+  border-radius: 2px;
+}
+.imm-bl { left: 9%;  transform: rotate(18deg); }
+.imm-br { right: 9%; transform: rotate(-18deg); }
+.imm-mouth {
+  position: absolute;
+  bottom: 8%; left: 10%; right: 10%;
+  height: 22%;
+  background: #180000;
+  clip-path: polygon(
+    0% 0%, 12% 100%, 25% 0%, 38% 100%,
+    50% 0%, 62% 100%, 75% 0%, 88% 100%, 100% 0%
+  );
+}
+.imm-tail {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 12px; height: 13px;
+  background: linear-gradient(180deg, #1e7030 0%, #0b3814 65%, transparent 100%);
+  border-radius: 3px 3px 55% 55%;
+  animation: immTailWag 0.9s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+@keyframes immTailWag {
+  from { transform: translateX(-50%) rotate(-18deg); }
+  to   { transform: translateX(-50%) rotate(18deg);  }
+}
+
 /* ─── Credits ────────────────────────────────────────────────── */
 .credits {
   position: absolute;

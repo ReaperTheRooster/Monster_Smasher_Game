@@ -123,6 +123,19 @@ const CastleSVG = () => (
   </svg>
 );
 
+const MiniMonster = () => (
+  <span className="intro-mini-monster" aria-hidden="true">
+    <span className="imm-body">
+      <span className="imm-eye imm-el"><span className="imm-pupil" /></span>
+      <span className="imm-eye imm-er"><span className="imm-pupil" /></span>
+      <span className="imm-brow imm-bl" />
+      <span className="imm-brow imm-br" />
+      <span className="imm-mouth" />
+    </span>
+    <span className="imm-tail" />
+  </span>
+);
+
 const IntroScreen = ({ onStart }) => {
   const [titleVisible, setTitleVisible] = useState(false);
   const [buttonVisible, setButtonVisible] = useState(false);
@@ -197,9 +210,9 @@ const IntroScreen = ({ onStart }) => {
       {/* Start button */}
       <div className={`button-container${buttonVisible ? ' visible' : ''}`}>
         <button className="start-button" onClick={() => { stopBgMusic(); onStart(); }}>
-          <span className="btn-icon" aria-hidden="true">👾</span>
+          <MiniMonster />
           Let's Go Monster!
-          <span className="btn-icon" aria-hidden="true">👾</span>
+          <MiniMonster />
         </button>
       </div>
 
