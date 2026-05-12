@@ -31,7 +31,7 @@
   },
   "build": {
     "extends": null,
-    "appId": "com.ctlucas.captainmonstersplashsmash",
+    "appId": "com.captainmonstersplashsmash.game",
     "productName": "Captain Monster Splash and Smash",
     "files": [
       "build/**/*",

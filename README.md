@@ -31,8 +31,6 @@ npm start
 
 5. The game opens automatically at `http://localhost:3000`.
 
-> **Note:** The `.env.local` file sets `HOST=localhost`, restricting the dev server to your machine only.
-
 ---
 
 ## Controls
