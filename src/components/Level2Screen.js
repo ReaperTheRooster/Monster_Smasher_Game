@@ -1051,7 +1051,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
           {(cinPhase === 'talking' || cinPhase === 'shooting') && (
             <div className="l2-speech-bubble">
               <span>Welcome to Hell</span>
-              <span className="l2-speech-line2">Monster Fucker</span>
+              <span className="l2-speech-line2">Monster F**ker</span>
               <div className="l2-bubble-tail"/>
             </div>
           )}
@@ -1078,7 +1078,8 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
             <p className="ov-eyebrow">YOU WERE SHREDDED</p>
             <h2 className="ov-title" style={{color:'#ff2222'}}>GAME OVER</h2>
             <h3 className="ov-sub">Score: {String(score).padStart(6, '0')}</h3>
-            <button className="ov-btn" onClick={handleBack}>Try Again</button>
+            <button className="ov-btn" onClick={() => { livesRef.current = 3; setLives(3); }}>Respawn</button>
+            <button className="ov-btn ov-btn-secondary" onClick={handleBack}>Restart Game</button>
           </div>
         </div>
       )}

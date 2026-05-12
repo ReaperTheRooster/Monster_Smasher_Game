@@ -572,7 +572,8 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
             <p className="ov-eyebrow">YOU HAVE BEEN CONSUMED</p>
             <h2 className="ov-title" style={{ color: '#ff2200' }}>GAME OVER</h2>
             <h3 className="ov-sub">Score: {String(score).padStart(6, '0')}</h3>
-            <button className="ov-btn" onClick={handleBack}>Try Again</button>
+            <button className="ov-btn" onClick={() => { livesRef.current = 3; setLives(3); }}>Respawn</button>
+            <button className="ov-btn ov-btn-secondary" onClick={handleBack}>Restart Game</button>
           </div>
         </div>
       )}

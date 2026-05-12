@@ -12,31 +12,11 @@ import Level6Screen   from './components/Level6Screen';
 import EndingScreen   from './components/EndingScreen';
 import './App.css';
 
-/* DEV ONLY — remove before ship */
-function DevPanel({ setScreen }) {
-  const levels = ['intro','level1','level2','level3','level4intro','level4','level5intro','level5','level6intro','level6','ending'];
-  return (
-    <div style={{
-      position:'fixed', bottom:10, right:10, zIndex:9999,
-      background:'rgba(0,0,0,0.75)', border:'1px solid #555',
-      borderRadius:6, padding:'6px 8px', display:'flex', gap:6,
-    }}>
-      {levels.map(l => (
-        <button key={l} onClick={() => setScreen(l)} style={{
-          background:'#222', color:'#eee', border:'1px solid #666',
-          borderRadius:4, padding:'3px 8px', cursor:'pointer', fontSize:12,
-        }}>{l}</button>
-      ))}
-    </div>
-  );
-}
-
 function App() {
   const [screen, setScreen] = useState('intro');
 
   return (
     <div className="App">
-      <DevPanel setScreen={setScreen} />
       {screen === 'intro'  && <IntroScreen onStart={() => setScreen('level1')} />}
       {screen === 'level1' && (
         <GameScreen

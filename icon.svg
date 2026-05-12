@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Background -->
+  <rect width="256" height="256" fill="#0d0d1a" rx="28"/>
+
+  <!-- Horns -->
+  <polygon points="88,72 74,8  102,66" fill="#1faa1f"/>
+  <polygon points="168,72 182,8 154,66" fill="#1faa1f"/>
+  <!-- Horn highlight -->
+  <polygon points="88,72 79,20  94,68" fill="#28cc28" opacity="0.5"/>
+  <polygon points="168,72 177,20 162,68" fill="#28cc28" opacity="0.5"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="140" rx="96" ry="88" fill="#26b526"/>
+  <!-- Head shading -->
+  <ellipse cx="128" cy="145" rx="90" ry="82" fill="#2ece2e" opacity="0.35"/>
+  <!-- Side shadow -->
+  <ellipse cx="60"  cy="140" rx="28" ry="60" fill="#198019" opacity="0.45"/>
+  <ellipse cx="196" cy="140" rx="28" ry="60" fill="#198019" opacity="0.45"/>
+
+  <!-- Brow ridges (angry slant) -->
+  <path d="M 72 108 Q 100 96 118 104" stroke="#0f6a0f" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M 138 104 Q 156 96 184 108" stroke="#0f6a0f" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+  <!-- Eyes - whites -->
+  <ellipse cx="100" cy="118" rx="22" ry="20" fill="white"/>
+  <ellipse cx="156" cy="118" rx="22" ry="20" fill="white"/>
+  <!-- Pupils -->
+  <circle cx="104" cy="121" r="13" fill="#111"/>
+  <circle cx="160" cy="121" r="13" fill="#111"/>
+  <!-- Iris -->
+  <circle cx="104" cy="121" r="8"  fill="#ff4400"/>
+  <circle cx="160" cy="121" r="8"  fill="#ff4400"/>
+  <!-- Pupil center -->
+  <circle cx="104" cy="121" r="4"  fill="#000"/>
+  <circle cx="160" cy="121" r="4"  fill="#000"/>
+  <!-- Eye shine -->
+  <circle cx="96"  cy="113" r="4"  fill="white" opacity="0.9"/>
+  <circle cx="152" cy="113" r="4"  fill="white" opacity="0.9"/>
+
+  <!-- Nostrils -->
+  <ellipse cx="117" cy="152" rx="8" ry="6" fill="#0f6a0f"/>
+  <ellipse cx="139" cy="152" rx="8" ry="6" fill="#0f6a0f"/>
+
+  <!-- Mouth open -->
+  <path d="M 80 170 Q 128 218 176 170" fill="#0a3a0a"/>
+  <path d="M 80 170 Q 128 185 176 170" fill="#1a8a1a"/>
+
+  <!-- Fangs -->
+  <polygon points="100,170 108,200 116,170" fill="ivory"/>
+  <polygon points="120,170 128,196 136,170" fill="ivory"/>
+  <polygon points="140,170 148,200 156,170" fill="ivory"/>
+  <!-- Bottom teeth hints -->
+  <polygon points="104,185 110,170 116,185" fill="#ddeedd" opacity="0.6"/>
+  <polygon points="124,183 128,170 132,183" fill="#ddeedd" opacity="0.6"/>
+
+  <!-- Scales on forehead -->
+  <ellipse cx="128" cy="90"  rx="10" ry="7" fill="#1f9a1f" opacity="0.7"/>
+  <ellipse cx="108" cy="96"  rx="9"  ry="6" fill="#1f9a1f" opacity="0.7"/>
+  <ellipse cx="148" cy="96"  rx="9"  ry="6" fill="#1f9a1f" opacity="0.7"/>
+</svg>

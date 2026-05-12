@@ -12,8 +12,7 @@ function createWindow() {
       contextIsolation: true,
     },
     title: "Captain Monster's Splash & Smash",
-    // Swap this line for a real .ico path once you have an icon:
-    // icon: path.join(__dirname, 'build', 'icon.ico'),
+    icon: path.join(__dirname, 'icon.ico'),
   });
 
   win.loadFile(path.join(__dirname, 'build', 'index.html'));

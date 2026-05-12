@@ -805,6 +805,12 @@
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .ov-btn:hover { transform: scale(1.07); box-shadow: 0 0 30px #55ee55; }
+.ov-btn-secondary {
+  background: linear-gradient(180deg, #882222 0%, #661111 50%, #440000 100%);
+  border-color: #ff6666;
+  box-shadow: 0 0 18px #aa2222;
+}
+.ov-btn-secondary:hover { transform: scale(1.07); box-shadow: 0 0 30px #cc3333; }
 
 /* ─── Back Button ────────────────────────────────────────────── */
 .back-btn {
