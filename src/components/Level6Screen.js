@@ -174,7 +174,7 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
       fireBlobsRef.current = next;
       setFireBlobs([...next]);
 
-      if (hitPlayer && !invulRef.current) {
+      if (hitPlayer && !invulRef.current && !levelClearRef.current) {
         const nl = Math.max(0, livesRef.current - 1);
         livesRef.current = nl;
         setLives(nl);
@@ -336,7 +336,10 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
 
             if (bossKilled) {
               levelClearRef.current = true;
+              fireBlobsRef.current = [];
+              setFireBlobs([]);
               setTimeout(() => setLevelClear(true), 4000);
+              setTimeout(() => { stopBgMusic(); onLevelComplete(); }, 7000);
             }
           }
         }, 230);
@@ -585,12 +588,7 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
             <p className="ov-eyebrow">SATAN HAS BEEN SMASHED!</p>
             <h2 className="ov-title clear-score">{String(score).padStart(6, '0')}</h2>
             <h3 className="ov-sub">You destroyed the Dark Lord! Hell is yours! 💀</h3>
-            {onLevelComplete && (
-              <button className="ov-btn" style={{ marginBottom: 8 }} onClick={() => { stopBgMusic(); onLevelComplete(); }}>
-                PLAY AGAIN →
-              </button>
-            )}
-            <button className="ov-btn" onClick={handleBack}>Back to Menu</button>
+            <p className="ov-tip">Loading ending...</p>
           </div>
         </div>
       )}

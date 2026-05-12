@@ -483,10 +483,10 @@ export default function Level4Screen({ onBack, onLevelComplete }) {
             </div>
           )}
 
-          {/* Phase 4: BYE BYE SHIT BAG — full screen slam */}
+          {/* Phase 4: BYE BYE SH*T BAG — full screen slam */}
           {victoryPhase >= 4 && (
             <div className="l4-vc-endscreen">
-              <div className="l4-bye-text">BYE BYE<br />SHIT BAG</div>
+              <div className="l4-bye-text">BYE BYE<br />SH*T BAG</div>
               <div className="l4-vc-done">
                 <button className="ov-btn" onClick={() => { stopBgMusic(); onLevelComplete(); }}>Next Level →</button>
               </div>
