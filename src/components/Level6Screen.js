@@ -64,8 +64,10 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
   const bossHpRef      = useRef(BOSS_HP_MAX);
   const enemyAttackRef = useRef(null);
   const invulRef       = useRef(false);
-  const levelClearRef  = useRef(false);
-  const fireBlobsRef   = useRef([]);
+  const levelClearRef       = useRef(false);
+  const fireBlobsRef        = useRef([]);
+  const onLevelCompleteRef  = useRef(onLevelComplete);
+  useEffect(() => { onLevelCompleteRef.current = onLevelComplete; }, [onLevelComplete]);
 
   const handleBack = () => { stopBgMusic(); onBack(); };
 
@@ -339,7 +341,7 @@ export default function Level6Screen({ onBack, onLevelComplete }) {
               fireBlobsRef.current = [];
               setFireBlobs([]);
               setTimeout(() => setLevelClear(true), 4000);
-              setTimeout(() => { stopBgMusic(); onLevelComplete(); }, 7000);
+              setTimeout(() => { stopBgMusic(); onLevelCompleteRef.current(); }, 7000);
             }
           }
         }, 230);
