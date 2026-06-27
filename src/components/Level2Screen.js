@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './Level2Screen.css';
 import { startBgMusic, stopBgMusic } from '../bgMusic';
 import { sfxSmash, sfxKill, sfxBossHit, sfxBossDie, sfxPlayerHurt, sfxLevelClear } from '../sfx';
+import { useGamepad } from '../hooks/useGamepad';
 
 // ── Saw blade enemy types — bigger & greyer ────────────────────
 const SAW_TYPES = [
@@ -607,6 +608,7 @@ export default function Level2Screen({ onBack, onLevelComplete }) {
   const playerRef      = useRef({ x: 50, y: 55 });
   const enemiesRef     = useRef(enemies);
   const keysRef        = useRef({});
+  useGamepad(keysRef);
   const cooldownRef    = useRef(false);
   const rafRef         = useRef(null);
   const killRef        = useRef(0);

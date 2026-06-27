@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './GameScreen.css';
 import { startBgMusic, stopBgMusic } from '../bgMusic';
 import { sfxSmash, sfxKill, sfxCombo, sfxPlayerHurt, sfxLevelClear } from '../sfx';
+import { useGamepad } from '../hooks/useGamepad';
 
 const MONSTER_TYPES = [
   { type: 'blob',    w: 55,  h: 55,  pts:  50 },
@@ -59,6 +60,7 @@ export default function GameScreen({ onBack, onLevelComplete }) {
   const playerRef      = useRef({ x: 50, y: 55 });
   const enemiesRef     = useRef(enemies);
   const keysRef        = useRef({});
+  useGamepad(keysRef);
   const cooldownRef    = useRef(false);
   const rafRef         = useRef(null);
   const killRef        = useRef(0);

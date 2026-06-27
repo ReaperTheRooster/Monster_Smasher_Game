@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './Level5Screen.css';
 import { startBgMusic, stopBgMusic } from '../bgMusic';
 import { sfxSmash, sfxKill, sfxPlayerHurt, sfxLevelClear } from '../sfx';
+import { useGamepad } from '../hooks/useGamepad';
 
 // ─── Constants ────────────────────────────────────────────────────
 const GOAL_REGULAR = 20;
@@ -62,6 +63,7 @@ export default function Level5Screen({ onBack, onLevelComplete }) {
   const playerRef      = useRef({ x: 50, y: 55 });
   const enemiesRef     = useRef(enemies);
   const keysRef        = useRef({});
+  useGamepad(keysRef);
   const cooldownRef    = useRef(false);
   const rafRef         = useRef(null);
   const killRef        = useRef(0);

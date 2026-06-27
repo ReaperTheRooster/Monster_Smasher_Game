@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './Level4Screen.css';
 import { sfxShoot, sfxBulletHit, sfxPlayerHurt, sfxLevelClear } from '../sfx';
 import { startBgMusic, stopBgMusic } from '../bgMusic';
+import { useGamepad } from '../hooks/useGamepad';
 
 const KILL_GOAL = 20;
 let eid = 0;
@@ -40,6 +41,7 @@ export default function Level4Screen({ onBack, onLevelComplete }) {
   const enemiesRef    = useRef(enemies);
   const bulletsRef    = useRef([]);
   const keysRef       = useRef({});
+  useGamepad(keysRef);
   const killRef       = useRef(0);
   const livesRef      = useRef(3);
   const rafRef        = useRef(null);

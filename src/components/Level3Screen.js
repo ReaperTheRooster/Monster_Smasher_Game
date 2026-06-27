@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './Level3Screen.css';
 import { startBgMusic, stopBgMusic } from '../bgMusic';
 import { sfxSmash, sfxKill, sfxBossHit, sfxBossDie, sfxPlayerHurt, sfxLevelClear } from '../sfx';
+import { useGamepad } from '../hooks/useGamepad';
 
 const GOAL_REGULAR = 9;
 const BOSS_HP_MAX  = 6;
@@ -65,6 +66,7 @@ export default function Level3Screen({ onBack, onLevelComplete }) {
   const playerRef      = useRef({ x: 50, y: 55 });
   const enemiesRef     = useRef(enemies);
   const keysRef        = useRef({});
+  useGamepad(keysRef);
   const cooldownRef    = useRef(false);
   const rafRef         = useRef(null);
   const killRef        = useRef(0);
